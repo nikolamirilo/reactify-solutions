@@ -47,7 +47,7 @@ export default function RootLayout({
           }}
         />
       </head>
-      <body className={`bg-dark overflow-x-hidden ${roboto.className}`}>
+      <body className={`bg-dark ${roboto.className}`}>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
