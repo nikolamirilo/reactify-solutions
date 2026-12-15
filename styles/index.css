@@ -34,6 +34,24 @@ html {
 body {
   background-color: rgb(var(--color-bg-base));
   color: rgb(var(--color-text-secondary));
+  /* Fallback for browsers without overflow: clip (Safari < 16). On body it
+     propagates to the viewport, which mobile browsers can still pan. */
+  overflow-x: hidden;
+}
+
+/* Anything that pokes past the right edge - a section mid slide-in
+   animation, a blurred glow - must never make the page scroll sideways on
+   a phone. overflow-x: hidden is not enough there: the overflow still
+   counts towards the document width, so the layout viewport widens and a
+   horizontal scroll bar flashes up on every scroll. clip removes it from
+   the scrollable area altogether, and unlike hidden it does not turn body
+   into a scroll container, so window scrolling and position: sticky keep
+   working. */
+@supports (overflow-x: clip) {
+  html,
+  body {
+    overflow-x: clip;
+  }
 }
 
 /* Both axes need setting explicitly - a horizontal scrollbar (a code
