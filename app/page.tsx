@@ -1,7 +1,7 @@
 import AboutSectionOne from "@/components/About/AboutSectionOne";
 import ScrollUp from "@/components/Common/ScrollUp";
 import Services from "@/components/Services";
-import Hero from "@/components/HeroV2";
+import Hero from "@/components/HeroV3";
 import Technologies from "@/components/Technologies";
 import { Metadata } from "next";
 import Products from "@/components/Products";

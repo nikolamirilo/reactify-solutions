@@ -51,20 +51,25 @@ const RevealOnScroll = ({
       ? { x: -distance }
       : {};
 
-  if (prefersReducedMotion) {
-    return <div className={className}>{children}</div>;
-  }
+  const shown = { opacity: 1, x: 0, y: 0 };
 
+  // With reduced motion the section appears at once, without the fade or the
+  // slide. The element and its starting style stay the same as in the server's
+  // HTML, which is rendered without knowing the visitor's setting: React keeps
+  // the server's attributes when they differ during hydration, so rendering a
+  // plain <div> here left the server's inline `opacity: 0` in place and the
+  // whole section stayed invisible.
   return (
     <motion.div
       initial={{ opacity: 0, ...base }}
-      whileInView={{ opacity: 1, x: 0, y: 0 }}
+      animate={prefersReducedMotion ? shown : undefined}
+      whileInView={prefersReducedMotion ? undefined : shown}
       viewport={{ once, amount, margin: "0px 0px -8% 0px" }}
-      transition={{
-        duration,
-        delay,
-        ease: [0.22, 1, 0.36, 1],
-      }}
+      transition={
+        prefersReducedMotion
+          ? { duration: 0 }
+          : { duration, delay, ease: [0.22, 1, 0.36, 1] }
+      }
       className={className}
     >
       {children}

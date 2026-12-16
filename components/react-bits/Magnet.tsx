@@ -56,7 +56,9 @@ const Magnet = ({
       ref={ref}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
-      style={inactive ? undefined : { x: springX, y: springY }}
+      // Always bound, so the markup matches the server's whatever the
+      // visitor's motion setting. When inactive the values never leave 0.
+      style={{ x: springX, y: springY }}
       className={`inline-block ${className}`}
     >
       {children}

@@ -74,45 +74,36 @@ export default function RootLayout({
                       "@type": "Offer",
                       itemOffered: {
                         "@type": "Service",
-                        name: "Web & Mobile Development",
+                        name: "Web & Mobile Apps",
                         description:
-                          "High-performance Progressive Web Apps and cross-platform mobile applications.",
+                          "Web apps, dashboards and SaaS products, plus iOS and Android apps built in React Native.",
                       },
                     },
                     {
                       "@type": "Offer",
                       itemOffered: {
                         "@type": "Service",
-                        name: "AI Development",
+                        name: "AI Agents",
                         description:
-                          "LLM integration, AI agents, chatbots, and custom AI automation.",
+                          "Agents and assistants that plan tasks, use tools and answer from your own documents and data.",
                       },
                     },
                     {
                       "@type": "Offer",
                       itemOffered: {
                         "@type": "Service",
-                        name: "Data Analytics",
+                        name: "Backend & Data",
                         description:
-                          "End-to-end analytics with Microsoft Fabric dataflows and Power BI dashboards.",
+                          "APIs, integrations, data pipelines, background processing and databases.",
                       },
                     },
                     {
                       "@type": "Offer",
                       itemOffered: {
                         "@type": "Service",
-                        name: "Automations",
+                        name: "Models & Infrastructure",
                         description:
-                          "Workflow automation, system integrations, and data synchronization.",
-                      },
-                    },
-                    {
-                      "@type": "Offer",
-                      itemOffered: {
-                        "@type": "Service",
-                        name: "Business Consulting",
-                        description:
-                          "Process optimization and strategy aligned with long-term growth.",
+                          "Custom models trained on your data and open models deployed on-premise or in a private cloud.",
                       },
                     },
                   ],
