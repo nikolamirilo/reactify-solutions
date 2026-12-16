@@ -108,7 +108,7 @@ const HeroV2 = () => {
                   className="inline-flex items-center justify-center gap-2 rounded-xl bg-primaryColor px-7 py-3.5 text-base font-semibold text-accentContrast shadow-glowSoft transition-all duration-300 hover:bg-primaryDark hover:shadow-glow"
                 >
                   <FaRegCalendarAlt />
-                  Book a scoping call
+                  Book a call
                 </Link>
               </Magnet>
               <Magnet padding={60} magnetStrength={4}>

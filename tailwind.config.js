@@ -71,6 +71,10 @@ module.exports = withMT({
       animation: {
         "marquee-left": "marquee-left 40s linear infinite",
         "marquee-right": "marquee-right 40s linear infinite",
+        // Layer hero (components/HeroV3)
+        "layer-flow": "layer-flow 1.4s linear infinite",
+        "layer-bob": "layer-bob 6s ease-in-out infinite alternate",
+        "tab-fill": "tab-fill 3s linear both",
       },
       keyframes: {
         "marquee-left": {
@@ -80,6 +84,16 @@ module.exports = withMT({
         "marquee-right": {
           "0%": { transform: "translateX(-25%)" },
           "100%": { transform: "translateX(0%)" },
+        },
+        "layer-flow": {
+          to: { strokeDashoffset: "-26" },
+        },
+        "layer-bob": {
+          to: { transform: "translateY(-5px)" },
+        },
+        "tab-fill": {
+          from: { transform: "scaleX(0)" },
+          to: { transform: "scaleX(1)" },
         },
       },
     },
