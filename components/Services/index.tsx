@@ -11,7 +11,7 @@ const Services = () => {
       <div className="container">
         <SectionTitle
           title="Our Services"
-          paragraph="We specialize in delivering customized digital solutions designed to address your specific requirements and drive your success."
+          paragraph="Each layer of the stack is a service. Hire us for the whole product, or for the layer your team is missing."
           center
         />
 
@@ -23,11 +23,12 @@ const Services = () => {
             hidden: {},
             show: { transition: { staggerChildren: 0.12 } },
           }}
-          className="grid grid-cols-1 gap-x-8 gap-y-14 md:grid-cols-2 lg:grid-cols-3"
+          className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:gap-8"
         >
           {servicesData.map((service) => (
             <motion.div
               key={service.id}
+              className="h-full"
               variants={{
                 hidden: { opacity: 0, y: 32 },
                 show: {

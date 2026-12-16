@@ -40,7 +40,11 @@ export type Service = {
   id: number;
   icon: JSX.Element;
   title: string;
+  /** The service's part in the product, in one line. */
+  story: string;
   paragraph: string;
+  /** Tools named on the card. */
+  tech: string[];
 };
 
 type Author = {
