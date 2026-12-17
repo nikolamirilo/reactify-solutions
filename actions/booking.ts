@@ -187,12 +187,14 @@ export async function rescheduleCall(input: { token: string; startTime: string }
     }
     const moved = await rescheduleBookingByToken(token, new Date(start), new Date(start + CALL_MS));
     if (!moved) return { ok: false, error: "This call can't be changed any more. Please book a new one." };
+    let googleFailed = false;
     if (moved.googleEventId) {
-      await moveCallEvent(moved.googleEventId, moved.startAt, moved.endAt).catch((error) =>
-        console.error("Google Calendar move failed", error)
-      );
+      await moveCallEvent(moved.googleEventId, moved.startAt, moved.endAt).catch((error) => {
+        console.error("Google Calendar move failed", error);
+        googleFailed = true;
+      });
     }
-    await sendBookingConfirmation(moved, before.startAt);
+    await sendBookingConfirmation(moved, before.startAt, googleFailed);
     return { ok: true, manageUrl: `/booking/${token}` };
   } catch (error) {
     if (error instanceof SlotTakenError) {
@@ -207,12 +209,14 @@ export async function cancelCall(token: string): Promise<{ ok: boolean }> {
   try {
     const booking = await cancelBookingByToken(clip(token, 64));
     if (!booking) return { ok: false };
+    let googleFailed = false;
     if (booking.googleEventId) {
-      await cancelCallEvent(booking.googleEventId).catch((error) =>
-        console.error("Google Calendar cancel failed", error)
-      );
+      await cancelCallEvent(booking.googleEventId).catch((error) => {
+        console.error("Google Calendar cancel failed", error);
+        googleFailed = true;
+      });
     }
-    await sendCancellation(booking);
+    await sendCancellation(booking, googleFailed);
     return { ok: true };
   } catch (error) {
     console.error("Cancelling failed", error);

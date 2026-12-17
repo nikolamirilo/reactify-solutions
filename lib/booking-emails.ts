@@ -15,6 +15,8 @@ import { isGoogleCalendarConfigured } from "@/lib/google-calendar";
 const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://www.reactify-solutions.com").replace(/\/$/, "");
 const FROM = process.env.BOOKING_FROM_EMAIL || "office@reactify-solutions.com";
 const NOTIFY = process.env.BOOKING_NOTIFY_EMAIL || "reactify.developer@gmail.com";
+/** Also told, with steps, about every call we have to put in the calendar by hand. */
+const MANUAL = process.env.BOOKING_MANUAL_EMAIL || "office@reactify-solutions.com";
 /** A fixed video room for intro calls, used when Google Calendar isn't set up. Optional. */
 const MEETING_URL = process.env.MEETING_URL || "";
 
@@ -137,10 +139,69 @@ async function send(message: Parameters<typeof resend.emails.send>[0]) {
   if (res.error) throw new Error(`Resend: ${res.error.message}`);
 }
 
+/* ---------- calls to handle by hand ---------- */
+
+/**
+ * A call needs us to act by hand when it isn't in Google Calendar (Google
+ * isn't connected, or adding it failed), or when updating Google failed now.
+ */
+const needsManual = (b: Booking, googleFailed: boolean) => googleFailed || !b.googleEventId;
+
+const toUs = (manual: boolean) => (manual ? [...new Set([NOTIFY, MANUAL])] : NOTIFY);
+
+function manualReason(b: Booking, googleFailed: boolean) {
+  if (googleFailed) return "Updating Google Calendar failed, so your calendar doesn't match this change yet.";
+  if (isGoogleCalendarConfigured()) return "Adding this call to Google Calendar failed, so it isn't in your calendar and has no Meet link.";
+  return "Google Calendar isn't connected, so this call isn't in your calendar and has no Meet link.";
+}
+
+/** A ready email to the visitor with the video link, for us to finish and send. */
+function sendLinkHref(b: Booking) {
+  const first = b.name.split(/\s+/)[0];
+  const subject = `Video link for our call on ${short(b, b.timezone)}`;
+  const body = `Hi ${first},\n\nHere is the link for our call on ${when(b, b.timezone)}:\n\n[paste the link]\n\nTalk soon,\nReactify Solutions`;
+  return `mailto:${b.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+}
+
+function manualSteps(b: Booking, kind: "new" | "moved" | "cancelled", googleFailed: boolean) {
+  const first = esc(b.name.split(/\s+/)[0]);
+  const inGoogle = Boolean(b.googleEventId);
+  const steps =
+    kind === "cancelled"
+      ? [inGoogle ? "Delete the event in Google Calendar. Google tells " + first + "." : "Remove the call from your calendar."]
+      : kind === "moved" && inGoogle
+        ? [`Move the event in Google Calendar to <b>${esc(when(b, SCHEDULE_TIME_ZONE))}</b>. Google tells ${first} and keeps the Meet link.`]
+        : [
+            kind === "moved"
+              ? `Move the call in your calendar to <b>${esc(when(b, SCHEDULE_TIME_ZONE))}</b>. The attached invite has the new time.`
+              : "Put the call in your calendar. The attached invite adds it in one click.",
+            ...(MEETING_URL
+              ? [`${first} already has the fixed video link in their invite. Nothing more to send.`]
+              : [
+                  "Create a video link (Google Meet or Zoom).",
+                  `Send it to ${first}: <a href="${esc(sendLinkHref(b))}" style="color:#92400e;font-weight:600">write the email</a> (it's ready, just paste the link).`,
+                ]),
+          ];
+  return `<div style="margin:0 0 20px;padding:12px 14px;border-radius:10px;background:#fef3c7;color:#78350f">
+<p style="margin:0 0 6px;font-weight:700">Action needed</p>
+<p style="margin:0 0 8px">${esc(manualReason(b, googleFailed))}</p>
+<ol style="margin:0;padding-left:20px">${steps.map((s) => `<li style="margin:2px 0">${s}</li>`).join("")}</ol>
+</div>`;
+}
+
+const manualText = (b: Booking, googleFailed: boolean) =>
+  `\nACTION NEEDED: ${manualReason(b, googleFailed)} Put it in your calendar by hand${
+    MEETING_URL ? "." : ` and email ${b.email} a video link.`
+  }\n`;
+
 /* ---------- messages ---------- */
 
-/** Sends the invite for a new call, or for a call that moved (`movedFrom`). */
-export async function sendBookingConfirmation(b: Booking, movedFrom?: Date) {
+/**
+ * Sends the invite for a new call, or for a call that moved (`movedFrom`).
+ * `googleFailed`: updating Google Calendar failed just now, so we must fix it by hand.
+ */
+export async function sendBookingConfirmation(b: Booking, movedFrom?: Date, googleFailed = false) {
+  const manual = needsManual(b, googleFailed);
   const first = b.name.split(/\s+/)[0];
   const moved = movedFrom ? { ...b, startAt: movedFrom } : null;
   const visitor = send({
@@ -193,11 +254,13 @@ ${row("About", esc(topicLabel(b.topic)))}
 
   const us = send({
     from: `Website bookings <${FROM}>`,
-    to: NOTIFY,
+    to: toUs(manual),
     reply_to: b.email,
-    subject: moved
-      ? `Moved: ${b.name}, now ${short(b, SCHEDULE_TIME_ZONE)}`
-      : `New call: ${b.name}, ${short(b, SCHEDULE_TIME_ZONE)}`,
+    subject:
+      (manual ? "Action needed: " : "") +
+      (moved
+        ? `Moved: ${b.name}, now ${short(b, SCHEDULE_TIME_ZONE)}`
+        : `New call: ${b.name}, ${short(b, SCHEDULE_TIME_ZONE)}`),
     attachments: attachments(b, "REQUEST"),
     text: [
       moved
@@ -206,11 +269,13 @@ ${row("About", esc(topicLabel(b.topic)))}
       `When: ${when(b, SCHEDULE_TIME_ZONE)} (their time: ${when(b, b.timezone)})`,
       `About: ${topicLabel(b.topic)}`,
       b.note ? `\nNote:\n${b.note}` : "",
+      manual ? manualText(b, googleFailed) : "",
       `\nCancel: ${manageUrl(b.token)}`,
     ].join("\n"),
     html: page(
       moved ? `${b.name} moved their call` : `New call with ${b.name}`,
-      `<table style="border-collapse:collapse;margin:0 0 20px">
+      `${manual ? manualSteps(b, moved ? "moved" : "new", googleFailed) : ""}
+<table style="border-collapse:collapse;margin:0 0 20px">
 ${row("When", `<b>${esc(when(b, SCHEDULE_TIME_ZONE))}</b>`)}
 ${moved ? row("Was", `<s>${esc(when(moved, SCHEDULE_TIME_ZONE))}</s>`) : ""}
 ${row("Their time", esc(when(b, b.timezone)))}
@@ -221,8 +286,8 @@ ${videoLink(b) ? row("Video", where(b)) : ""}
 ${b.note ? row("Note", esc(b.note).replace(/\n/g, "<br>")) : ""}
 </table>
 ${
-        isGoogleCalendarConfigured() && !b.googleEventId
-          ? `<p style="margin:0 0 20px;padding:10px 12px;border-radius:8px;background:#fef3c7;color:#92400e">This call could not be added to Google Calendar, so it has no Meet link. The invite file is attached instead. Check the GOOGLE_ settings in Vercel, and the server logs.</p>`
+        manual && isGoogleCalendarConfigured()
+          ? `<p style="margin:0 0 20px;color:#64748b;font-size:13px">To fix it for next time, check the GOOGLE_ settings in Vercel and the server logs.</p>`
           : ""
       }
 <p style="margin:0 0 8px">${button(manageUrl(b.token), "View or cancel")}</p>
@@ -234,8 +299,10 @@ ${
   for (const r of results) if (r.status === "rejected") console.error("Booking email failed", r.reason);
 }
 
-export async function sendCancellation(b: Booking) {
+/** `googleFailed`: deleting the Google Calendar event failed, so we must remove it by hand. */
+export async function sendCancellation(b: Booking, googleFailed = false) {
   const first = b.name.split(/\s+/)[0];
+  const manual = needsManual(b, googleFailed);
   const results = await Promise.allSettled([
     send({
       from: `Reactify Solutions <${FROM}>`,
@@ -252,14 +319,16 @@ export async function sendCancellation(b: Booking) {
     }),
     send({
       from: `Website bookings <${FROM}>`,
-      to: NOTIFY,
+      to: toUs(manual),
       reply_to: b.email,
-      subject: `Cancelled: ${b.name}, ${short(b, SCHEDULE_TIME_ZONE)}`,
+      subject: `${manual ? "Action needed: " : ""}Cancelled: ${b.name}, ${short(b, SCHEDULE_TIME_ZONE)}`,
       attachments: attachments(b, "CANCEL"),
-      text: `${b.name} <${b.email}> cancelled the call on ${when(b, SCHEDULE_TIME_ZONE)}.`,
+      text: `${b.name} <${b.email}> cancelled the call on ${when(b, SCHEDULE_TIME_ZONE)}.${
+        manual ? `\nACTION NEEDED: ${manualReason(b, googleFailed)} Remove the call from your calendar by hand.` : ""
+      }`,
       html: page(
         `${b.name} cancelled`,
-        `<p style="margin:0">The call on <b>${esc(when(b, SCHEDULE_TIME_ZONE))}</b> is cancelled. That time is free again.</p>`
+        `${manual ? manualSteps(b, "cancelled", googleFailed) : ""}<p style="margin:0">The call on <b>${esc(when(b, SCHEDULE_TIME_ZONE))}</b> is cancelled. That time is free again.</p>`
       ),
     }),
   ]);
