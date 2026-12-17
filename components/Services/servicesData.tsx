@@ -3,30 +3,43 @@ import { Service } from "@/types";
 import { layers } from "../HeroV3/layers";
 
 /**
- * What each service adds to its layer: the icon and the longer description.
- * Names, one-line stories and tools come from the hero's layers, so the two
- * sections cannot drift apart.
+ * What each service adds to its layer: the icon and what we build, in three
+ * short lines. Names and one-line stories come from the hero's layers, so the
+ * two sections cannot drift apart. Tools are listed in the Technologies
+ * section, not on the cards.
  */
-const details: Record<string, Pick<Service, "icon" | "paragraph">> = {
+const details: Record<string, Pick<Service, "icon" | "points">> = {
   apps: {
-    icon: <MonitorSmartphone size={40} />,
-    paragraph:
-      "We design and build the product your users open every day: web apps, dashboards and SaaS products, plus iOS and Android apps from one React Native codebase. Fast on every device and built to take new features.",
+    icon: <MonitorSmartphone size={24} />,
+    points: [
+      "Web apps, dashboards and SaaS products",
+      "iOS and Android apps from one React Native codebase",
+      "Admin panels and internal tools",
+    ],
   },
   agents: {
-    icon: <BrainCircuit size={40} />,
-    paragraph:
-      "We build agents and assistants that do real work inside your product. They plan a task, call your tools and APIs, and answer from your own documents and data. Each one is tested and guarded before it reaches users.",
+    icon: <BrainCircuit size={24} />,
+    points: [
+      "Agents that plan, use tools and finish tasks",
+      "Answers grounded in your own documents and data",
+      "Tested and guarded before they reach users",
+    ],
   },
   backend: {
-    icon: <DatabaseZap size={40} />,
-    paragraph:
-      "We build what runs behind the screen: APIs, integrations with the systems you already use, data pipelines and background processing, and the databases underneath, with authentication and storage included.",
+    icon: <DatabaseZap size={24} />,
+    points: [
+      "APIs and integrations with the systems you use",
+      "Data pipelines and background processing",
+      "Databases, authentication and storage",
+    ],
   },
   models: {
-    icon: <Cpu size={40} />,
-    paragraph:
-      "When a hosted API is not an option, we train models on your data and deploy open models on your own servers. On-premise or private cloud, so your data stays where it has to.",
+    icon: <Cpu size={24} />,
+    points: [
+      "Custom models trained on your data",
+      "Open models deployed on your own servers",
+      "On-premise and private cloud setups",
+    ],
   },
 };
 
@@ -34,7 +47,6 @@ const servicesData: Service[] = layers.map((layer, index) => ({
   id: index + 1,
   title: layer.name,
   story: layer.story,
-  tech: layer.tech,
   ...details[layer.id],
 }));
 

@@ -42,9 +42,8 @@ export type Service = {
   title: string;
   /** The service's part in the product, in one line. */
   story: string;
-  paragraph: string;
-  /** Tools named on the card. */
-  tech: string[];
+  /** What we build, in three short lines. */
+  points: string[];
 };
 
 type Author = {

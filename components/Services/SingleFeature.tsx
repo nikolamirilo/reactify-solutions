@@ -1,10 +1,12 @@
 "use client";
+import { FiCheck } from "react-icons/fi";
 import { Service } from "@/types";
 import SpotlightCard from "../react-bits/SpotlightCard";
 import ClickSpark from "../react-bits/ClickSpark";
 
+/** A compact service card: icon beside the name, layer number at the right, three lines below. */
 const SingleService = ({ service }: { service: Service }) => {
-  const { id, icon, title, story, paragraph, tech } = service;
+  const { id, icon, title, story, points } = service;
   const number = String(id).padStart(2, "0");
 
   return (
@@ -18,39 +20,35 @@ const SingleService = ({ service }: { service: Service }) => {
       <SpotlightCard
         spotlightColor="rgba(0, 212, 200, 0.22)"
         spotlightSize={360}
-        className="group flex h-full flex-col rounded-2xl border border-darkBorder bg-darkSurface/40 p-6 backdrop-blur-sm transition-colors duration-500 hover:border-primaryColor/30 sm:p-8"
+        className="group grid h-full grid-cols-[48px_minmax(0,1fr)_auto] content-start gap-x-3.5 rounded-2xl border border-darkBorder bg-darkSurface/40 px-6 py-[22px] backdrop-blur-sm transition-colors duration-500 hover:border-primaryColor/30"
       >
-        <div className="mb-6 flex items-start justify-between gap-4">
-          <div
-            className="relative flex h-[72px] w-[72px] shrink-0 items-center justify-center rounded-2xl border border-darkBorder bg-darkSurface/80 text-primaryColor transition-all duration-500 ease-out group-hover:-translate-y-1 group-hover:border-primaryColor/40 group-hover:bg-primaryColor group-hover:text-accentContrast group-hover:shadow-glow"
-            style={{ animation: "iconPulse 3s ease-in-out infinite" }}
-          >
-            <span className="inline-flex transition-transform duration-500 ease-out group-hover:rotate-6 group-hover:scale-110">
-              {icon}
-            </span>
-          </div>
-          <span className="font-mono text-xs uppercase tracking-[0.2em] text-textFaint transition-colors duration-500 group-hover:text-primaryColor">
-            layer {number}
+        <div
+          className="relative col-start-1 row-span-2 row-start-1 flex h-12 w-12 items-center justify-center self-center rounded-xl border border-darkBorder bg-darkSurface/80 text-primaryColor transition-all duration-500 ease-out group-hover:-translate-y-0.5 group-hover:border-primaryColor/40 group-hover:bg-primaryColor group-hover:text-accentContrast group-hover:shadow-glow"
+          style={{ animation: "iconPulse 3s ease-in-out infinite" }}
+        >
+          <span className="inline-flex transition-transform duration-500 ease-out group-hover:rotate-6 group-hover:scale-110">
+            {icon}
           </span>
         </div>
 
-        <h3 className="font-display text-xl font-semibold text-white sm:text-2xl">
+        <h3 className="col-start-2 row-start-1 self-end font-display text-xl font-semibold leading-tight text-white">
           {title}
         </h3>
-        <p className="mt-1.5 text-base font-medium text-primaryColor">
+        <span className="col-start-3 row-start-1 mt-1 self-start font-mono text-[11px] uppercase tracking-[0.2em] text-textFaint transition-colors duration-500 group-hover:text-primaryColor">
+          layer {number}
+        </span>
+        <p className="col-span-2 col-start-2 row-start-2 mt-0.5 text-[15px] font-medium text-primaryColor">
           {story}
         </p>
-        <p className="mt-4 text-base leading-relaxed text-textSecondary">
-          {paragraph}
-        </p>
 
-        <ul className="mt-auto flex flex-wrap gap-2 pt-6">
-          {tech.map((tool) => (
+        <ul className="col-span-3 mt-4 grid gap-1.5">
+          {points.map((point) => (
             <li
-              key={tool}
-              className="rounded-full border border-darkBorderStrong bg-dark/60 px-3 py-1 font-mono text-xs text-textSecondary"
+              key={point}
+              className="grid grid-cols-[18px_minmax(0,1fr)] gap-2.5 text-[15px] leading-snug text-textSecondary"
             >
-              {tool}
+              <FiCheck aria-hidden className="mt-[3px] text-accentGreen" strokeWidth={3} />
+              {point}
             </li>
           ))}
         </ul>

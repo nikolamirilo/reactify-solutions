@@ -1,7 +1,6 @@
 "use client";
 
 import { motion } from "framer-motion";
-import SectionTitle from "../Common/SectionTitle";
 import SingleService from "./SingleFeature";
 import servicesData from "./servicesData";
 
@@ -9,11 +8,20 @@ const Services = () => {
   return (
     <section id="services" className="py-16 md:py-20 lg:py-28">
       <div className="container">
-        <SectionTitle
-          title="Our Services"
-          paragraph="Each layer of the stack is a service. Hire us for the whole product, or for the layer your team is missing."
-          center
-        />
+        <div className="mb-8 grid items-end gap-4 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:gap-12">
+          <div>
+            <p className="font-mono text-xs uppercase tracking-[0.2em] text-textFaint">
+              / what we do
+            </p>
+            <h2 className="mt-4 font-display text-[32px] font-semibold leading-[1.08] text-textPrimary [text-wrap:balance] lg:text-[44px]">
+              What we build
+            </h2>
+          </div>
+          <p className="max-w-[480px] text-base leading-relaxed text-textSecondary sm:text-lg lg:justify-self-end">
+            Four services, one for each layer of an AI product. Hire us for the
+            whole product, or only for the layer your team is missing.
+          </p>
+        </div>
 
         <motion.div
           initial="hidden"
@@ -23,7 +31,7 @@ const Services = () => {
             hidden: {},
             show: { transition: { staggerChildren: 0.12 } },
           }}
-          className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:gap-8"
+          className="grid grid-cols-1 gap-4 md:grid-cols-2"
         >
           {servicesData.map((service) => (
             <motion.div

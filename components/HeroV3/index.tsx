@@ -1,10 +1,10 @@
 "use client";
 
 import Link from "next/link";
+import { BookButton } from "@/components/Booking/BookingProvider";
 import { FocusEvent, useCallback, useEffect, useRef, useState } from "react";
 import { motion, useInView, useReducedMotion } from "framer-motion";
 import { FaRegCalendarAlt } from "react-icons/fa";
-import { FiCheck } from "react-icons/fi";
 import CountUp from "../react-bits/CountUp";
 import Magnet from "../react-bits/Magnet";
 import { usePreloadReady } from "@/hooks/usePreloadReady";
@@ -39,7 +39,7 @@ type Stat = {
 const stats: Stat[] = [
   { to: 5, label: "products shipped" },
   { to: 3000, suffix: "+", separator: ",", label: "users" },
-  { display: "weeks", label: "to launch" },
+  { display: "weekly", label: "demos" },
 ];
 
 const HeroV3 = () => {
@@ -94,7 +94,7 @@ const HeroV3 = () => {
             <motion.div variants={fadeUp}>
               <span className="inline-flex items-center gap-2 rounded-full border border-darkBorder bg-darkSurface/70 px-4 py-1.5 font-mono text-xs uppercase tracking-[0.14em] text-textSecondary backdrop-blur-sm">
                 <span className="h-1.5 w-1.5 rounded-full bg-accentGreen shadow-[0_0_8px_rgba(74,222,128,0.85)]" />
-                no sales · talk to builders
+                software studio · EU · remote
               </span>
             </motion.div>
 
@@ -102,18 +102,19 @@ const HeroV3 = () => {
               variants={fadeUp}
               className="mt-8 font-display text-4xl font-semibold leading-[1.08] text-white [text-wrap:balance] sm:text-5xl xl:text-[46px] 2xl:text-[54px]"
             >
-              <span className="block">From the screen to the model.</span>
+              <span className="block">We build your whole AI product.</span>
               <span className="text-gradient-accent block pb-[0.1em]">
-                One team builds every layer.
+                One senior team, every layer.
               </span>
             </motion.h1>
 
             <motion.p
               variants={fadeUp}
-              className="mt-5 max-w-[520px] text-base leading-relaxed text-textSecondary sm:text-lg"
+              className="mt-5 max-w-[540px] text-base leading-relaxed text-textSecondary sm:text-lg"
             >
-              Most AI products need four kinds of engineer. Ours work as one
-              senior team, so nothing is lost between vendors.
+              Web and mobile apps, AI agents, backend and data pipelines, and
+              models that run on your own servers. Hire us for the whole
+              product, or for the layer you&rsquo;re missing.
             </motion.p>
 
             <motion.div
@@ -121,13 +122,10 @@ const HeroV3 = () => {
               className="mt-8 flex flex-col gap-3 sm:flex-row"
             >
               <Magnet padding={60} magnetStrength={4}>
-                <Link
-                  href="/contact"
-                  className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-primaryColor px-7 py-3.5 text-base font-semibold text-accentContrast shadow-glowSoft transition-all duration-300 hover:bg-primaryDark hover:shadow-glow"
-                >
+                <BookButton className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-primaryColor px-7 py-3.5 text-base font-semibold text-accentContrast shadow-glowSoft transition-all duration-300 hover:bg-primaryDark hover:shadow-glow">
                   <FaRegCalendarAlt />
                   Book a call
-                </Link>
+                </BookButton>
               </Magnet>
               <Magnet padding={60} magnetStrength={4}>
                 <Link
@@ -138,6 +136,17 @@ const HeroV3 = () => {
                 </Link>
               </Magnet>
             </motion.div>
+
+            <motion.p
+              variants={fadeUp}
+              className="mt-3.5 flex flex-wrap items-center gap-x-3 gap-y-1.5 font-mono text-xs tracking-[0.04em] text-textColor"
+            >
+              <b className="font-medium text-textSecondary">Free</b>
+              <i aria-hidden className="h-[3px] w-[3px] rounded-full bg-textDim" />
+              <b className="font-medium text-textSecondary">30 min</b>
+              <i aria-hidden className="h-[3px] w-[3px] rounded-full bg-textDim" />
+              <span>engineers, not sales</span>
+            </motion.p>
 
             <motion.ul
               variants={fadeUp}
@@ -209,7 +218,7 @@ const HeroV3 = () => {
                           on ? "text-primaryColor" : "text-textFaint"
                         }`}
                       >
-                        0{i + 1}
+                        0{i + 1} {layer.short}
                         <span className="relative mt-2 block h-[3px] overflow-hidden rounded-full bg-darkBorderStrong">
                           {on && (
                             <span
@@ -251,33 +260,16 @@ const HeroV3 = () => {
                         <p className="mt-1.5 text-[15px] text-textSecondary">
                           {layer.story}
                         </p>
-                        <ul className="mt-4 grid gap-2">
-                          {layer.points.map((point) => (
-                            <li
-                              key={point}
-                              className="flex items-start gap-2.5 text-[15px] leading-snug text-textSecondary"
-                            >
-                              <FiCheck
-                                aria-hidden
-                                className="mt-[3px] shrink-0 text-accentGreen"
-                              />
-                              {point}
-                            </li>
-                          ))}
-                        </ul>
-                        <ul
-                          aria-label="Tools"
-                          className="mt-auto flex flex-wrap gap-1.5 pt-5"
+                        <p className="mt-4 text-[15px] leading-snug text-textSecondary">
+                          {layer.summary}
+                        </p>
+                        <Link
+                          href="/#services"
+                          tabIndex={on ? undefined : -1}
+                          className="mt-auto inline-flex min-h-[32px] w-fit items-center pt-4 text-sm font-semibold text-primaryColor hover:underline hover:underline-offset-4"
                         >
-                          {layer.tech.map((tool) => (
-                            <li
-                              key={tool}
-                              className="rounded-full border border-darkBorderStrong bg-darkElevated px-2.5 py-1 font-mono text-[11px] text-textSecondary"
-                            >
-                              {tool}
-                            </li>
-                          ))}
-                        </ul>
+                          See the service <span aria-hidden className="ml-1">→</span>
+                        </Link>
                       </div>
                     );
                   })}

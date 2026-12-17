@@ -6,6 +6,7 @@ import InfoModal from "../Modal/InfoModal";
 import { ImSpinner9 } from "react-icons/im";
 import { HiArrowRight } from "react-icons/hi2";
 import { FiMail, FiCalendar, FiBookOpen } from "react-icons/fi";
+import { useBooking } from "@/components/Booking/BookingProvider";
 
 const QUICK_PICKS = [
   "Project quote",
@@ -62,8 +63,8 @@ const CHANNELS = [
   {
     icon: <FiCalendar className="h-4 w-4" />,
     title: "Book a 30-min intro call",
-    sub: "calendly.com/reactify-developer",
-    href: "https://calendly.com/reactify-developer/30min",
+    sub: "pick a time that suits you",
+    href: "#book-a-call",
   },
   {
     icon: <FiBookOpen className="h-4 w-4" />,
@@ -74,6 +75,7 @@ const CHANNELS = [
 ];
 
 const ReachOut = () => {
+  const openBooking = useBooking();
   const [email, setEmail] = useState("");
   const [subject, setSubject] = useState("");
   const [message, setMessage] = useState("");
@@ -422,28 +424,45 @@ const ReachOut = () => {
                 Reach us directly.
               </h3>
               <div className="mt-5 flex flex-col gap-2">
-                {CHANNELS.map((c) => (
-                  <a
-                    key={c.title}
-                    href={c.href}
-                    target={c.href.startsWith("http") ? "_blank" : undefined}
-                    rel={c.href.startsWith("http") ? "noreferrer" : undefined}
-                    className="group flex items-center gap-3 rounded-xl border border-darkBorder bg-darkElevated px-3.5 py-3 transition-all hover:border-primaryColor/40 hover:bg-darkSurface"
-                  >
-                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-darkBorder bg-darkSurface text-primaryColor">
-                      {c.icon}
-                    </span>
-                    <div className="min-w-0 flex-1">
-                      <div className="text-sm font-semibold text-white">
-                        {c.title}
+                {CHANNELS.map((c) => {
+                  const className =
+                    "group flex w-full items-center gap-3 rounded-xl border border-darkBorder bg-darkElevated px-3.5 py-3 text-left transition-all hover:border-primaryColor/40 hover:bg-darkSurface";
+                  const inner = (
+                    <>
+                      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-darkBorder bg-darkSurface text-primaryColor">
+                        {c.icon}
+                      </span>
+                      <div className="min-w-0 flex-1">
+                        <div className="text-sm font-semibold text-white">
+                          {c.title}
+                        </div>
+                        <div className="truncate font-mono text-[11px] text-textColor">
+                          {c.sub}
+                        </div>
                       </div>
-                      <div className="truncate font-mono text-[11px] text-textColor">
-                        {c.sub}
-                      </div>
-                    </div>
-                    <HiArrowRight className="h-4 w-4 shrink-0 text-textColor transition-transform group-hover:translate-x-1 group-hover:text-primaryColor" />
-                  </a>
-                ))}
+                      <HiArrowRight className="h-4 w-4 shrink-0 text-textColor transition-transform group-hover:translate-x-1 group-hover:text-primaryColor" />
+                    </>
+                  );
+                  // The call channel opens the booking dialog in place.
+                  if (c.href === "#book-a-call") {
+                    return (
+                      <button key={c.title} type="button" className={className} onClick={() => openBooking()}>
+                        {inner}
+                      </button>
+                    );
+                  }
+                  return (
+                    <a
+                      key={c.title}
+                      href={c.href}
+                      target={c.href.startsWith("http") ? "_blank" : undefined}
+                      rel={c.href.startsWith("http") ? "noreferrer" : undefined}
+                      className={className}
+                    >
+                      {inner}
+                    </a>
+                  );
+                })}
               </div>
             </div>
           </aside>
