@@ -21,6 +21,9 @@ export type Booking = {
   status: "confirmed" | "cancelled";
   /** Goes up each time the call moves, so calendars update the same event. */
   sequence: number;
+  /** The event in our Google Calendar, when Google Calendar is set up. */
+  googleEventId: string | null;
+  meetUrl: string | null;
 };
 
 export class SlotTakenError extends Error {}
@@ -48,6 +51,8 @@ function ensureTable() {
       created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
       cancelled_at TIMESTAMPTZ
     )`;
+    await sql`ALTER TABLE call_bookings ADD COLUMN IF NOT EXISTS google_event_id TEXT`;
+    await sql`ALTER TABLE call_bookings ADD COLUMN IF NOT EXISTS meet_url TEXT`;
     await sql`CREATE UNIQUE INDEX IF NOT EXISTS call_bookings_one_per_slot
       ON call_bookings (start_at) WHERE status = 'confirmed'`;
   })().catch((error) => {
@@ -69,6 +74,8 @@ const toBooking = (row: Record<string, any>): Booking => ({
   note: row.note,
   status: row.status,
   sequence: row.sequence ?? 0,
+  googleEventId: row.google_event_id ?? null,
+  meetUrl: row.meet_url ?? null,
 });
 
 /** Start times (epoch ms) of confirmed calls between two instants. */
@@ -87,7 +94,9 @@ export async function upcomingCount(email: string): Promise<number> {
   return rows[0]?.n ?? 0;
 }
 
-export async function insertBooking(input: Omit<Booking, "id" | "token" | "status" | "sequence">): Promise<Booking> {
+export async function insertBooking(
+  input: Omit<Booking, "id" | "token" | "status" | "sequence" | "googleEventId" | "meetUrl">
+): Promise<Booking> {
   await ensureTable();
   const token = randomBytes(24).toString("base64url");
   try {
@@ -101,6 +110,16 @@ export async function insertBooking(input: Omit<Booking, "id" | "token" | "statu
     if (error?.code === "23505") throw new SlotTakenError("That time is already booked.");
     throw error;
   }
+}
+
+/** Remembers the Google Calendar event made for a call. */
+export async function setGoogleEvent(token: string, eventId: string, meetUrl: string): Promise<Booking | null> {
+  await ensureTable();
+  const rows = await db()`UPDATE call_bookings
+    SET google_event_id = ${eventId}, meet_url = ${meetUrl || null}
+    WHERE token = ${token}
+    RETURNING *`;
+  return rows[0] ? toBooking(rows[0]) : null;
 }
 
 export async function findBooking(token: string): Promise<Booking | null> {

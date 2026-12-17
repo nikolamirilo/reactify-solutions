@@ -18,6 +18,7 @@ export default function ManageCall(props: {
   name: string;
   email: string;
   topic: string;
+  meetUrl: string;
   cancelled: boolean;
   past: boolean;
 }) {
@@ -69,6 +70,16 @@ export default function ManageCall(props: {
       <dl className="mt-4 grid grid-cols-[auto_minmax(0,1fr)] gap-x-5 gap-y-1.5 text-[15px]">
         <dt className="text-textColor">About</dt>
         <dd className="text-textSecondary">{props.topic}</dd>
+        {props.meetUrl && !cancelled && !props.past && (
+          <>
+            <dt className="text-textColor">Join</dt>
+            <dd className="truncate">
+              <a href={props.meetUrl} target="_blank" rel="noopener noreferrer" className="font-semibold text-primaryColor underline-offset-4 hover:underline">
+                {props.meetUrl.replace(/^https?:\/\//, "")}
+              </a>
+            </dd>
+          </>
+        )}
         <dt className="text-textColor">Invite sent to</dt>
         <dd className="truncate text-textSecondary">{props.email}</dd>
       </dl>

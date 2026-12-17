@@ -2,18 +2,26 @@ import { resend } from "@/lib/resend";
 import { topicLabel } from "@/constants/booking";
 import { CALL_MINUTES, SCHEDULE_TIME_ZONE } from "@/lib/schedule";
 import type { Booking } from "@/lib/bookings";
+import { isGoogleCalendarConfigured } from "@/lib/google-calendar";
 
 /**
- * Emails for booked calls: a confirmation to the visitor and a notice to us,
- * each with a calendar invite (.ics) that Gmail, Outlook and Apple Calendar
- * can add in one click. Cancelling sends a cancellation the same way.
+ * Emails for booked calls: a confirmation to the visitor and a notice to us.
+ * When Google Calendar is set up (lib/google-calendar.ts), Google sends the
+ * calendar invite with the Meet link, so these emails carry no invite file.
+ * Without it, each email carries a calendar invite (.ics) that Gmail, Outlook
+ * and Apple Calendar can add in one click, and cancelling sends a cancellation.
  */
 
 const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://www.reactify-solutions.com").replace(/\/$/, "");
 const FROM = process.env.BOOKING_FROM_EMAIL || "office@reactify-solutions.com";
 const NOTIFY = process.env.BOOKING_NOTIFY_EMAIL || "reactify.developer@gmail.com";
-/** A fixed video room for intro calls (Google Meet, Zoom...). Optional. */
+/** A fixed video room for intro calls, used when Google Calendar isn't set up. Optional. */
 const MEETING_URL = process.env.MEETING_URL || "";
+
+/** The call's video link: its own Google Meet, or the fixed room. */
+const videoLink = (b: Booking) => b.meetUrl || MEETING_URL;
+/** Google sends its own invite for calls in Google Calendar. */
+const hasGoogleInvite = (b: Booking) => Boolean(b.googleEventId);
 
 export const manageUrl = (token: string) => `${SITE_URL}/booking/${token}`;
 
@@ -62,7 +70,7 @@ const fold = (line: string) => {
 function invite(b: Booking, method: "REQUEST" | "CANCEL") {
   const description = [
     `Intro call with Reactify Solutions about: ${topicLabel(b.topic)}.`,
-    MEETING_URL ? `Join: ${MEETING_URL}` : "We send the video link before the call.",
+    videoLink(b) ? `Join: ${videoLink(b)}` : "We send the video link before the call.",
     `Change or cancel: ${manageUrl(b.token)}`,
   ].join("\n");
   const lines = [
@@ -79,7 +87,7 @@ function invite(b: Booking, method: "REQUEST" | "CANCEL") {
     `DTEND:${icsTime(b.endAt)}`,
     `SUMMARY:${icsText(`Reactify Solutions × ${b.name}`)}`,
     `DESCRIPTION:${icsText(description)}`,
-    `LOCATION:${icsText(MEETING_URL || "Video call")}`,
+    `LOCATION:${icsText(videoLink(b) || "Video call")}`,
     `ORGANIZER;CN=Reactify Solutions:mailto:${FROM}`,
     `ATTENDEE;CN=${icsText(b.name)};ROLE=REQ-PARTICIPANT;PARTSTAT=ACCEPTED:mailto:${b.email}`,
     `STATUS:${method === "CANCEL" ? "CANCELLED" : "CONFIRMED"}`,
@@ -108,9 +116,14 @@ ${body}
 <p style="margin:16px 4px 0;font-size:12px;color:#94a3b8">Reactify Solutions · ${esc(SITE_URL.replace(/^https?:\/\//, ""))}</p>
 </div></body></html>`;
 
-const where = MEETING_URL
-  ? `<a href="${esc(MEETING_URL)}" style="color:#0891b2">${esc(MEETING_URL)}</a>`
-  : "Video call. We send you the link before the call.";
+const where = (b: Booking) =>
+  videoLink(b)
+    ? `<a href="${esc(videoLink(b))}" style="color:#0891b2">${esc(videoLink(b).replace(/^https?:\/\//, ""))}</a>`
+    : "Video call. We send you the link before the call.";
+
+/** Our own invite file, only for calls that Google Calendar doesn't send an invite for. */
+const attachments = (b: Booking, method: "REQUEST" | "CANCEL") =>
+  hasGoogleInvite(b) ? undefined : [attachment(b, method)];
 
 const attachment = (b: Booking, method: "REQUEST" | "CANCEL") => ({
   filename: method === "CANCEL" ? "cancelled-call.ics" : "invite.ics",
@@ -137,7 +150,7 @@ export async function sendBookingConfirmation(b: Booking, movedFrom?: Date) {
     subject: moved
       ? `Your call moved to ${short(b, b.timezone)}`
       : `Your call with Reactify Solutions: ${short(b, b.timezone)}`,
-    attachments: [attachment(b, "REQUEST")],
+    attachments: attachments(b, "REQUEST"),
     text: [
       `Hi ${first},`,
       "",
@@ -145,10 +158,12 @@ export async function sendBookingConfirmation(b: Booking, movedFrom?: Date) {
         ? `Your intro call moved from ${when(moved, b.timezone)}.`
         : `Your ${CALL_MINUTES}-minute intro call is booked.`,
       `When: ${when(b, b.timezone)}`,
-      `Where: ${MEETING_URL || "Video call. We send you the link before the call."}`,
+      `Where: ${videoLink(b) || "Video call. We send you the link before the call."}`,
       `About: ${topicLabel(b.topic)}`,
       "",
-      "The attached invite adds it to your calendar.",
+      hasGoogleInvite(b)
+        ? "Google Calendar sends you the invite separately."
+        : "The attached invite adds it to your calendar.",
       `Need another time? Change or cancel here: ${manageUrl(b.token)}`,
       "",
       "Talk soon,",
@@ -158,15 +173,19 @@ export async function sendBookingConfirmation(b: Booking, movedFrom?: Date) {
       moved ? `Your call has a new time, ${first}.` : `You're booked, ${first}.`,
       `<p style="margin:0 0 16px">${
         moved
-          ? `Your call moved from <s>${esc(when(moved, b.timezone))}</s>. The attached invite updates your calendar.`
+          ? `Your call moved from <s>${esc(when(moved, b.timezone))}</s>. ${hasGoogleInvite(b) ? "Your calendar invite updates too." : "The attached invite updates your calendar."}`
           : `Your ${CALL_MINUTES}-minute intro call is in the calendar. You'll talk with the engineers who would build it.`
       }</p>
 <table style="border-collapse:collapse;margin:0 0 20px">
 ${row("When", `<b>${esc(when(b, b.timezone))}</b>`)}
-${row("Where", where)}
+${row("Where", where(b))}
 ${row("About", esc(topicLabel(b.topic)))}
 </table>
-<p style="margin:0 0 20px">The attached invite adds the call to your calendar.</p>
+<p style="margin:0 0 20px">${
+        hasGoogleInvite(b)
+          ? "The calendar invite comes from Google Calendar in a separate email."
+          : "The attached invite adds the call to your calendar."
+      }</p>
 <p style="margin:0 0 8px">${button(manageUrl(b.token), "Change or cancel")}</p>
 <p style="margin:16px 0 0;color:#64748b;font-size:13px">Questions before the call? Just reply to this email.</p>`
     ),
@@ -179,7 +198,7 @@ ${row("About", esc(topicLabel(b.topic)))}
     subject: moved
       ? `Moved: ${b.name}, now ${short(b, SCHEDULE_TIME_ZONE)}`
       : `New call: ${b.name}, ${short(b, SCHEDULE_TIME_ZONE)}`,
-    attachments: [attachment(b, "REQUEST")],
+    attachments: attachments(b, "REQUEST"),
     text: [
       moved
         ? `${b.name} <${b.email}> moved their call from ${when(moved, SCHEDULE_TIME_ZONE)}.`
@@ -198,8 +217,14 @@ ${row("Their time", esc(when(b, b.timezone)))}
 ${row("Name", esc(b.name))}
 ${row("Email", `<a href="mailto:${esc(b.email)}" style="color:#0891b2">${esc(b.email)}</a>`)}
 ${row("About", esc(topicLabel(b.topic)))}
+${videoLink(b) ? row("Video", where(b)) : ""}
 ${b.note ? row("Note", esc(b.note).replace(/\n/g, "<br>")) : ""}
 </table>
+${
+        isGoogleCalendarConfigured() && !b.googleEventId
+          ? `<p style="margin:0 0 20px;padding:10px 12px;border-radius:8px;background:#fef3c7;color:#92400e">This call could not be added to Google Calendar, so it has no Meet link. The invite file is attached instead. Check the GOOGLE_ settings in Vercel, and the server logs.</p>`
+          : ""
+      }
 <p style="margin:0 0 8px">${button(manageUrl(b.token), "View or cancel")}</p>
 <p style="margin:16px 0 0;color:#64748b;font-size:13px">Reply to this email to write to ${esc(b.name.split(/\s+/)[0])}.</p>`
     ),
@@ -217,11 +242,11 @@ export async function sendCancellation(b: Booking) {
       to: b.email,
       reply_to: NOTIFY,
       subject: `Cancelled: your call on ${short(b, b.timezone)}`,
-      attachments: [attachment(b, "CANCEL")],
+      attachments: attachments(b, "CANCEL"),
       text: `Hi ${first},\n\nYour call on ${when(b, b.timezone)} is cancelled.\nPick a new time any time: ${SITE_URL}/#book-a-call\n\nReactify Solutions`,
       html: page(
         "Your call is cancelled",
-        `<p style="margin:0 0 20px">Your call on <b>${esc(when(b, b.timezone))}</b> is cancelled. The attachment removes it from your calendar.</p>
+        `<p style="margin:0 0 20px">Your call on <b>${esc(when(b, b.timezone))}</b> is cancelled.${hasGoogleInvite(b) ? "" : " The attachment removes it from your calendar."}</p>
 <p style="margin:0">${button(`${SITE_URL}/#book-a-call`, "Pick a new time")}</p>`
       ),
     }),
@@ -230,7 +255,7 @@ export async function sendCancellation(b: Booking) {
       to: NOTIFY,
       reply_to: b.email,
       subject: `Cancelled: ${b.name}, ${short(b, SCHEDULE_TIME_ZONE)}`,
-      attachments: [attachment(b, "CANCEL")],
+      attachments: attachments(b, "CANCEL"),
       text: `${b.name} <${b.email}> cancelled the call on ${when(b, SCHEDULE_TIME_ZONE)}.`,
       html: page(
         `${b.name} cancelled`,

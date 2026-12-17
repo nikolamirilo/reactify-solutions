@@ -28,6 +28,7 @@ export default async function BookingPage({ params }: { params: Promise<{ token:
           name={booking.name}
           email={booking.email}
           topic={topicLabel(booking.topic)}
+          meetUrl={booking.meetUrl ?? ""}
           cancelled={booking.status === "cancelled"}
           past={booking.startAt.getTime() < Date.now()}
         />

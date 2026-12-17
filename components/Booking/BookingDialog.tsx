@@ -70,6 +70,7 @@ export default function BookingDialog({ request }: { request: BookingRequest | n
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [manageUrl, setManageUrl] = useState("");
+  const [meetUrl, setMeetUrl] = useState("");
   const [moving, setMoving] = useState("");
   const router = useRouter();
   const [timeZone, setTimeZone] = useState("");
@@ -116,6 +117,7 @@ export default function BookingDialog({ request }: { request: BookingRequest | n
     setSlot(null);
     setError("");
     setManageUrl("");
+    setMeetUrl("");
     setForm((f) => ({ ...f, note: "", message: "" }));
   };
 
@@ -195,6 +197,7 @@ export default function BookingDialog({ request }: { request: BookingRequest | n
       return;
     }
     setManageUrl(res.manageUrl);
+    setMeetUrl(res.meetUrl ?? "");
     setSlots({ status: "idle" }); // the list changed: fetch it again next time
     setStep("done");
   };
@@ -526,6 +529,14 @@ export default function BookingDialog({ request }: { request: BookingRequest | n
           </>
         )}
       </p>
+      {meetUrl && !moving && (
+        <p className="flex flex-wrap items-center gap-2 text-base">
+          <FiVideo aria-hidden className="text-primaryColor" />
+          <a href={meetUrl} target="_blank" rel="noopener noreferrer" className={link}>
+            {meetUrl.replace(/^https?:\/\//, "")}
+          </a>
+        </p>
+      )}
       {manageUrl && !moving && (
         <p className="text-sm text-textColor">
           Need another time?{" "}
