@@ -1,15 +1,18 @@
 "use client";
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { FormEvent, useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { FiCalendar, FiCheck, FiClock, FiMail, FiVideo, FiX } from "react-icons/fi";
+import { FiCalendar, FiCheck, FiClock, FiMail, FiRefreshCw, FiVideo, FiX } from "react-icons/fi";
 import { ImSpinner9 } from "react-icons/im";
-import { bookCall, getBookingSlots, sendBookingMessage } from "@/actions/booking";
-import { BOOKING_TOPICS, BookingTopic, CALENDLY_URL } from "@/constants/booking";
+import { bookCall, getBookingSlots, rescheduleCall, sendBookingMessage } from "@/actions/booking";
+import { BOOKING_TOPICS, BookingTopic } from "@/constants/booking";
 
 export type BookingRequest = {
   mode: "book" | "msg";
   topic?: BookingTopic;
+  /** The token of a booked call to move to another time. */
+  reschedule?: string;
   /** When the request was made, so the same options can open the dialog twice. */
   at: number;
 };
@@ -18,7 +21,7 @@ type Step = "pick" | "details" | "done";
 type Slots =
   | { status: "idle" | "loading" }
   | { status: "ready"; times: number[]; duration: number; at: number }
-  | { status: "fallback" };
+  | { status: "error" | "empty" };
 
 /** Free times older than this are fetched again when the dialog opens. */
 const SLOTS_STALE_MS = 2 * 60_000;
@@ -66,7 +69,9 @@ export default function BookingDialog({ request }: { request: BookingRequest | n
   const [form, setForm] = useState({ name: "", email: "", note: "", message: "", website: "" });
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
-  const [rescheduleUrl, setRescheduleUrl] = useState("");
+  const [manageUrl, setManageUrl] = useState("");
+  const [moving, setMoving] = useState("");
+  const router = useRouter();
   const [timeZone, setTimeZone] = useState("");
 
   useEffect(() => setTimeZone(Intl.DateTimeFormat().resolvedOptions().timeZone || ""), []);
@@ -88,8 +93,13 @@ export default function BookingDialog({ request }: { request: BookingRequest | n
   const loadSlots = useCallback(async () => {
     setSlots({ status: "loading" });
     const res = await getBookingSlots().catch(() => null);
-    if (!res || !res.ok || res.slots.length === 0) {
-      setSlots({ status: "fallback" });
+    if (!res || (!res.ok && res.reason === "error")) {
+      setSlots({ status: "error" });
+      return;
+    }
+    // Not set up (no database), or every time is taken: offer a message instead.
+    if (!res.ok || res.slots.length === 0) {
+      setSlots({ status: "empty" });
       return;
     }
     const times = res.slots.map((s) => Date.parse(s)).filter((t) => !Number.isNaN(t));
@@ -105,7 +115,7 @@ export default function BookingDialog({ request }: { request: BookingRequest | n
     setStep("pick");
     setSlot(null);
     setError("");
-    setRescheduleUrl("");
+    setManageUrl("");
     setForm((f) => ({ ...f, note: "", message: "" }));
   };
 
@@ -116,6 +126,11 @@ export default function BookingDialog({ request }: { request: BookingRequest | n
     if (!dialog) return;
     if (step === "done") reset();
     setMode(request.mode);
+    if ((request.reschedule ?? "") !== moving) {
+      setMoving(request.reschedule ?? "");
+      setStep("pick");
+      setSlot(null);
+    }
     if (request.topic) setTopic(request.topic);
     setError("");
     const stale = slots.status !== "ready" || Date.now() - slots.at > SLOTS_STALE_MS;
@@ -168,7 +183,7 @@ export default function BookingDialog({ request }: { request: BookingRequest | n
     }).catch(() => null);
     setBusy(false);
     if (!res) {
-      setError("We couldn't book the call. Please try again, or use the Calendly link below.");
+      setError("We couldn't book the call. Please try again, or send us a message.");
       return;
     }
     if (!res.ok) {
@@ -179,8 +194,28 @@ export default function BookingDialog({ request }: { request: BookingRequest | n
       }
       return;
     }
-    setRescheduleUrl(res.rescheduleUrl);
+    setManageUrl(res.manageUrl);
+    setSlots({ status: "idle" }); // the list changed: fetch it again next time
     setStep("done");
+  };
+
+  const submitMove = async () => {
+    if (slot === null) return;
+    setBusy(true);
+    setError("");
+    const res = await rescheduleCall({ token: moving, startTime: new Date(slot).toISOString() }).catch(() => null);
+    setBusy(false);
+    if (!res || !res.ok) {
+      setError(res && !res.ok ? res.error : "We couldn't move the call. Please try again.");
+      if (res && !res.ok && res.slotTaken) {
+        setStep("pick");
+        loadSlots();
+      }
+      return;
+    }
+    setSlots({ status: "idle" });
+    setStep("done");
+    router.refresh();
   };
 
   const submitMessage = async (e: FormEvent<HTMLFormElement>) => {
@@ -240,21 +275,28 @@ export default function BookingDialog({ request }: { request: BookingRequest | n
         </div>
       );
     }
-    if (slots.status === "fallback") {
+    if (slots.status === "error" || slots.status === "empty") {
+      const failed = slots.status === "error";
       return (
         <div className="flex flex-col items-start gap-4">
           <p className={stepLabel}>Pick a time</p>
           <h3 className={title} tabIndex={-1} data-autofocus>
-            Choose a time on our calendar
+            {failed ? "We couldn't load the calendar" : "Let’s find a time by email"}
           </h3>
           {errorBox}
           <p className="max-w-md text-base leading-relaxed">
-            Our calendar opens in a new tab. Pick any free time there and the invite comes straight to your inbox.
+            {failed
+              ? "Please try again in a moment. Or send us a message and we'll reply with a time that works."
+              : "There are no free times to pick online right now. Send us a message and we'll reply with a time that works."}
           </p>
-          <a href={CALENDLY_URL} target="_blank" rel="noopener noreferrer" className={btn}>
-            <FiCalendar aria-hidden /> Open the calendar
-          </a>
-          <p className="text-sm text-textColor">Rather write first? {switchToMessage}</p>
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-3">
+            {failed && (
+              <button type="button" className={btn} onClick={loadSlots}>
+                <FiRefreshCw aria-hidden /> Try again
+              </button>
+            )}
+            <span className="text-sm text-textColor">{switchToMessage}</span>
+          </div>
         </div>
       );
     }
@@ -273,8 +315,8 @@ export default function BookingDialog({ request }: { request: BookingRequest | n
 
     return (
       <>
-        <p className={stepLabel}>Step 1 of 2</p>
-        <h3 className={title}>Pick a day and a time</h3>
+        <p className={stepLabel}>{moving ? "Move your call" : "Step 1 of 2"}</p>
+        <h3 className={title}>{moving ? "Pick a new day and time" : "Pick a day and a time"}</h3>
         {errorBox && <div className="mb-4">{errorBox}</div>}
         <div className="grid gap-5 sm:grid-cols-[minmax(0,1fr)_180px] sm:gap-6">
           <div>
@@ -370,15 +412,35 @@ export default function BookingDialog({ request }: { request: BookingRequest | n
             </div>
           </div>
         </div>
-        <div className="mt-auto flex flex-wrap items-center justify-between gap-2 pt-5 text-sm text-textColor">
+        <div className="mt-auto flex flex-wrap items-center gap-2 pt-5 text-sm text-textColor">
           <span>Rather write first? {switchToMessage}</span>
-          <a href={CALENDLY_URL} target="_blank" rel="noopener noreferrer" className="text-[13px] text-textDim underline-offset-4 hover:text-textSecondary hover:underline">
-            Open in Calendly
-          </a>
         </div>
       </>
     );
   };
+
+  const confirmMove = () => (
+    <>
+      <p className={stepLabel}>Move your call</p>
+      <h3 className={title}>Move the call to this time?</h3>
+      <div className="mb-4 flex flex-wrap items-center gap-x-3.5 gap-y-1.5 rounded-xl border border-primaryColor/30 bg-primaryColor/5 px-3.5 py-3 font-semibold text-white">
+        <FiCalendar aria-hidden className="text-primaryColor" />
+        {slot !== null && `${fmt.long.format(slot)}, ${fmt.time.format(slot)}`}
+        <span className="font-normal text-textSecondary">{duration} min · video call</span>
+        <button type="button" className={`${link} text-sm`} onClick={() => setStep("pick")}>
+          Change
+        </button>
+      </div>
+      {errorBox && <div className="mb-4 max-w-[560px]">{errorBox}</div>}
+      <div className="flex flex-wrap items-center gap-x-4 gap-y-3">
+        <button type="button" className={btn} disabled={busy} onClick={submitMove} data-autofocus>
+          {busy && <ImSpinner9 className="h-4 w-4 animate-spin" aria-hidden />}
+          {busy ? "Moving…" : "Move the call"}
+        </button>
+        <span className="text-[13px] text-textColor">We send you an updated invite.</span>
+      </div>
+    </>
+  );
 
   const details = () => (
     <>
@@ -436,7 +498,7 @@ export default function BookingDialog({ request }: { request: BookingRequest | n
             {busy && <ImSpinner9 className="h-4 w-4 animate-spin" aria-hidden />}
             {busy ? "Booking…" : "Confirm the call"}
           </button>
-          <span className="text-[13px] text-textColor">Calendly sends the invite and the video link.</span>
+          <span className="text-[13px] text-textColor">The invite comes to your inbox right away.</span>
         </div>
       </form>
     </>
@@ -448,7 +510,7 @@ export default function BookingDialog({ request }: { request: BookingRequest | n
         <FiCheck className="h-7 w-7" strokeWidth={3} aria-hidden />
       </span>
       <h3 className="font-display text-[26px] font-semibold leading-tight text-white" tabIndex={-1} data-autofocus>
-        You’re booked{firstName ? `, ${firstName}` : ""}.
+        {moving ? "Your call has a new time." : `You’re booked${firstName ? `, ${firstName}` : ""}.`}
       </h3>
       {slot !== null && (
         <p className="text-lg font-semibold text-white">
@@ -456,14 +518,20 @@ export default function BookingDialog({ request }: { request: BookingRequest | n
         </p>
       )}
       <p className="text-base leading-relaxed">
-        The invite with the video link goes to <b className="text-white">{form.email}</b>. You’ll talk with the engineers who would build it, about {about}.
+        {moving ? (
+          "The updated invite is on its way to your inbox, and the old time is free again."
+        ) : (
+          <>
+            The invite is on its way to <b className="text-white">{form.email}</b>. You’ll talk with the engineers who would build it, about {about}.
+          </>
+        )}
       </p>
-      {rescheduleUrl && (
+      {manageUrl && !moving && (
         <p className="text-sm text-textColor">
           Need another time?{" "}
-          <a href={rescheduleUrl} target="_blank" rel="noopener noreferrer" className={link}>
-            Reschedule
-          </a>
+          <Link href={manageUrl} className={link} onClick={close}>
+            Change or cancel
+          </Link>
         </p>
       )}
       <button type="button" className={btn} onClick={close}>
@@ -542,7 +610,7 @@ export default function BookingDialog({ request }: { request: BookingRequest | n
   const view =
     mode === "msg"
       ? step === "done" ? sent() : message()
-      : step === "done" ? booked() : step === "details" ? details() : calendar();
+      : step === "done" ? booked() : step === "details" ? (moving ? confirmMove() : details()) : calendar();
 
   return (
     <dialog

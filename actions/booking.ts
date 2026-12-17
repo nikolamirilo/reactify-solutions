@@ -1,22 +1,30 @@
 "use server";
 
 import { sendEmail } from "@/actions";
-import { topicLabel } from "@/constants/booking";
+import { BOOKING_TOPICS } from "@/constants/booking";
+import { sendBookingConfirmation, sendCancellation } from "@/lib/booking-emails";
 import {
-  CalendlyError,
-  createBooking,
-  getAvailableTimes,
-  getEventType,
-  isCalendlyConfigured,
-} from "@/lib/calendly";
+  bookedStarts,
+  cancelBookingByToken,
+  insertBooking,
+  isBookingStoreConfigured,
+  rescheduleBookingByToken,
+  findBooking,
+  SlotTakenError,
+  upcomingCount,
+} from "@/lib/bookings";
+import { CALL_MINUTES, candidateSlots, isBookableSlot } from "@/lib/schedule";
 
 export type SlotsResult =
   | { ok: true; slots: string[]; duration: number }
   | { ok: false; reason: "not_configured" | "error" };
 
 export type BookResult =
-  | { ok: true; rescheduleUrl: string; cancelUrl: string }
+  | { ok: true; manageUrl: string }
   | { ok: false; error: string; slotTaken?: boolean };
+
+/** Upcoming calls one email address can hold at once. */
+const MAX_UPCOMING_PER_EMAIL = 2;
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const clip = (s: unknown, max: number) => String(s ?? "").trim().slice(0, max);
@@ -30,13 +38,20 @@ const isTimeZone = (tz: string) => {
   }
 };
 
+/** Free start times: the schedule's times minus the calls already booked. */
 export async function getBookingSlots(): Promise<SlotsResult> {
-  if (!isCalendlyConfigured()) return { ok: false, reason: "not_configured" };
+  if (!isBookingStoreConfigured()) return { ok: false, reason: "not_configured" };
   try {
-    const [eventType, slots] = await Promise.all([getEventType(), getAvailableTimes()]);
-    return { ok: true, slots, duration: eventType.duration };
+    const candidates = candidateSlots();
+    if (candidates.length === 0) return { ok: true, slots: [], duration: CALL_MINUTES };
+    const taken = await bookedStarts(
+      new Date(candidates[0]),
+      new Date(candidates[candidates.length - 1] + 1)
+    );
+    const slots = candidates.filter((t) => !taken.has(t)).map((t) => new Date(t).toISOString());
+    return { ok: true, slots, duration: CALL_MINUTES };
   } catch (error) {
-    console.error("Calendly availability failed", error);
+    console.error("Loading free times failed", error);
     return { ok: false, reason: "error" };
   }
 }
@@ -52,46 +67,85 @@ export async function bookCall(input: {
   website?: string;
 }): Promise<BookResult> {
   if (input.website) return { ok: false, error: "Something went wrong. Please try again." };
-  if (!isCalendlyConfigured()) {
+  if (!isBookingStoreConfigured()) {
     return { ok: false, error: "Online booking is not available right now." };
   }
 
   const name = clip(input.name, 120);
   const email = clip(input.email, 254);
   const note = clip(input.note, 2000);
-  const timezone = isTimeZone(input.timezone) ? input.timezone : "Europe/Berlin";
-  const start = new Date(input.startTime);
+  const timezone = isTimeZone(input.timezone) ? input.timezone : "Europe/Belgrade";
+  const topic = BOOKING_TOPICS.some((t) => t.id === input.topic) ? input.topic : "unsure";
+  const start = Date.parse(input.startTime);
   if (!name || !EMAIL.test(email)) {
     return { ok: false, error: "Please enter your name and a valid email." };
   }
-  if (Number.isNaN(start.getTime()) || start.getTime() < Date.now()) {
-    return { ok: false, error: "That time has passed. Please pick another.", slotTaken: true };
+  if (Number.isNaN(start) || !isBookableSlot(start)) {
+    return { ok: false, error: "That time can't be booked any more. Please pick another.", slotTaken: true };
   }
 
   try {
-    const booked = await createBooking({
-      startTime: start.toISOString(),
+    if ((await upcomingCount(email)) >= MAX_UPCOMING_PER_EMAIL) {
+      return {
+        ok: false,
+        error: "You already have calls booked with us. Use the link in your confirmation email to change one.",
+      };
+    }
+    const booking = await insertBooking({
+      startAt: new Date(start),
+      endAt: new Date(start + CALL_MINUTES * 60_000),
       name,
       email,
       timezone,
-      notes: [`Topic: ${topicLabel(input.topic)}`, note].filter(Boolean).join("\n\n"),
+      topic,
+      note,
     });
-    return { ok: true, rescheduleUrl: booked.reschedule_url, cancelUrl: booked.cancel_url };
+    await sendBookingConfirmation(booking);
+    return { ok: true, manageUrl: `/booking/${booking.token}` };
   } catch (error) {
-    console.error("Calendly booking failed", error);
-    // Calendly answers 400 when the time is no longer free. Its other 400s are
-    // about the event type's setup (location, required questions, payment).
-    const taken =
-      error instanceof CalendlyError &&
-      error.status === 400 &&
-      !/location|question|payment/i.test(error.message);
-    return {
-      ok: false,
-      slotTaken: taken,
-      error: taken
-        ? "That time was just taken or can't be booked. Please pick another."
-        : "We couldn't book the call. Please try again, or use the Calendly link below.",
-    };
+    if (error instanceof SlotTakenError) {
+      return { ok: false, error: "Someone just booked that time. Please pick another.", slotTaken: true };
+    }
+    console.error("Booking failed", error);
+    return { ok: false, error: "We couldn't book the call. Please try again, or send us a message." };
+  }
+}
+
+/** Moves a booked call to another free time. The same calendar event updates. */
+export async function rescheduleCall(input: { token: string; startTime: string }): Promise<BookResult> {
+  const token = clip(input.token, 64);
+  const start = Date.parse(input.startTime);
+  if (Number.isNaN(start) || !isBookableSlot(start)) {
+    return { ok: false, error: "That time can't be booked any more. Please pick another.", slotTaken: true };
+  }
+  try {
+    const before = await findBooking(token);
+    if (!before || before.status !== "confirmed") {
+      return { ok: false, error: "This call can't be changed any more. Please book a new one." };
+    }
+    if (before.startAt.getTime() === start) return { ok: true, manageUrl: `/booking/${token}` };
+    const moved = await rescheduleBookingByToken(token, new Date(start), new Date(start + CALL_MINUTES * 60_000));
+    if (!moved) return { ok: false, error: "This call can't be changed any more. Please book a new one." };
+    await sendBookingConfirmation(moved, before.startAt);
+    return { ok: true, manageUrl: `/booking/${token}` };
+  } catch (error) {
+    if (error instanceof SlotTakenError) {
+      return { ok: false, error: "Someone just booked that time. Please pick another.", slotTaken: true };
+    }
+    console.error("Rescheduling failed", error);
+    return { ok: false, error: "We couldn't move the call. Please try again." };
+  }
+}
+
+export async function cancelCall(token: string): Promise<{ ok: boolean }> {
+  try {
+    const booking = await cancelBookingByToken(clip(token, 64));
+    if (!booking) return { ok: false };
+    await sendCancellation(booking);
+    return { ok: true };
+  } catch (error) {
+    console.error("Cancelling failed", error);
+    return { ok: false };
   }
 }
 

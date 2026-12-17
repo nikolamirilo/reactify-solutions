@@ -6,12 +6,18 @@ import {
   ReactNode,
   useCallback,
   useContext,
+  useEffect,
   useState,
 } from "react";
 import type { BookingTopic } from "@/constants/booking";
 import BookingDialog, { BookingRequest } from "./BookingDialog";
 
-export type OpenBooking = (options?: { mode?: "book" | "msg"; topic?: BookingTopic }) => void;
+export type OpenBooking = (options?: {
+  mode?: "book" | "msg";
+  topic?: BookingTopic;
+  /** The token of a booked call to move to another time. */
+  reschedule?: string;
+}) => void;
 
 const BookingContext = createContext<OpenBooking>(() => {});
 
@@ -24,6 +30,17 @@ export function BookingProvider({ children }: { children: ReactNode }) {
     (options) => setRequest({ mode: "book", ...options, at: Date.now() }),
     []
   );
+  // Links like /#book-a-call (used in our emails) open the dialog.
+  useEffect(() => {
+    const check = () => {
+      if (window.location.hash !== "#book-a-call") return;
+      history.replaceState(null, "", window.location.pathname + window.location.search);
+      open();
+    };
+    check();
+    window.addEventListener("hashchange", check);
+    return () => window.removeEventListener("hashchange", check);
+  }, [open]);
   return (
     <BookingContext.Provider value={open}>
       {children}
@@ -36,11 +53,13 @@ export function BookingProvider({ children }: { children: ReactNode }) {
 export function BookButton({
   topic,
   mode = "book",
+  reschedule,
   children,
   ...props
 }: ButtonHTMLAttributes<HTMLButtonElement> & {
   topic?: BookingTopic;
   mode?: "book" | "msg";
+  reschedule?: string;
 }) {
   const open = useBooking();
   return (
@@ -49,7 +68,7 @@ export function BookButton({
       {...props}
       onClick={(e) => {
         props.onClick?.(e);
-        open({ mode, topic });
+        open({ mode, topic, reschedule });
       }}
     >
       {children}
