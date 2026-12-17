@@ -1,13 +1,13 @@
 import { NextResponse } from "next/server";
-import { sql } from "@vercel/postgres";
-import { revalidateData } from "@/helpers/server";
-import { initNeonClient } from "@/lib/neon";
+import { listTestimonials } from "@/lib/testimonials";
 
-export const dynamic = "force-dynamic"
+export const dynamic = "force-dynamic";
 
 export async function GET() {
-  const sql = await initNeonClient()
-  const testimonials = await sql`SELECT * FROM testimonials`;
-  revalidateData()
-  return NextResponse.json(testimonials);
+  try {
+    return NextResponse.json(listTestimonials());
+  } catch (error) {
+    console.error("Could not read testimonials:", error);
+    return NextResponse.json({ error: "Could not read testimonials" }, { status: 500 });
+  }
 }
