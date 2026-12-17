@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { ReactNode, useId, useState } from "react";
+import { ReactNode, useState } from "react";
 import { BookButton } from "@/components/Booking/BookingProvider";
 
 /**
@@ -49,7 +49,8 @@ const questions: { q: string; a: ReactNode }[] = [
 ];
 
 const FAQ = () => {
-  const id = useId();
+  // The FAQ appears once per page, so fixed ids are unique and match between server and browser.
+  const id = "faq";
   const [open, setOpen] = useState<number[]>([0]);
   const toggle = (i: number) =>
     setOpen((o) => (o.includes(i) ? o.filter((x) => x !== i) : [...o, i]));
