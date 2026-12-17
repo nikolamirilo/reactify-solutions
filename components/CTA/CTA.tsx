@@ -1,26 +1,16 @@
-//@ts-nocheck
 "use client";
-import React, { useState, useEffect } from "react";
 import { motion } from "framer-motion";
-import { PopupModal } from "react-calendly";
 import { FaRegCalendarAlt } from "react-icons/fa";
 import { DotLottieReact } from '@lottiefiles/dotlottie-react';
 import Magnet from "../react-bits/Magnet";
 import ClickSpark from "../react-bits/ClickSpark";
+import { useBooking } from "../Booking/BookingProvider";
 
 const CTA = () => {
-    const [isOpen, setIsOpen] = useState(false);
-    const [rootElement, setRootElement] = useState<HTMLElement | null>(null);
-
-    useEffect(() => {
-        // Wait for the component to be mounted before setting the root element
-        if (typeof window !== "undefined") {
-            setRootElement(document.getElementById("root") || document.body);
-        }
-    }, []);
+    const openBooking = useBooking();
 
     return (
-        <section className="mb-16 overflow-hidden">
+        <section id="book" className="mb-16 overflow-hidden">
             <motion.div
                 initial={{ opacity: 0, y: 32 }}
                 whileInView={{ opacity: 1, y: 0 }}
@@ -62,11 +52,12 @@ const CTA = () => {
                                     sparkSize={6}
                                 >
                                     <button
-                                        onClick={() => setIsOpen(true)}
+                                        type="button"
+                                        onClick={() => openBooking()}
                                         className="inline-flex items-center gap-2 rounded-xl bg-primaryColor px-8 py-4 text-lg font-semibold text-accentContrast shadow-glowSoft transition-all duration-300 ease-in-out hover:bg-primaryDark hover:shadow-glow"
                                     >
                                         <FaRegCalendarAlt />
-                                        Schedule a call
+                                        Pick a time to talk
                                     </button>
                                 </ClickSpark>
                             </Magnet>
@@ -74,21 +65,6 @@ const CTA = () => {
                     </div>
                 </div>
             </motion.div>
-            {rootElement && (
-                <PopupModal
-                    url="https://calendly.com/reactify-developer/30min"
-                    onModalClose={() => setIsOpen(false)}
-                    open={isOpen}
-                    rootElement={rootElement}
-                    pageSettings={{
-                        backgroundColor: "#ffff",
-                        hideEventTypeDetails: false,
-                        hideLandingPageDetails: false,
-                        primaryColor: "00d4c8",
-                        textColor: "0a0e1a",
-                    }}
-                />
-            )}
         </section>
     );
 };

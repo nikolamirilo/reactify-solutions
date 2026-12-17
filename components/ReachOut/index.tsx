@@ -6,6 +6,7 @@ import InfoModal from "../Modal/InfoModal";
 import { ImSpinner9 } from "react-icons/im";
 import { HiArrowRight } from "react-icons/hi2";
 import { FiMail, FiCalendar, FiBookOpen } from "react-icons/fi";
+import { CALENDLY_LABEL, CALENDLY_URL } from "@/constants/booking";
 
 const QUICK_PICKS = [
   "Project quote",
@@ -62,8 +63,8 @@ const CHANNELS = [
   {
     icon: <FiCalendar className="h-4 w-4" />,
     title: "Book a 30-min intro call",
-    sub: "calendly.com/reactify-developer",
-    href: "https://calendly.com/reactify-developer/30min",
+    sub: CALENDLY_LABEL,
+    href: CALENDLY_URL,
   },
   {
     icon: <FiBookOpen className="h-4 w-4" />,
