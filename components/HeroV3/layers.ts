@@ -1,6 +1,8 @@
 export type Layer = {
   id: string;
   name: string;
+  /** One word for the hero's tabs. */
+  short: string;
   /** The layer's part in the product, in one line. */
   story: string;
   /** What we build in this layer. */
@@ -13,6 +15,7 @@ export const layers: Layer[] = [
   {
     id: "apps",
     name: "Web & mobile apps",
+    short: "Apps",
     story: "What your users see and touch.",
     points: [
       "Web apps, dashboards and SaaS products",
@@ -24,6 +27,7 @@ export const layers: Layer[] = [
   {
     id: "agents",
     name: "AI agents",
+    short: "Agents",
     story: "What decides and acts.",
     points: [
       "Agents that plan, use tools and finish tasks",
@@ -35,6 +39,7 @@ export const layers: Layer[] = [
   {
     id: "backend",
     name: "Backend & data",
+    short: "Backend",
     story: "What processes and stores.",
     points: [
       "APIs and integrations with the systems you use",
@@ -46,6 +51,7 @@ export const layers: Layer[] = [
   {
     id: "models",
     name: "Models & infrastructure",
+    short: "Models",
     story: "What it all runs on.",
     points: [
       "Custom models trained on your data",

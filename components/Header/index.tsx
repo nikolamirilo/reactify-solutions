@@ -4,7 +4,8 @@ import Image from "@/components/Common/Image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { LuSend } from "react-icons/lu";
+import { FaRegCalendarAlt } from "react-icons/fa";
+import { BookButton } from "@/components/Booking/BookingProvider";
 import menuData from "./menuData";
 import Hamburger from "./Hamburger";
 
@@ -81,6 +82,10 @@ const Header = () => {
           </div>
 
           <div className="flex w-full items-center justify-end px-4">
+            <BookButton className="mr-[58px] inline-flex h-11 items-center gap-2 rounded-[11px] bg-primaryColor px-3 text-[15px] font-semibold text-accentContrast shadow-glowSoft transition-colors hover:bg-primaryDark xs:px-4 lg:hidden">
+              <FaRegCalendarAlt className="hidden h-4 w-4 xs:inline" />
+              Book a call
+            </BookButton>
             <Hamburger navbarOpen={navbarOpen} setNavbarOpen={setNavbarOpen} cx={cx} />
 
             <nav
@@ -100,29 +105,40 @@ const Header = () => {
                   const isActive = path === href;
 
                   return (
-                    <li key={menuItem.id} className="group relative">
+                    <li key={menuItem.id} className="group relative w-full lg:w-auto">
                       <Link
                         href={href}
+                        onClick={() => setNavbarOpen(false)}
                         className={cx(
-                          "flex justify-end py-2 text-base font-medium transition-all duration-200 lg:mr-0 lg:inline-flex",
-                          menuItem.highlighted
-                            ? "group inline-flex items-center gap-2 rounded-xl bg-primaryColor px-6 py-2 font-semibold text-accentContrast shadow-glowSoft transition-all duration-300 hover:bg-primaryDark hover:shadow-glow"
-                            : cx(
-                              "px-4 lg:px-1 lg:py-6",
-                              isActive
-                                ? "text-primaryColor"
-                                : "text-textSecondary hover:text-white"
-                            ),
+                          "flex min-h-[48px] items-center justify-end border-b border-darkBorder px-4 py-2 text-base font-medium transition-all duration-200 lg:mr-0 lg:inline-flex lg:min-h-0 lg:border-0 lg:px-1 lg:py-6",
+                          isActive
+                            ? "text-primaryColor"
+                            : "text-textSecondary hover:text-white"
                         )}
                       >
-                        {menuItem.highlighted && (
-                          <LuSend className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-                        )}
                         {menuItem.title}
                       </Link>
                     </li>
                   );
                 })}
+                {/* Desktop: the call to action at the end of the menu. Phones
+                    get it next to the menu button instead, so the menu offers
+                    the other way in: a message. */}
+                <li className="hidden lg:block">
+                  <BookButton className="inline-flex items-center gap-2 rounded-xl bg-primaryColor px-6 py-2 font-semibold text-accentContrast shadow-glowSoft transition-all duration-300 hover:bg-primaryDark hover:shadow-glow">
+                    <FaRegCalendarAlt className="h-4 w-4" />
+                    Book a call
+                  </BookButton>
+                </li>
+                <li className="w-full lg:hidden">
+                  <BookButton
+                    mode="msg"
+                    onClick={() => setNavbarOpen(false)}
+                    className="flex min-h-[48px] w-full items-center justify-end px-4 py-2 text-base font-semibold text-primaryColor"
+                  >
+                    Send a message →
+                  </BookButton>
+                </li>
               </ul>
             </nav>
           </div>

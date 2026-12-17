@@ -1,5 +1,6 @@
 import { Menu } from "@/types";
 
+// The header adds "Book a call" after these links (see ./index.tsx).
 const menuData: Menu[] = [
   {
     id: 1,
@@ -8,15 +9,15 @@ const menuData: Menu[] = [
     newTab: false,
   },
   {
-    id: 2,
-    title: "Products",
-    path: "/products",
-    newTab: false,
-  },
-  {
     id: 3,
     title: "Services",
     path: "#services",
+    newTab: false,
+  },
+  {
+    id: 2,
+    title: "Products",
+    path: "/products",
     newTab: false,
   },
   {
@@ -30,13 +31,6 @@ const menuData: Menu[] = [
     title: "Articles",
     path: "/articles",
     newTab: false,
-  },
-  {
-    id: 6,
-    title: "Reach Out",
-    path: "/contact",
-    newTab: false,
-    highlighted: true
   },
 ];
 export default menuData;

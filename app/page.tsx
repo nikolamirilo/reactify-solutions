@@ -6,6 +6,7 @@ import Technologies from "@/components/Technologies";
 import { Metadata } from "next";
 import Products from "@/components/Products";
 import CTA from "@/components/CTA/CTA";
+import FAQ from "@/components/FAQ";
 
 export const metadata: Metadata = {
   title: {
@@ -41,10 +42,10 @@ export default async function page() {
       <ScrollUp />
       <Hero />
       <RevealOnScroll>
-        <Products />
+        <Services />
       </RevealOnScroll>
       <RevealOnScroll>
-        <Services />
+        <Products />
       </RevealOnScroll>
       <RevealOnScroll>
         <Methodology />
@@ -54,6 +55,9 @@ export default async function page() {
       </RevealOnScroll>
       <RevealOnScroll>
         <HandbooksPromo />
+      </RevealOnScroll>
+      <RevealOnScroll>
+        <FAQ />
       </RevealOnScroll>
       <RevealOnScroll>
         <CTA />
