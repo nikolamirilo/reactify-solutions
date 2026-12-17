@@ -5,7 +5,6 @@ import { BookButton } from "@/components/Booking/BookingProvider";
 import { FocusEvent, useCallback, useEffect, useRef, useState } from "react";
 import { motion, useInView, useReducedMotion } from "framer-motion";
 import { FaRegCalendarAlt } from "react-icons/fa";
-import { FiCheck } from "react-icons/fi";
 import CountUp from "../react-bits/CountUp";
 import Magnet from "../react-bits/Magnet";
 import { usePreloadReady } from "@/hooks/usePreloadReady";
@@ -261,33 +260,16 @@ const HeroV3 = () => {
                         <p className="mt-1.5 text-[15px] text-textSecondary">
                           {layer.story}
                         </p>
-                        <ul className="mt-4 grid gap-2">
-                          {layer.points.map((point) => (
-                            <li
-                              key={point}
-                              className="flex items-start gap-2.5 text-[15px] leading-snug text-textSecondary"
-                            >
-                              <FiCheck
-                                aria-hidden
-                                className="mt-[3px] shrink-0 text-accentGreen"
-                              />
-                              {point}
-                            </li>
-                          ))}
-                        </ul>
-                        <ul
-                          aria-label="Tools"
-                          className="mt-auto flex flex-wrap gap-1.5 pt-5"
+                        <p className="mt-4 text-[15px] leading-snug text-textSecondary">
+                          {layer.summary}
+                        </p>
+                        <Link
+                          href="/#services"
+                          tabIndex={on ? undefined : -1}
+                          className="mt-auto inline-flex min-h-[32px] w-fit items-center pt-4 text-sm font-semibold text-primaryColor hover:underline hover:underline-offset-4"
                         >
-                          {layer.tech.map((tool) => (
-                            <li
-                              key={tool}
-                              className="rounded-full border border-darkBorderStrong bg-darkElevated px-2.5 py-1 font-mono text-[11px] text-textSecondary"
-                            >
-                              {tool}
-                            </li>
-                          ))}
-                        </ul>
+                          See the service <span aria-hidden className="ml-1">→</span>
+                        </Link>
                       </div>
                     );
                   })}
