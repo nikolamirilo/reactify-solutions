@@ -33,3 +33,6 @@ TODO.md
 
 # vercel
 .vercel
+
+# Booking database (SQLite). Lives on a persistent volume in production.
+/data/
