@@ -631,7 +631,7 @@ export default function BookingDialog({ request }: { request: BookingRequest | n
       onClick={(e) => {
         if (e.target === dialogRef.current) close();
       }}
-      className="m-0 h-dvh max-h-dvh w-screen max-w-[100vw] overflow-hidden border-0 bg-darkSurface p-0 text-textSecondary shadow-[0_40px_120px_-30px_rgba(0,0,0,0.9),0_0_80px_rgba(0,212,200,0.06)] backdrop:bg-[rgba(4,7,14,0.72)] backdrop:backdrop-blur-sm open:flex open:flex-col md:m-auto md:h-auto md:max-h-[calc(100dvh-32px)] md:w-[min(980px,calc(100vw-32px))] md:rounded-[20px] md:border md:border-darkBorderStrong"
+      className="m-0 h-dvh max-h-dvh w-screen max-w-[100vw] overflow-hidden border-0 bg-darkSurface p-0 text-textSecondary shadow-[0_40px_120px_-30px_rgba(0,0,0,0.9),0_0_80px_rgba(0,212,200,0.06)] backdrop:bg-[rgba(4,7,14,0.72)] backdrop:backdrop-blur-sm open:flex open:flex-col md:m-auto md:h-fit md:max-h-[calc(100dvh-32px)] md:w-[min(980px,calc(100vw-32px))] md:rounded-[20px] md:border md:border-darkBorderStrong"
     >
       <button
         type="button"
