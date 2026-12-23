@@ -8,7 +8,7 @@ export default function CheckItWorked({ children }: { children: React.ReactNode 
           in MdxComponents.tsx) — nesting that inside a <p> here would be
           invalid HTML and a hydration mismatch, so this is a <div> with the
           nested paragraph forced inline instead. */}
-      <div className="text-[14.5px] leading-relaxed text-textSecondary [&_code]:text-accentGreen [&_p]:m-0 [&_p]:inline">
+      <div className="text-[0.9062rem] leading-relaxed text-textSecondary [&_code]:text-accentGreen [&_p]:m-0 [&_p]:inline">
         <strong className="font-semibold text-textPrimary">Check it worked. </strong>
         {children}
       </div>

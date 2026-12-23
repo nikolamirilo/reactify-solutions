@@ -36,8 +36,8 @@ function Step({ title, note, accent }: { title: string; note: string; accent?: b
         accent ? "border-primaryColor/25 bg-primaryColor/[0.06]" : "border-darkBorder bg-darkElevated"
       }`}
     >
-      <div className="font-display text-[13.5px] font-semibold text-white">{title}</div>
-      <div className="mt-0.5 text-[11.5px] leading-snug text-textFaint">{note}</div>
+      <div className="font-display text-[0.8438rem] font-semibold text-white">{title}</div>
+      <div className="mt-0.5 text-[0.7188rem] leading-snug text-textFaint">{note}</div>
     </div>
   );
 }
@@ -45,7 +45,7 @@ function Step({ title, note, accent }: { title: string; note: string; accent?: b
 function Down({ label }: { label: string }) {
   return (
     <div className="flex flex-col items-center gap-0.5 py-1.5">
-      <span className="font-mono text-[10px] uppercase tracking-[0.08em] text-textFaint">{label}</span>
+      <span className="font-mono text-[0.625rem] uppercase tracking-[0.08em] text-textFaint">{label}</span>
       <LuArrowDown className="h-3.5 w-3.5 text-textFaint" />
     </div>
   );
@@ -66,16 +66,16 @@ export default function GoalEvaluatorDiagram() {
         <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
           {VERDICTS.map((v) => (
             <div key={v.name} className={`rounded-xl border px-3.5 py-3 ${v.box}`}>
-              <div className={`font-mono text-[10.5px] font-semibold uppercase tracking-[0.08em] ${v.label}`}>
+              <div className={`font-mono text-[0.6562rem] font-semibold uppercase tracking-[0.08em] ${v.label}`}>
                 {v.name}
               </div>
-              <div className="mt-1 text-[12px] leading-snug text-textSecondary">{v.result}</div>
+              <div className="mt-1 text-[0.75rem] leading-snug text-textSecondary">{v.result}</div>
             </div>
           ))}
         </div>
       </div>
 
-      <div className="mt-4 flex items-center gap-2 border-t border-darkBorder pt-3.5 text-[12px] leading-relaxed text-textFaint">
+      <div className="mt-4 flex items-center gap-2 border-t border-darkBorder pt-3.5 text-[0.75rem] leading-relaxed text-textFaint">
         <LuRepeat className="h-3.5 w-3.5 flex-shrink-0 text-primaryColor" />
         {FOOTNOTE}
       </div>

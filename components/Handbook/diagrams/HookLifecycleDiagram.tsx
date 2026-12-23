@@ -17,8 +17,8 @@ function Event({
   return (
     <div className="flex w-full items-center justify-between gap-2 rounded-lg border border-darkBorder bg-darkElevated px-3 py-2">
       <div className="min-w-0">
-        <div className="font-mono text-[12px] font-semibold text-white [overflow-wrap:anywhere]">{name}</div>
-        {note && <div className="text-[11px] leading-snug text-textFaint">{note}</div>}
+        <div className="font-mono text-[0.75rem] font-semibold text-white [overflow-wrap:anywhere]">{name}</div>
+        {note && <div className="text-[0.6875rem] leading-snug text-textFaint">{note}</div>}
       </div>
       {blocks && (
         <span
@@ -54,7 +54,7 @@ function Loop({
       : "border-accentGreen/30 bg-accentGreen/[0.04] text-accentGreen";
   return (
     <div className={`rounded-xl border border-dashed p-3 ${toneClasses}`}>
-      <div className="mb-2.5 flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.1em]">
+      <div className="mb-2.5 flex items-center gap-1.5 font-mono text-[0.625rem] uppercase tracking-[0.1em]">
         <LuRepeat className="h-3 w-3" />
         {label}
       </div>
@@ -66,7 +66,7 @@ function Loop({
 function Side({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <div className="rounded-xl border border-darkBorder bg-darkSurface/60 p-3">
-      <div className="mb-2 font-mono text-[10px] uppercase tracking-[0.1em] text-textFaint">{title}</div>
+      <div className="mb-2 font-mono text-[0.625rem] uppercase tracking-[0.1em] text-textFaint">{title}</div>
       <div className="flex flex-col gap-1.5">{children}</div>
     </div>
   );
@@ -97,9 +97,9 @@ export default function HookLifecycleDiagram() {
                 <Event name="PermissionDenied" note="side branch: auto mode denied it" />
               </div>
               <Down />
-              <div className="rounded-lg border border-darkBorder/70 px-3 py-2 text-center text-[11.5px] text-textFaint">
+              <div className="rounded-lg border border-darkBorder/70 px-3 py-2 text-center text-[0.7188rem] text-textFaint">
                 tool runs
-                <span className="mt-1 block font-mono text-[11px] text-textSecondary">
+                <span className="mt-1 block font-mono text-[0.6875rem] text-textSecondary">
                   Elicitation → ElicitationResult (inside an MCP tool)
                 </span>
               </div>
@@ -138,7 +138,7 @@ export default function HookLifecycleDiagram() {
 
         {/* Out-of-band events */}
         <div className="flex flex-col gap-3">
-          <div className="flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.1em] text-starYellow">
+          <div className="flex items-center gap-1.5 font-mono text-[0.625rem] uppercase tracking-[0.1em] text-starYellow">
             <LuZap className="h-3 w-3" />
             Fire outside the sequence
           </div>
@@ -163,7 +163,7 @@ export default function HookLifecycleDiagram() {
               </Side>
             </div>
           </div>
-          <div className="flex items-center gap-2 rounded-lg border border-darkBorder/70 px-3 py-2 text-[11.5px] text-textFaint">
+          <div className="flex items-center gap-2 rounded-lg border border-darkBorder/70 px-3 py-2 text-[0.7188rem] text-textFaint">
             <span className="h-2 w-2 flex-shrink-0 rounded-full bg-error" />
             can block, via exit code 2 or a JSON decision
           </div>

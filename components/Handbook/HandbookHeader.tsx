@@ -12,7 +12,7 @@ type Props = {
 
 export default function HandbookHeader({ onToggleSidebar, sidebarOpen }: Props) {
   return (
-    <header className="sticky top-0 z-40 flex h-[72px] flex-shrink-0 items-center gap-8 border-b border-darkBorder/70 bg-dark/85 px-4 backdrop-blur-md sm:px-6 lg:px-10">
+    <header className="sticky top-0 z-40 flex h-[4.5rem] flex-shrink-0 items-center gap-8 border-b border-darkBorder/70 bg-dark/85 px-4 backdrop-blur-md sm:px-6 lg:px-10">
       <div className="flex flex-shrink-0 items-center gap-3">
         {onToggleSidebar && (
           <button
@@ -27,8 +27,8 @@ export default function HandbookHeader({ onToggleSidebar, sidebarOpen }: Props) 
         <Link href="/" className="flex items-center gap-2">
           <Image src="/images/logo/logo.png" alt="Reactify Solutions" width={110} height={28} />
         </Link>
-        <span className="hidden h-[18px] w-px bg-darkBorderStrong sm:block" />
-        <span className="hidden font-mono text-[11px] uppercase tracking-[0.08em] text-primaryColor sm:block">
+        <span className="hidden h-[1.125rem] w-px bg-darkBorderStrong sm:block" />
+        <span className="hidden font-mono text-[0.6875rem] uppercase tracking-[0.08em] text-primaryColor sm:block">
           handbooks
         </span>
       </div>
@@ -37,15 +37,15 @@ export default function HandbookHeader({ onToggleSidebar, sidebarOpen }: Props) 
         <button
           type="button"
           onClick={openHandbookSearch}
-          className="flex h-9 w-full max-w-[400px] items-center gap-2.5 rounded-lg border border-darkBorder bg-darkSurface px-3 text-left"
+          className="flex h-9 w-full max-w-[25rem] items-center gap-2.5 rounded-lg border border-darkBorder bg-darkSurface px-3 text-left"
         >
           <LuSearch className="h-3.5 w-3.5 flex-shrink-0 text-textFaint" />
-          <span className="flex-grow truncate text-[13px] text-textFaint">Search the handbooks</span>
-          <span className="hidden flex-shrink-0 gap-[3px] sm:flex">
-            <kbd className="rounded border border-darkBorderStrong bg-darkElevated px-[5px] py-[2px] font-mono text-[10px] leading-none text-textColor">
+          <span className="flex-grow truncate text-[0.8125rem] text-textFaint">Search the handbooks</span>
+          <span className="hidden flex-shrink-0 gap-[0.1875rem] sm:flex">
+            <kbd className="rounded border border-darkBorderStrong bg-darkElevated px-[0.3125rem] py-[0.125rem] font-mono text-[0.625rem] leading-none text-textColor">
               ⌘
             </kbd>
-            <kbd className="rounded border border-darkBorderStrong bg-darkElevated px-[5px] py-[2px] font-mono text-[10px] leading-none text-textColor">
+            <kbd className="rounded border border-darkBorderStrong bg-darkElevated px-[0.3125rem] py-[0.125rem] font-mono text-[0.625rem] leading-none text-textColor">
               K
             </kbd>
           </span>
@@ -55,13 +55,13 @@ export default function HandbookHeader({ onToggleSidebar, sidebarOpen }: Props) 
       <div className="flex flex-shrink-0 items-center gap-4 sm:gap-6">
         <Link
           href="/products"
-          className="hidden text-[13.5px] text-textSecondary hover:text-white md:block"
+          className="hidden text-[0.8438rem] text-textSecondary hover:text-white md:block"
         >
           Products
         </Link>
         <Link
           href="/articles"
-          className="hidden text-[13.5px] text-textSecondary hover:text-white md:block"
+          className="hidden text-[0.8438rem] text-textSecondary hover:text-white md:block"
         >
           Articles
         </Link>

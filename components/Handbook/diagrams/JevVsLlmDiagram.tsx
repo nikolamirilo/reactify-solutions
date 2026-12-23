@@ -23,18 +23,18 @@ function Row({
   return (
     <div className="flex flex-col items-stretch gap-2 sm:flex-row sm:items-center sm:gap-3">
       <div className="flex flex-1 flex-col items-center gap-1 rounded-xl border border-darkBorder bg-darkElevated px-3 py-3 text-center">
-        <div className="font-display text-[13px] font-semibold text-white">Support ticket</div>
-        <div className="font-mono text-[11px] leading-snug text-textFaint">&ldquo;Charged twice, fix ASAP&rdquo;</div>
+        <div className="font-display text-[0.8125rem] font-semibold text-white">Support ticket</div>
+        <div className="font-mono text-[0.6875rem] leading-snug text-textFaint">&ldquo;Charged twice, fix ASAP&rdquo;</div>
       </div>
       <LuArrowDown className="mx-auto h-4 w-4 flex-shrink-0 text-textFaint sm:hidden" />
       <LuArrowRight className="hidden h-4 w-4 flex-shrink-0 text-textFaint sm:block" />
       <div className={`flex flex-1 flex-col items-center gap-1 rounded-xl border px-3 py-3 text-center ${modelClass}`}>
-        <div className="font-display text-[13px] font-semibold text-white">{model}</div>
-        <div className="text-[11px] leading-snug text-textFaint">{note}</div>
+        <div className="font-display text-[0.8125rem] font-semibold text-white">{model}</div>
+        <div className="text-[0.6875rem] leading-snug text-textFaint">{note}</div>
       </div>
       <LuArrowDown className="mx-auto h-4 w-4 flex-shrink-0 text-textFaint sm:hidden" />
       <LuArrowRight className="hidden h-4 w-4 flex-shrink-0 text-textFaint sm:block" />
-      <div className={`flex flex-[1.4] flex-col gap-1 rounded-xl border px-3 py-3 font-mono text-[11px] leading-snug ${outputClass}`}>
+      <div className={`flex flex-[1.4] flex-col gap-1 rounded-xl border px-3 py-3 font-mono text-[0.6875rem] leading-snug ${outputClass}`}>
         {output}
       </div>
     </div>

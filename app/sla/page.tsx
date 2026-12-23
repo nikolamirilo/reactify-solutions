@@ -35,7 +35,7 @@ export default function SLAPage() {
       <section className="pb-16 pt-4 md:pb-24">
         <div className="container">
           <article className="mx-auto max-w-4xl space-y-10 text-textSecondary">
-            <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-textColor">
+            <p className="font-mono text-[0.6875rem] uppercase tracking-[0.14em] text-textColor">
               last updated · {LAST_UPDATED}
             </p>
 

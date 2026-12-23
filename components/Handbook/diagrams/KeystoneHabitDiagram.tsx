@@ -23,14 +23,14 @@ export default function KeystoneHabitDiagram() {
               }`}
             >
               {step.start && (
-                <span className="w-fit rounded border border-primaryColor/40 px-1.5 py-[1px] font-mono text-[9px] uppercase tracking-[0.08em] text-primaryColor">
+                <span className="w-fit rounded border border-primaryColor/40 px-1.5 py-[0.0625rem] font-mono text-[0.5625rem] uppercase tracking-[0.08em] text-primaryColor">
                   start here
                 </span>
               )}
-              <div className={`font-display text-[13px] font-semibold ${step.start ? "text-primaryColor" : "text-white"}`}>
+              <div className={`font-display text-[0.8125rem] font-semibold ${step.start ? "text-primaryColor" : "text-white"}`}>
                 {step.title}
               </div>
-              <div className="text-[11.5px] leading-snug text-textFaint">{step.detail}</div>
+              <div className="text-[0.7188rem] leading-snug text-textFaint">{step.detail}</div>
             </div>
             {i < CHAIN.length - 1 && (
               <>

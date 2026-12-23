@@ -155,7 +155,7 @@ const LayerStack = ({ active, onSelect }: LayerStackProps) => (
               x="22"
               y={c + 4}
               textAnchor="end"
-              className={`font-mono text-[11px] transition-[fill] ${EASE} ${
+              className={`font-mono text-[0.6875rem] transition-[fill] ${EASE} ${
                 on ? "fill-primaryColor" : "fill-textFaint"
               }`}
             >

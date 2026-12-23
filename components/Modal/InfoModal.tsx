@@ -11,7 +11,7 @@ const InfoModal = ({ message = "We received your answer", setIsOpen, isOpen }: {
                     <div className="mx-auto my-4 flex h-14 w-14 items-center justify-center rounded-full border border-primaryColor/30 bg-primaryColor/10">
                       <FaRegCheckCircle size={28} className='text-primaryColor' />
                     </div>
-                    <h3 className="mb-6 text-base font-medium text-textSecondary max-w-[98vw] md:max-w-[460px]">{message}</h3>
+                    <h3 className="mb-6 text-base font-medium text-textSecondary max-w-[98vw] md:max-w-[28.75rem]">{message}</h3>
                     <button type="button" className="w-full rounded-xl bg-primaryColor text-accentContrast font-semibold text-sm inline-flex items-center justify-center px-5 py-3 text-center transition-colors hover:bg-primaryDark" onClick={() => {
                         setIsOpen(!isOpen)
                     }}>

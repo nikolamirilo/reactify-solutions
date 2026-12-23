@@ -30,20 +30,20 @@ export default function DecisionDoorsDiagram() {
           <div key={d.name} className={`flex flex-col gap-2.5 rounded-xl border px-4 py-3.5 ${d.cls}`}>
             <div className="flex items-center gap-2">
               <d.icon className="h-4 w-4 flex-shrink-0" />
-              <span className="font-display text-[14px] font-semibold">{d.name}</span>
-              <span className="ml-auto font-mono text-[9.5px] uppercase tracking-[0.1em] opacity-70">
+              <span className="font-display text-[0.875rem] font-semibold">{d.name}</span>
+              <span className="ml-auto font-mono text-[0.5938rem] uppercase tracking-[0.1em] opacity-70">
                 {d.level}
               </span>
             </div>
-            <div className="text-[12px] leading-snug text-textSecondary">{d.detail}</div>
+            <div className="text-[0.75rem] leading-snug text-textSecondary">{d.detail}</div>
             <div className="mt-auto flex flex-col gap-1.5 border-t border-current/15 pt-2.5">
-              <div className="text-[11.5px] font-medium">{d.risk}</div>
-              <div className="text-[11px] leading-snug text-textFaint">Decide: {d.pace}</div>
+              <div className="text-[0.7188rem] font-medium">{d.risk}</div>
+              <div className="text-[0.6875rem] leading-snug text-textFaint">Decide: {d.pace}</div>
             </div>
           </div>
         ))}
       </div>
-      <p className="mt-3 text-[11.5px] leading-snug text-textFaint">
+      <p className="mt-3 text-[0.7188rem] leading-snug text-textFaint">
         Choosing a target opportunity is a two-way door: wrong today, cheaply reopened next week.
       </p>
     </DiagramFrame>

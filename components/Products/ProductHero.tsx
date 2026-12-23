@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import type { ReactNode } from "react";
 import Link from "next/link";
 import { FaExternalLinkAlt, FaShoppingCart } from "react-icons/fa";
 import { FaShieldHalved } from "react-icons/fa6";
@@ -10,15 +11,18 @@ import type { Product } from "./productsData";
 interface Props {
   product: Product;
   hasPrivacyPolicy?: boolean;
+  /** The product's gallery, shown beside the copy on large screens. */
+  media?: ReactNode;
 }
 
-const ProductHero = ({ product, hasPrivacyPolicy = false }: Props) => {
+const ProductHero = ({ product, hasPrivacyPolicy = false, media }: Props) => {
+  const isPortrait = product.imageOrientation === "portrait";
   return (
     <motion.div
       initial={{ opacity: 0, y: 24 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-      className="relative mb-10 overflow-hidden rounded-3xl border border-darkBorder bg-darkSurface/60 px-6 py-10 backdrop-blur-sm sm:px-10 sm:py-14 md:mb-14 md:py-16"
+      className="relative mb-10 overflow-hidden rounded-3xl border border-darkBorder bg-darkSurface/60 px-5 py-8 backdrop-blur-sm sm:px-8 sm:py-10 md:mb-14 lg:p-10 xl:p-12"
     >
       <div
         aria-hidden
@@ -44,15 +48,19 @@ const ProductHero = ({ product, hasPrivacyPolicy = false }: Props) => {
         }}
       />
 
-      <div className="relative flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
-        <div className="max-w-3xl">
+      <div
+        className={`relative grid grid-cols-1 items-center gap-8 lg:gap-10 xl:gap-14 ${
+          isPortrait ? "lg:grid-cols-[minmax(0,1fr)_auto]" : "lg:grid-cols-12"
+        }`}
+      >
+        <div className={isPortrait ? "max-w-3xl" : "lg:col-span-5"}>
           <motion.div
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.15, duration: 0.6 }}
             className="mb-5 flex flex-wrap items-center gap-2"
           >
-            <span className="inline-flex items-center gap-2 rounded-full border border-darkBorder bg-darkSurface/80 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.14em] text-textSecondary">
+            <span className="inline-flex items-center gap-2 rounded-full border border-darkBorder bg-darkSurface/80 px-3 py-1 font-mono text-[0.625rem] uppercase tracking-[0.14em] text-textSecondary">
               <span className="relative flex h-1.5 w-1.5">
                 <span
                   className="absolute inline-flex h-full w-full animate-ping rounded-full opacity-75"
@@ -67,10 +75,10 @@ const ProductHero = ({ product, hasPrivacyPolicy = false }: Props) => {
                 ? "live · in production"
                 : product.status}
             </span>
-            <span className="rounded-full border border-darkBorder bg-darkSurface/80 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.14em] text-textSecondary">
+            <span className="rounded-full border border-darkBorder bg-darkSurface/80 px-3 py-1 font-mono text-[0.625rem] uppercase tracking-[0.14em] text-textSecondary">
               {product.category}
             </span>
-            <span className="rounded-full border border-darkBorder bg-darkSurface/80 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.14em] text-textSecondary">
+            <span className="rounded-full border border-darkBorder bg-darkSurface/80 px-3 py-1 font-mono text-[0.625rem] uppercase tracking-[0.14em] text-textSecondary">
               since {product.launchYear}
             </span>
           </motion.div>
@@ -79,7 +87,7 @@ const ProductHero = ({ product, hasPrivacyPolicy = false }: Props) => {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.2, duration: 0.6 }}
-            className="font-display mb-4 text-4xl font-semibold leading-[1.05] text-white sm:text-5xl md:text-6xl"
+            className="font-display mb-4 text-4xl font-semibold leading-[1.05] text-white [text-wrap:balance] sm:text-5xl xl:text-6xl"
           >
             {product.name}
           </motion.h1>
@@ -87,7 +95,7 @@ const ProductHero = ({ product, hasPrivacyPolicy = false }: Props) => {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.28, duration: 0.6 }}
-            className="mb-2 text-xl font-medium md:text-2xl"
+            className="mb-2 text-lg font-medium md:text-xl xl:text-2xl"
             style={{
               backgroundImage: `linear-gradient(90deg, ${product.accentFrom} 0%, ${product.accentTo} 100%)`,
               WebkitBackgroundClip: "text",
@@ -101,7 +109,7 @@ const ProductHero = ({ product, hasPrivacyPolicy = false }: Props) => {
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.36, duration: 0.6 }}
-            className="mt-4 max-w-2xl text-base leading-relaxed text-textSecondary md:text-lg"
+            className="mt-4 max-w-2xl text-base leading-relaxed text-textSecondary xl:text-lg"
           >
             {product.briefDescription}
           </motion.p>
@@ -117,7 +125,7 @@ const ProductHero = ({ product, hasPrivacyPolicy = false }: Props) => {
                 href={product.productUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group inline-flex items-center gap-2 rounded-xl bg-primaryColor px-6 py-3 font-semibold text-accentContrast shadow-glowSoft transition-all hover:-translate-y-0.5 hover:bg-primaryDark hover:shadow-glow"
+                className="group inline-flex items-center gap-2 rounded-xl bg-primaryColor px-5 py-3 font-semibold text-accentContrast shadow-glowSoft transition-all hover:-translate-y-0.5 hover:bg-primaryDark hover:shadow-glow"
               >
                 Visit website
                 <FaExternalLinkAlt className="h-3.5 w-3.5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
@@ -128,7 +136,7 @@ const ProductHero = ({ product, hasPrivacyPolicy = false }: Props) => {
                 href={`${product.productUrl}/pricing`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-xl border border-darkBorder bg-darkSurface/60 px-6 py-3 font-semibold text-white transition-all hover:-translate-y-0.5 hover:border-primaryColor/40 hover:bg-darkSurface"
+                className="inline-flex items-center gap-2 rounded-xl border border-darkBorder bg-darkSurface/60 px-5 py-3 font-semibold text-white transition-all hover:-translate-y-0.5 hover:border-primaryColor/40 hover:bg-darkSurface"
               >
                 See pricing
                 <FaShoppingCart className="h-4 w-4" />
@@ -136,7 +144,7 @@ const ProductHero = ({ product, hasPrivacyPolicy = false }: Props) => {
             )}
             <Link
               href="#case-study"
-              className="inline-flex items-center gap-2 rounded-xl border border-darkBorder bg-darkSurface/60 px-6 py-3 font-semibold text-white transition-all hover:-translate-y-0.5 hover:border-primaryColor/40 hover:bg-darkSurface"
+              className="inline-flex items-center gap-2 rounded-xl border border-darkBorder bg-darkSurface/60 px-5 py-3 font-semibold text-white transition-all hover:-translate-y-0.5 hover:border-primaryColor/40 hover:bg-darkSurface"
             >
               Read case study
               <HiArrowRight className="h-4 w-4" />
@@ -144,30 +152,50 @@ const ProductHero = ({ product, hasPrivacyPolicy = false }: Props) => {
             {hasPrivacyPolicy && (
               <Link
                 href={`/products/${product.id}/privacy-policy`}
-                className="inline-flex items-center gap-2 rounded-xl border border-darkBorder bg-darkSurface/60 px-6 py-3 font-semibold text-white transition-all hover:-translate-y-0.5 hover:border-primaryColor/40 hover:bg-darkSurface"
+                className="inline-flex items-center gap-2 rounded-xl border border-darkBorder bg-darkSurface/60 px-5 py-3 font-semibold text-white transition-all hover:-translate-y-0.5 hover:border-primaryColor/40 hover:bg-darkSurface"
               >
                 Privacy policy
                 <FaShieldHalved className="h-4 w-4" />
               </Link>
             )}
           </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.5, duration: 0.6 }}
+            className="mt-8 border-t border-darkBorder pt-5"
+          >
+            <div className="mb-3 font-mono text-[0.625rem] uppercase tracking-[0.14em] text-textColor">
+              Built with
+            </div>
+            <ul className="flex flex-wrap gap-1.5">
+              {product.technologies.map((tech) => (
+                <li
+                  key={tech}
+                  className="rounded-full border border-darkBorder bg-darkElevated/70 px-2.5 py-1 text-xs font-medium text-textSecondary"
+                >
+                  {tech}
+                </li>
+              ))}
+            </ul>
+          </motion.div>
         </div>
 
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.5, duration: 0.6 }}
-          className="flex flex-wrap gap-2"
-        >
-          {product.technologies.slice(0, 5).map((tech) => (
-            <span
-              key={tech}
-              className="rounded-full border border-darkBorder bg-darkSurface/70 px-3 py-1 font-mono text-[11px] uppercase tracking-[0.14em] text-textSecondary"
-            >
-              {tech}
-            </span>
-          ))}
-        </motion.div>
+        {media && (
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.3, duration: 0.6 }}
+            className={
+              isPortrait
+                ? "mx-auto w-full max-w-[17.5rem] lg:w-[17.5rem]"
+                : "min-w-0 lg:col-span-7"
+            }
+          >
+            {media}
+          </motion.div>
+        )}
       </div>
     </motion.div>
   );

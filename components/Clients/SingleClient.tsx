@@ -5,7 +5,7 @@ const SingleClient = ({ client }: { client: Client }) => {
   const { href, image, name } = client;
 
   return (
-    <div className="mx-3 flex w-fit items-center justify-center py-[15px] sm:mx-4 xl:mx-6 2xl:mx-8">
+    <div className="mx-3 flex w-fit items-center justify-center py-[0.9375rem] sm:mx-4 xl:mx-6 2xl:mx-8">
       <a
         href={href}
         target="_blank"

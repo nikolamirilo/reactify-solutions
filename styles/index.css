@@ -24,6 +24,16 @@
   --handbook-code-bg:           11 15 27;
 }
 
+/* Wide screens: scale the whole layout instead of parking a 1400px column in
+   the middle of the screen. Up to 1600px wide the root size stays at the
+   browser's default (16px); past that it grows with the viewport - 18px at
+   1920px, 22px at 2560px - and stops at 150%. Sizes, spacing and the
+   container width (below) are all in rem, so the page keeps the proportions
+   it has on a laptop. */
+html {
+  font-size: clamp(100%, calc(100% + (100vw - 1600px) * 0.00625), 150%);
+}
+
 html {
   scroll-behavior: smooth !important;
   background-color: rgb(var(--color-bg-base));
@@ -126,6 +136,15 @@ body {
 }
 
 @layer components {
+  /* Tailwind's container stops at a fixed 1400px. Give the widest step in
+     rem so it grows with the root font size on big screens (see html above);
+     at 16px it is the same 1400px. */
+  @media (min-width: 1400px) {
+    .container {
+      max-width: 87.5rem;
+    }
+  }
+
   input[type="checkbox"]:checked ~ label span svg {
     @apply inline-flex;
   }

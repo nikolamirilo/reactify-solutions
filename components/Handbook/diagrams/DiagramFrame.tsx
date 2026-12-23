@@ -18,7 +18,7 @@ export default function DiagramFrame({
       }`}
     >
       {label && (
-        <figcaption className="mb-6 font-mono text-[10.5px] uppercase tracking-[0.13em] text-textFaint">
+        <figcaption className="mb-6 font-mono text-[0.6562rem] uppercase tracking-[0.13em] text-textFaint">
           {label}
         </figcaption>
       )}

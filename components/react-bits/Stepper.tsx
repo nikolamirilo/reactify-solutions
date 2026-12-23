@@ -48,7 +48,7 @@ const Stepper = ({
             {!isLast && (
               <span
                 aria-hidden
-                className="absolute left-[15px] top-10 h-[calc(100%-32px)] w-px md:left-[19px]"
+                className="absolute left-[0.9375rem] top-10 h-[calc(100%-32px)] w-px md:left-[1.1875rem]"
                 style={{
                   background: `linear-gradient(to bottom, ${accentFrom}, ${accentTo}33 60%, transparent)`,
                   opacity: isActive ? 1 : 0.3,
@@ -74,7 +74,7 @@ const Stepper = ({
             <div className="flex-1 pt-0.5 md:pt-1">
               {step.label && (
                 <div
-                  className="mb-1 font-mono text-[11px] uppercase tracking-[0.14em]"
+                  className="mb-1 font-mono text-[0.6875rem] uppercase tracking-[0.14em]"
                   style={{ color: accentFrom }}
                 >
                   {step.label}

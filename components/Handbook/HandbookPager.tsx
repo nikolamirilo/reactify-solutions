@@ -20,11 +20,11 @@ export default function HandbookPager({
           href={`/handbooks/${topic}/${prev.slug}`}
           className="group flex flex-col gap-1.5 rounded-xl border border-darkBorder bg-darkSurface/40 px-4 py-3.5 transition-colors hover:border-primaryColor/30"
         >
-          <span className="flex items-center gap-1.5 font-mono text-[10.5px] uppercase tracking-[0.1em] text-textFaint">
+          <span className="flex items-center gap-1.5 font-mono text-[0.6562rem] uppercase tracking-[0.1em] text-textFaint">
             <LuArrowLeft className="h-3 w-3" />
             Previous
           </span>
-          <span className="text-[14.5px] font-medium text-textSecondary group-hover:text-white">
+          <span className="text-[0.9062rem] font-medium text-textSecondary group-hover:text-white">
             {prev.label}
           </span>
         </Link>
@@ -36,11 +36,11 @@ export default function HandbookPager({
           href={`/handbooks/${topic}/${next.slug}`}
           className="group flex flex-col items-end gap-1.5 rounded-xl border border-darkBorder bg-darkSurface/40 px-4 py-3.5 text-right transition-colors hover:border-primaryColor/30"
         >
-          <span className="flex items-center gap-1.5 font-mono text-[10.5px] uppercase tracking-[0.1em] text-textFaint">
+          <span className="flex items-center gap-1.5 font-mono text-[0.6562rem] uppercase tracking-[0.1em] text-textFaint">
             Next
             <LuArrowRight className="h-3 w-3" />
           </span>
-          <span className="text-[14.5px] font-medium text-textSecondary group-hover:text-white">
+          <span className="text-[0.9062rem] font-medium text-textSecondary group-hover:text-white">
             {next.label}
           </span>
         </Link>

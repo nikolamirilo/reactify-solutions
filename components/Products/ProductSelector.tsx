@@ -101,7 +101,7 @@ const ProductSelector = ({
                 </span>
               </span>
               {selected && progressSlot ? (
-                <span className="absolute inset-x-0 bottom-0 block h-[3px] bg-darkBorder/60">
+                <span className="absolute inset-x-0 bottom-0 block h-[0.1875rem] bg-darkBorder/60">
                   {progressSlot}
                 </span>
               ) : null}

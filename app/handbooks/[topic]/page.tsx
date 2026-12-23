@@ -47,7 +47,7 @@ export default async function TopicLandingPage({
 
   return (
     <main className="min-w-0 py-10 lg:py-14">
-      <div className="mb-4 flex items-center gap-2 text-[12.5px] text-textFaint">
+      <div className="mb-4 flex items-center gap-2 text-[0.7812rem] text-textFaint">
         <Link href="/handbooks" className="hover:text-textSecondary">
           Handbooks
         </Link>
@@ -55,12 +55,12 @@ export default async function TopicLandingPage({
         <span className="text-textSecondary">{nav.handbookName}</span>
       </div>
 
-      <h1 className="font-display mb-5 max-w-[720px] text-3xl font-semibold leading-[1.1] text-white sm:text-4xl md:text-[44px]">
+      <h1 className="font-display mb-5 max-w-[45rem] text-3xl font-semibold leading-[1.1] text-white sm:text-4xl md:text-[2.75rem]">
         {nav.headline.lead}{" "}
         <span className="text-gradient-accent">{nav.headline.highlight}</span>.
       </h1>
 
-      <p className="mb-9 max-w-[600px] text-lg leading-relaxed text-textSecondary">
+      <p className="mb-9 max-w-[37.5rem] text-lg leading-relaxed text-textSecondary">
         {nav.description}
         {nav.introSuffix ? ` ${nav.introSuffix}` : null}
       </p>
@@ -69,7 +69,7 @@ export default async function TopicLandingPage({
         <div className="mb-14">
           <Link
             href={`/handbooks/${topic}/${firstPage.slug}`}
-            className="inline-flex h-[46px] items-center gap-2 rounded-[11px] bg-primaryColor px-6 font-semibold text-accentContrast shadow-glow transition-colors hover:bg-primaryDark"
+            className="inline-flex h-[2.875rem] items-center gap-2 rounded-[0.6875rem] bg-primaryColor px-6 font-semibold text-accentContrast shadow-glow transition-colors hover:bg-primaryDark"
           >
             Start here
             <LuArrowRight className="h-4 w-4" />
@@ -91,7 +91,7 @@ export default async function TopicLandingPage({
                 <Link
                   key={page.slug}
                   href={`/handbooks/${topic}/${page.slug}`}
-                  className="text-[13.5px] text-textSecondary hover:text-primaryColor"
+                  className="text-[0.8438rem] text-textSecondary hover:text-primaryColor"
                 >
                   {page.label}
                 </Link>
@@ -102,11 +102,11 @@ export default async function TopicLandingPage({
       </div>
 
       <div className="mt-6 flex flex-col items-start gap-4 rounded-2xl border border-darkBorder bg-handbookCodeBg px-6 py-5 sm:flex-row sm:items-center">
-        <span className="flex-shrink-0 font-mono text-[10.5px] uppercase tracking-[0.13em] text-textFaint">
+        <span className="flex-shrink-0 font-mono text-[0.6562rem] uppercase tracking-[0.13em] text-textFaint">
           In one sentence
         </span>
-        <span className="hidden h-[30px] w-px flex-shrink-0 bg-darkBorder sm:block" />
-        <p className="m-0 text-[15px] leading-relaxed text-textSecondary">
+        <span className="hidden h-[1.875rem] w-px flex-shrink-0 bg-darkBorder sm:block" />
+        <p className="m-0 text-[0.9375rem] leading-relaxed text-textSecondary">
           {nav.inOneSentence.lead}{" "}
           <strong className="font-semibold text-white">
             {nav.inOneSentence.emphasis}

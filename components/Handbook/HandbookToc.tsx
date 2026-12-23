@@ -34,7 +34,7 @@ export default function HandbookToc({ headings }: { headings: HandbookHeading[] 
 
   return (
     <nav aria-label="On this page" className="flex flex-col gap-3">
-      <div className="font-mono text-[10.5px] font-medium uppercase tracking-[0.13em] text-textFaint">
+      <div className="font-mono text-[0.6562rem] font-medium uppercase tracking-[0.13em] text-textFaint">
         On this page
       </div>
       <div className="flex flex-col gap-0.5 border-l border-darkBorder">
@@ -45,8 +45,8 @@ export default function HandbookToc({ headings }: { headings: HandbookHeading[] 
               key={h.id}
               href={`#${h.id}`}
               className={cx(
-                "relative py-[6px] text-[13px] leading-snug transition-colors",
-                h.depth === 3 ? "pl-6" : "pl-[14px]",
+                "relative py-[0.375rem] text-[0.8125rem] leading-snug transition-colors",
+                h.depth === 3 ? "pl-6" : "pl-[0.875rem]",
                 isActive ? "font-medium text-primaryColor" : "text-textColor hover:text-textSecondary",
               )}
             >

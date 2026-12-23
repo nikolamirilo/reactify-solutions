@@ -24,7 +24,7 @@ const SectionTitle = ({
       className={`w-full ${center ? "mx-auto text-center" : ""}`}
       style={{ maxWidth: width, marginBottom: mb }}
     >
-      <h2 className="font-display mb-4 text-3xl font-semibold !leading-[1.08] text-white sm:text-4xl md:text-[44px]">
+      <h2 className="font-display mb-4 text-3xl font-semibold !leading-[1.08] text-white sm:text-4xl md:text-[2.75rem]">
         {title}
       </h2>
       <p className="text-base !leading-relaxed text-textSecondary md:text-lg">

@@ -26,7 +26,7 @@ const Products = () => {
       {/* Static radial glow - cheaper than a large blur filter on weak GPUs. */}
       <div
         aria-hidden
-        className="pointer-events-none absolute left-1/2 top-0 h-[420px] w-[880px] -translate-x-1/2"
+        className="pointer-events-none absolute left-1/2 top-0 h-[26.25rem] w-[55rem] -translate-x-1/2"
         style={{
           background:
             "radial-gradient(closest-side, rgb(var(--color-accent) / 0.10), transparent)",

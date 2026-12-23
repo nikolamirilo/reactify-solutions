@@ -31,11 +31,11 @@ export default function MvpPatternsDiagram() {
             className="flex flex-col gap-2 rounded-xl border border-darkBorder bg-darkElevated px-4 py-3.5"
           >
             <div className="flex items-baseline justify-between gap-2">
-              <span className="font-display text-[14px] font-semibold text-white">{p.name}</span>
-              <span className="font-mono text-[10px] text-textFaint">{p.example}</span>
+              <span className="font-display text-[0.875rem] font-semibold text-white">{p.name}</span>
+              <span className="font-mono text-[0.625rem] text-textFaint">{p.example}</span>
             </div>
-            <div className="text-[12px] leading-snug text-textSecondary">{p.build}</div>
-            <div className="mt-auto rounded-md border border-primaryColor/25 bg-primaryColor/[0.06] px-2.5 py-1.5 text-[11.5px] leading-snug text-primaryColor">
+            <div className="text-[0.75rem] leading-snug text-textSecondary">{p.build}</div>
+            <div className="mt-auto rounded-md border border-primaryColor/25 bg-primaryColor/[0.06] px-2.5 py-1.5 text-[0.7188rem] leading-snug text-primaryColor">
               {p.proves}
             </div>
           </div>

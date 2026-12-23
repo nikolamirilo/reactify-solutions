@@ -40,26 +40,26 @@ const KIND_COLORS = {
 export default function StoryMapDiagram() {
   return (
     <DiagramFrame label="One actor, three actions, the assumptions hiding under each">
-      <div className="mb-3 w-fit rounded-md border border-darkBorder bg-darkElevated px-3 py-1.5 font-mono text-[11px] text-textSecondary">
+      <div className="mb-3 w-fit rounded-md border border-darkBorder bg-darkElevated px-3 py-1.5 font-mono text-[0.6875rem] text-textSecondary">
         Actor: a listener who was sent a link by a friend
       </div>
       <div className="overflow-x-auto">
-        <div className="flex min-w-[520px] gap-2.5">
+        <div className="flex min-w-[32.5rem] gap-2.5">
           {COLUMNS.map((col, i) => (
             <div key={col.action} className="flex flex-1 flex-col gap-2">
               <div className="flex items-center gap-2 rounded-lg border border-darkBorder bg-darkElevated px-3 py-2">
-                <span className="font-mono text-[10px] text-textFaint">{i + 1}</span>
-                <span className="text-[12px] font-semibold text-white">{col.action}</span>
+                <span className="font-mono text-[0.625rem] text-textFaint">{i + 1}</span>
+                <span className="text-[0.75rem] font-semibold text-white">{col.action}</span>
               </div>
               {col.assumptions.map((a) => (
                 <div
                   key={a.text}
-                  className={`rounded-md border px-2.5 py-1.5 text-[11px] leading-snug text-textSecondary ${KIND_COLORS[a.kind]}`}
+                  className={`rounded-md border px-2.5 py-1.5 text-[0.6875rem] leading-snug text-textSecondary ${KIND_COLORS[a.kind]}`}
                 >
                   {a.text}
                   {/* The category is named in text at full contrast rather than
                       carried by the chip colour alone. */}
-                  <span className="mt-1 block font-mono text-[10px] uppercase tracking-[0.1em] text-textFaint">
+                  <span className="mt-1 block font-mono text-[0.625rem] uppercase tracking-[0.1em] text-textFaint">
                     {a.kind}
                   </span>
                 </div>

@@ -19,7 +19,7 @@ export default async function BookingPage({ params }: { params: Promise<{ token:
   if (!booking) notFound();
 
   return (
-    <section className="pb-20 pt-[140px] md:pb-28 md:pt-[170px]">
+    <section className="pb-20 pt-[8.75rem] md:pb-28 md:pt-[10.625rem]">
       <div className="container">
         <ManageCall
           token={token}

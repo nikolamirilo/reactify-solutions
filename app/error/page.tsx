@@ -3,11 +3,11 @@ import Link from "next/link";
 export default function page () {
   return (
     <>
-      <section className="relative z-10 pt-36 pb-16 md:pb-20 lg:pt-[180px] lg:pb-28">
+      <section className="relative z-10 pt-36 pb-16 md:pb-20 lg:pt-[11.25rem] lg:pb-28">
         <div className="container">
           <div className="-mx-4 flex flex-wrap">
             <div className="w-full px-4">
-              <div className="mx-auto max-w-[530px] text-center">
+              <div className="mx-auto max-w-[33.125rem] text-center">
                 <div className="mx-auto mb-9 text-center">
                   <svg
                     className="mx-auto w-full text-center"

@@ -63,10 +63,10 @@ const FAQ = () => {
             <p className="font-mono text-xs uppercase tracking-[0.2em] text-textFaint">
               / before you book
             </p>
-            <h2 className="mt-5 font-display text-[32px] font-semibold leading-[1.08] text-textPrimary [text-wrap:balance] lg:text-[44px]">
+            <h2 className="mt-5 font-display text-[2rem] font-semibold leading-[1.08] text-textPrimary [text-wrap:balance] lg:text-[2.75rem]">
               Questions people ask before the first call.
             </h2>
-            <p className="mt-[22px] max-w-[360px] text-base leading-relaxed text-textColor">
+            <p className="mt-[1.375rem] max-w-[22.5rem] text-base leading-relaxed text-textColor">
               Something else on your mind?{" "}
               <BookButton className="font-semibold text-primaryColor underline-offset-4 hover:underline">
                 Ask it on the call →
@@ -91,12 +91,12 @@ const FAQ = () => {
                       aria-expanded={isOpen}
                       aria-controls={aId}
                       onClick={() => toggle(i)}
-                      className="flex min-h-[44px] w-full items-center justify-between gap-5 py-5 text-left font-display text-[17px] font-semibold leading-snug text-white transition-colors hover:text-primaryColor lg:text-[19px]"
+                      className="flex min-h-[2.75rem] w-full items-center justify-between gap-5 py-5 text-left font-display text-[1.0625rem] font-semibold leading-snug text-white transition-colors hover:text-primaryColor lg:text-[1.1875rem]"
                     >
                       <span>{q}</span>
                       <i
                         aria-hidden
-                        className={`grid h-7 w-7 flex-none place-items-center rounded-lg border font-mono text-[15px] not-italic ${
+                        className={`grid h-7 w-7 flex-none place-items-center rounded-lg border font-mono text-[0.9375rem] not-italic ${
                           isOpen
                             ? "border-primaryColor/45 text-primaryColor"
                             : "border-darkBorderStrong text-textSecondary"
@@ -111,7 +111,7 @@ const FAQ = () => {
                     role="region"
                     aria-labelledby={qId}
                     hidden={!isOpen}
-                    className="max-w-[640px] pb-[22px] text-base leading-relaxed text-textSecondary lg:pr-12"
+                    className="max-w-[40rem] pb-[1.375rem] text-base leading-relaxed text-textSecondary lg:pr-12"
                   >
                     <p>{a}</p>
                   </div>

@@ -13,7 +13,7 @@ const FeaturedArticle = ({ article }: { article: Article }) => {
       href={`/articles/${slug}`}
       className="group grid overflow-hidden rounded-2xl border border-darkBorder bg-darkSurface/60 transition-colors duration-300 hover:border-primaryColor/30 hover:bg-darkSurface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primaryColor/60 lg:grid-cols-12"
     >
-      <div className="relative aspect-[16/9] overflow-hidden border-b border-darkBorder bg-darkElevated lg:col-span-7 lg:aspect-auto lg:min-h-[400px] lg:border-b-0 lg:border-r">
+      <div className="relative aspect-[16/9] overflow-hidden border-b border-darkBorder bg-darkElevated lg:col-span-7 lg:aspect-auto lg:min-h-[25rem] lg:border-b-0 lg:border-r">
         <Image
           src={image}
           alt=""
@@ -26,7 +26,7 @@ const FeaturedArticle = ({ article }: { article: Article }) => {
 
       <div className="flex flex-col p-6 sm:p-8 lg:col-span-5 lg:p-10">
         <div className="flex flex-1 flex-col">
-          <div className="flex flex-wrap items-center gap-x-3 gap-y-2 font-mono text-[10.5px] uppercase tracking-[0.13em]">
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-2 font-mono text-[0.6562rem] uppercase tracking-[0.13em]">
             <span className="inline-flex items-center gap-2 rounded-full border border-primaryColor/25 bg-primaryColor/10 px-2.5 py-1 text-primaryColor">
               <span className="h-1.5 w-1.5 rounded-full bg-primaryColor shadow-[0_0_8px_rgba(0,212,200,0.8)]" />
               Latest

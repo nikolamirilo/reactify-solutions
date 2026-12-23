@@ -37,7 +37,7 @@ const SingleTestimonial = ({
       }}
       className="w-full"
     >
-      <div className="relative min-h-[350px] overflow-hidden rounded-lg bg-white/5 p-8 transition-colors hover:bg-white/[0.07] md:min-h-[400px] lg:px-5 xl:px-8">
+      <div className="relative min-h-[21.875rem] overflow-hidden rounded-lg bg-white/5 p-8 transition-colors hover:bg-white/[0.07] md:min-h-[25rem] lg:px-5 xl:px-8">
         <BiSolidQuoteAltLeft
           size={40}
           className="-z-1 absolute top-1 right-5 text-white/10"

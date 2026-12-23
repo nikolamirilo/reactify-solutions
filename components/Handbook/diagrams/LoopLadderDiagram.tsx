@@ -51,16 +51,16 @@ export default function LoopLadderDiagram() {
             >
               <div className="flex flex-col gap-2">
                 <div className="flex items-center gap-2">
-                  <span className="flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-full border border-primaryColor/30 bg-primaryColor/10 font-mono text-[11px] font-semibold text-primaryColor">
+                  <span className="flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-full border border-primaryColor/30 bg-primaryColor/10 font-mono text-[0.6875rem] font-semibold text-primaryColor">
                     {loop.n}
                   </span>
-                  <span className="font-display text-[14px] font-semibold text-white">{loop.name}</span>
+                  <span className="font-display text-[0.875rem] font-semibold text-white">{loop.name}</span>
                 </div>
                 <div className="flex flex-wrap gap-1.5">
                   {loop.uses.map((use) => (
                     <span
                       key={use}
-                      className="rounded-md border border-darkBorder bg-darkSurface/60 px-1.5 py-0.5 font-mono text-[11px] text-textSecondary"
+                      className="rounded-md border border-darkBorder bg-darkSurface/60 px-1.5 py-0.5 font-mono text-[0.6875rem] text-textSecondary"
                     >
                       {use}
                     </span>
@@ -68,13 +68,13 @@ export default function LoopLadderDiagram() {
                 </div>
               </div>
               <div className="sm:w-[52%] sm:flex-shrink-0">
-                <div className="font-mono text-[10px] uppercase tracking-[0.1em] text-textFaint">You hand off</div>
-                <div className="mt-0.5 font-display text-[13.5px] font-semibold text-primaryColor">{loop.handOff}</div>
-                <div className="mt-0.5 text-[12px] leading-snug text-textFaint">{loop.meaning}</div>
+                <div className="font-mono text-[0.625rem] uppercase tracking-[0.1em] text-textFaint">You hand off</div>
+                <div className="mt-0.5 font-display text-[0.8438rem] font-semibold text-primaryColor">{loop.handOff}</div>
+                <div className="mt-0.5 text-[0.75rem] leading-snug text-textFaint">{loop.meaning}</div>
               </div>
             </div>
             {i < LOOPS.length - 1 && (
-              <div className="flex py-1 pl-[23px]">
+              <div className="flex py-1 pl-[1.4375rem]">
                 <LuArrowDown className="h-3.5 w-3.5 text-textFaint" />
               </div>
             )}
@@ -82,7 +82,7 @@ export default function LoopLadderDiagram() {
         ))}
       </div>
 
-      <div className="mt-4 border-t border-darkBorder pt-3.5 text-[12px] leading-relaxed text-textFaint">
+      <div className="mt-4 border-t border-darkBorder pt-3.5 text-[0.75rem] leading-relaxed text-textFaint">
         Each step down hands Claude one more piece of your job. Start with the simplest one that works.
       </div>
     </DiagramFrame>

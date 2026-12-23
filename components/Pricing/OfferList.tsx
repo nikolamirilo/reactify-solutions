@@ -19,7 +19,7 @@ const OfferList = ({
 }) => {
   return (
     <div className="mb-3 flex items-center">
-      <span className="bg-primaryColor text-primaryColor mr-3 flex h-[18px] w-full max-w-[18px] items-center justify-center rounded-full bg-opacity-10">
+      <span className="bg-primaryColor text-primaryColor mr-3 flex h-[1.125rem] w-full max-w-[1.125rem] items-center justify-center rounded-full bg-opacity-10">
         {status === "active" ? checkIcon : crossIcon}
       </span>
       <p className="m-0 text-base font-medium text-textColor">{text}</p>

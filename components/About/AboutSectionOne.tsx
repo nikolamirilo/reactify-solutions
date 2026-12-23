@@ -38,7 +38,7 @@ const AboutSectionOne = () => {
                   hidden: {},
                   show: { transition: { staggerChildren: 0.08 } },
                 }}
-                className="mb-12 max-w-[570px] lg:mb-0"
+                className="mb-12 max-w-[35.625rem] lg:mb-0"
               >
                 <div className="mx-[-12px] flex flex-wrap">
                   <div className="w-full px-3 sm:w-1/2 lg:w-full xl:w-1/2">
@@ -58,7 +58,7 @@ const AboutSectionOne = () => {
                         }}
                         className="mb-5 flex items-center text-lg font-medium text-textColor"
                       >
-                        <span className="bg-primaryColor text-primaryColor mr-4 flex h-[30px] w-[30px] items-center justify-center rounded-md bg-opacity-10">
+                        <span className="bg-primaryColor text-primaryColor mr-4 flex h-[1.875rem] w-[1.875rem] items-center justify-center rounded-md bg-opacity-10">
                           {checkIcon}
                         </span>
                         {text}
@@ -82,7 +82,7 @@ const AboutSectionOne = () => {
                         }}
                         className="mb-5 flex items-center text-lg font-medium text-textColor"
                       >
-                        <span className="bg-primaryColor text-primaryColor mr-4 flex h-[30px] w-[30px] items-center justify-center rounded-md bg-opacity-10">
+                        <span className="bg-primaryColor text-primaryColor mr-4 flex h-[1.875rem] w-[1.875rem] items-center justify-center rounded-md bg-opacity-10">
                           {checkIcon}
                         </span>
                         {text}
@@ -99,7 +99,7 @@ const AboutSectionOne = () => {
                 whileInView={{ opacity: 1, scale: 1 }}
                 viewport={{ once: true, amount: 0.3 }}
                 transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-                className="relative mx-auto max-w-[500px] lg:mr-0"
+                className="relative mx-auto max-w-[31.25rem] lg:mr-0"
               >
                 <DotLottieReact
                   src="https://lottie.host/a4ddbe4f-088f-45cc-b280-5ea643602553/wUNBZAJlCy.lottie"

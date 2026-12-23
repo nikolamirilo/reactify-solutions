@@ -55,10 +55,27 @@ export default function ProductsPage() {
 
       <section className="pb-16 pt-2 md:pb-24">
         <div className="container">
-          <div className="grid grid-cols-1 gap-6 md:gap-8 lg:grid-cols-2">
-            {products.map((product) => (
-              <ProductGridCard key={product.id} product={product} />
-            ))}
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-2 md:gap-8">
+            {products.map((product, index) => {
+              // The first product leads across the full row. The rest pair
+              // up two per row; if one is left over, it takes the full row
+              // too, so the grid never ends on a lone half-width card.
+              const featured =
+                index === 0 ||
+                (index === products.length - 1 && (products.length - 1) % 2 === 1);
+              return (
+                <div
+                  key={product.id}
+                  className={featured ? "md:col-span-2" : undefined}
+                >
+                  <ProductGridCard
+                    product={product}
+                    variant={featured ? "featured" : "stacked"}
+                    priority={index === 0}
+                  />
+                </div>
+              );
+            })}
           </div>
         </div>
       </section>

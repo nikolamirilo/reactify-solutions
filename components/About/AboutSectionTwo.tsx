@@ -70,7 +70,7 @@ const AboutSectionTwo = () => {
     <section className="relative overflow-hidden py-16 md:py-20 lg:py-28">
       <div
         aria-hidden
-        className="pointer-events-none absolute -left-32 top-1/2 h-[420px] w-[640px] -translate-y-1/2 rounded-full bg-primaryColor/[0.06] blur-[140px]"
+        className="pointer-events-none absolute -left-32 top-1/2 h-[26.25rem] w-[40rem] -translate-y-1/2 rounded-full bg-primaryColor/[0.06] blur-[140px]"
       />
 
       <div className="container relative">
@@ -84,7 +84,7 @@ const AboutSectionTwo = () => {
                 hidden: {},
                 show: { transition: { staggerChildren: 0.1 } },
               }}
-              className="mx-auto mb-12 grid max-w-[500px] grid-cols-2 gap-4 sm:gap-5 lg:my-0 lg:ml-auto lg:mr-0 lg:max-w-[440px]"
+              className="mx-auto mb-12 grid max-w-[31.25rem] grid-cols-2 gap-4 sm:gap-5 lg:my-0 lg:ml-auto lg:mr-0 lg:max-w-[27.5rem]"
             >
               {stats.map((stat) => (
                 <motion.div
@@ -131,7 +131,7 @@ const AboutSectionTwo = () => {
           </div>
 
           <div className="w-full px-4 lg:w-7/12 lg:pl-16 xl:pl-24">
-            <div className="max-w-[560px]">
+            <div className="max-w-[35rem]">
               <SectionTitle
                 title="How we build"
                 paragraph="A clear, repeatable process that turns ambitious ideas into production software - without surprises along the way."

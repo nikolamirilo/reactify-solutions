@@ -77,7 +77,7 @@ const ArticlesExplorer = ({ articles }: { articles: Article[] }) => {
             className={chipClass(!activeTopic)}
           >
             All
-            <span className="font-mono text-[11px] opacity-70">
+            <span className="font-mono text-[0.6875rem] opacity-70">
               {articles.length}
             </span>
           </button>
@@ -92,7 +92,7 @@ const ArticlesExplorer = ({ articles }: { articles: Article[] }) => {
                 className={chipClass(active)}
               >
                 {topic.label}
-                <span className="font-mono text-[11px] opacity-70">
+                <span className="font-mono text-[0.6875rem] opacity-70">
                   {topic.count}
                 </span>
               </button>
@@ -100,7 +100,7 @@ const ArticlesExplorer = ({ articles }: { articles: Article[] }) => {
           })}
         </div>
 
-        <div className="relative w-full shrink-0 lg:w-[300px]">
+        <div className="relative w-full shrink-0 lg:w-[18.75rem]">
           <LuSearch
             aria-hidden
             className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-textFaint"
@@ -128,7 +128,7 @@ const ArticlesExplorer = ({ articles }: { articles: Article[] }) => {
 
       <p
         aria-live="polite"
-        className="mt-6 font-mono text-[11px] uppercase tracking-[0.13em] text-textFaint"
+        className="mt-6 font-mono text-[0.6875rem] uppercase tracking-[0.13em] text-textFaint"
       >
         {results.length} {results.length === 1 ? "article" : "articles"}
         {activeTopic && ` in ${activeTopic.label}`}
@@ -178,7 +178,7 @@ const ArticlesExplorer = ({ articles }: { articles: Article[] }) => {
 
           {shownCount < results.length && (
             <div className="mt-12 flex flex-col items-center gap-4">
-              <p className="font-mono text-[11px] uppercase tracking-[0.13em] text-textFaint">
+              <p className="font-mono text-[0.6875rem] uppercase tracking-[0.13em] text-textFaint">
                 Showing {shownCount} of {results.length}
               </p>
               <button

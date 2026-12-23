@@ -75,11 +75,11 @@ const HeroV3 = () => {
       initial={{ opacity: 0 }}
       animate={ready ? { opacity: 1 } : { opacity: 0 }}
       transition={{ duration: 0.45, ease: "easeOut" }}
-      className="relative z-10 flex min-h-screen flex-col justify-center overflow-hidden pb-16 pt-[100px]"
+      className="relative z-10 flex min-h-screen flex-col justify-center overflow-hidden pb-16 pt-[6.25rem]"
     >
       {/* Backgrounds */}
       <div className="bg-grid-faint pointer-events-none absolute inset-0 z-[-1] opacity-30 [mask-image:linear-gradient(to_bottom,black,transparent_80%)]" />
-      <div className="radial-fade-top pointer-events-none absolute inset-x-0 top-0 z-[-1] h-[600px]" />
+      <div className="radial-fade-top pointer-events-none absolute inset-x-0 top-0 z-[-1] h-[37.5rem]" />
       <div className="pointer-events-none absolute inset-x-0 bottom-0 z-[-1] h-56 bg-gradient-to-b from-transparent to-dark" />
 
       <motion.div
@@ -100,7 +100,7 @@ const HeroV3 = () => {
 
             <motion.h1
               variants={fadeUp}
-              className="mt-8 font-display text-4xl font-semibold leading-[1.08] text-white [text-wrap:balance] sm:text-5xl xl:text-[46px] 2xl:text-[54px]"
+              className="mt-8 font-display text-4xl font-semibold leading-[1.08] text-white [text-wrap:balance] sm:text-5xl xl:text-[2.875rem] 2xl:text-[3.375rem]"
             >
               <span className="block">We build your whole AI product.</span>
               <span className="text-gradient-accent block pb-[0.1em]">
@@ -110,7 +110,7 @@ const HeroV3 = () => {
 
             <motion.p
               variants={fadeUp}
-              className="mt-5 max-w-[540px] text-base leading-relaxed text-textSecondary sm:text-lg"
+              className="mt-5 max-w-[33.75rem] text-base leading-relaxed text-textSecondary sm:text-lg"
             >
               Web and mobile apps, AI agents, backend and data pipelines, and
               models that run on your own servers. Hire us for the whole
@@ -142,9 +142,9 @@ const HeroV3 = () => {
               className="mt-3.5 flex flex-wrap items-center gap-x-3 gap-y-1.5 font-mono text-xs tracking-[0.04em] text-textColor"
             >
               <b className="font-medium text-textSecondary">Free</b>
-              <i aria-hidden className="h-[3px] w-[3px] rounded-full bg-textDim" />
+              <i aria-hidden className="h-[0.1875rem] w-[0.1875rem] rounded-full bg-textDim" />
               <b className="font-medium text-textSecondary">30 min</b>
-              <i aria-hidden className="h-[3px] w-[3px] rounded-full bg-textDim" />
+              <i aria-hidden className="h-[0.1875rem] w-[0.1875rem] rounded-full bg-textDim" />
               <span>engineers, not sales</span>
             </motion.p>
 
@@ -214,12 +214,12 @@ const HeroV3 = () => {
                         onClick={() => select(i)}
                         onMouseEnter={() => select(i)}
                         onFocus={() => select(i)}
-                        className={`block min-h-[44px] rounded text-left font-mono text-[11px] transition-colors duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primaryColor ${
+                        className={`block min-h-[2.75rem] rounded text-left font-mono text-[0.6875rem] transition-colors duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primaryColor ${
                           on ? "text-primaryColor" : "text-textFaint"
                         }`}
                       >
                         0{i + 1} {layer.short}
-                        <span className="relative mt-2 block h-[3px] overflow-hidden rounded-full bg-darkBorderStrong">
+                        <span className="relative mt-2 block h-[0.1875rem] overflow-hidden rounded-full bg-darkBorderStrong">
                           {on && (
                             <span
                               style={
@@ -257,16 +257,16 @@ const HeroV3 = () => {
                         <h2 className="mt-2 font-display text-2xl font-semibold leading-tight text-white">
                           {layer.name}
                         </h2>
-                        <p className="mt-1.5 text-[15px] text-textSecondary">
+                        <p className="mt-1.5 text-[0.9375rem] text-textSecondary">
                           {layer.story}
                         </p>
-                        <p className="mt-4 text-[15px] leading-snug text-textSecondary">
+                        <p className="mt-4 text-[0.9375rem] leading-snug text-textSecondary">
                           {layer.summary}
                         </p>
                         <Link
                           href="/#services"
                           tabIndex={on ? undefined : -1}
-                          className="mt-auto inline-flex min-h-[32px] w-fit items-center pt-4 text-sm font-semibold text-primaryColor hover:underline hover:underline-offset-4"
+                          className="mt-auto inline-flex min-h-[2rem] w-fit items-center pt-4 text-sm font-semibold text-primaryColor hover:underline hover:underline-offset-4"
                         >
                           See the service <span aria-hidden className="ml-1">→</span>
                         </Link>

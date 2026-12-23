@@ -18,8 +18,8 @@ function Node({
   }[tone];
   return (
     <div className={`flex min-w-0 flex-1 flex-col items-center gap-0.5 rounded-xl border px-3 py-2.5 text-center ${toneClass}`}>
-      <div className="font-display text-[13px] font-semibold text-white">{title}</div>
-      <div className="font-mono text-[10.5px] leading-snug text-textFaint [overflow-wrap:anywhere]">{subtitle}</div>
+      <div className="font-display text-[0.8125rem] font-semibold text-white">{title}</div>
+      <div className="font-mono text-[0.6562rem] leading-snug text-textFaint [overflow-wrap:anywhere]">{subtitle}</div>
     </div>
   );
 }
@@ -35,7 +35,7 @@ export default function JevLangGraphDiagram() {
         </div>
         <Node title="triage" subtitle="Jev: team + urgent" tone="primary" />
         <div className="flex flex-col items-center gap-0.5">
-          <span className="font-mono text-[9.5px] uppercase tracking-[0.08em] text-accentGreen">route()</span>
+          <span className="font-mono text-[0.5938rem] uppercase tracking-[0.08em] text-accentGreen">route()</span>
           <LuArrowDown className="h-4 w-4 text-textFaint sm:hidden" />
           <LuArrowRight className="hidden h-4 w-4 text-textFaint sm:block" />
         </div>
@@ -45,7 +45,7 @@ export default function JevLangGraphDiagram() {
           <Node title="human_review" subtitle="confidence < 0.5" tone="warn" />
         </div>
       </div>
-      <div className="mt-4 rounded-lg border border-dashed border-darkBorder px-3.5 py-2.5 text-[12px] leading-relaxed text-textFaint">
+      <div className="mt-4 rounded-lg border border-dashed border-darkBorder px-3.5 py-2.5 text-[0.75rem] leading-relaxed text-textFaint">
         Jev makes the decision in one fast call. Plain Python in <code className="text-accentGreen">route()</code> turns
         it into an edge. The LLM only runs in the node that actually has to write something.
       </div>

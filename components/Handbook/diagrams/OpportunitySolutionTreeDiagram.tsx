@@ -64,7 +64,7 @@ function Node({
 }) {
   return (
     <div
-      className={`rounded-full border px-3.5 py-2 text-center text-[11.5px] font-medium leading-snug ${NODE_TONES[tone]} ${className}`}
+      className={`rounded-full border px-3.5 py-2 text-center text-[0.7188rem] font-medium leading-snug ${NODE_TONES[tone]} ${className}`}
     >
       {children}
     </div>
@@ -112,7 +112,7 @@ function ExperimentStack({ items }: { items: string[] }) {
       {items.map((label) => (
         <div key={label} className="flex items-center gap-1.5">
           <span className={`h-px w-3 flex-shrink-0 ${LINE}`} />
-          <Node tone="experiment" className="w-[104px] whitespace-normal !py-1 !text-[10px]">
+          <Node tone="experiment" className="w-[6.5rem] whitespace-normal !py-1 !text-[0.625rem]">
             {label}
           </Node>
         </div>
@@ -143,7 +143,7 @@ export default function OpportunitySolutionTreeDiagram() {
         {LEGEND.map((item) => (
           <div key={item.label} className="flex items-center gap-1.5">
             <span className={`h-2.5 w-2.5 rounded-full border ${item.swatch}`} />
-            <span className="font-mono text-[10.5px] uppercase tracking-[0.1em] text-textFaint">
+            <span className="font-mono text-[0.6562rem] uppercase tracking-[0.1em] text-textFaint">
               {item.label}
             </span>
           </div>
@@ -162,8 +162,8 @@ export default function OpportunitySolutionTreeDiagram() {
               row wider than a fixed min-width overflows symmetrically
               around center, and the left half of that overflow is not
               reachable by scrolling in a plain LTR container. */}
-          <div className="flex w-max min-w-[560px] flex-col items-center">
-            <Node tone="outcome" className="w-fit whitespace-nowrap px-5 py-2.5 text-[13px] font-semibold">
+          <div className="flex w-max min-w-[35rem] flex-col items-center">
+            <Node tone="outcome" className="w-fit whitespace-nowrap px-5 py-2.5 text-[0.8125rem] font-semibold">
               {OUTCOME}
             </Node>
 
@@ -174,11 +174,11 @@ export default function OpportunitySolutionTreeDiagram() {
                 <div key={opp.label} className="flex flex-col items-center">
                   <Node
                     tone={opp.target ? "opportunityTarget" : "opportunity"}
-                    className="w-[176px] whitespace-normal"
+                    className="w-[11rem] whitespace-normal"
                   >
                     {opp.label}
                     {opp.target && (
-                      <span className="mt-1 block font-mono text-[9px] font-semibold uppercase tracking-[0.1em] text-accentGreen/80">
+                      <span className="mt-1 block font-mono text-[0.5625rem] font-semibold uppercase tracking-[0.1em] text-accentGreen/80">
                         target
                       </span>
                     )}
@@ -189,7 +189,7 @@ export default function OpportunitySolutionTreeDiagram() {
                   <Branches>
                     {opp.solutions.map((s) => (
                       <div key={s.label} className="flex flex-col items-center">
-                        <Node tone="solution" className="w-[126px] whitespace-normal !text-[11px]">
+                        <Node tone="solution" className="w-[7.875rem] whitespace-normal !text-[0.6875rem]">
                           {s.label}
                         </Node>
                         {s.experiments && <ExperimentStack items={s.experiments} />}
@@ -205,7 +205,7 @@ export default function OpportunitySolutionTreeDiagram() {
         <div className="pointer-events-none absolute inset-y-0 right-0 w-10 bg-gradient-to-l from-darkSurface to-transparent" />
       </div>
 
-      <div className="mt-3 text-center font-mono text-[10px] uppercase tracking-[0.1em] text-textFaint">
+      <div className="mt-3 text-center font-mono text-[0.625rem] uppercase tracking-[0.1em] text-textFaint">
         ← Scroll to see the rest of the tree →
       </div>
     </DiagramFrame>

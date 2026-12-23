@@ -30,16 +30,16 @@ export default function EnginesOfGrowthDiagram() {
       <div className="grid gap-2.5 md:grid-cols-3">
         {ENGINES.map((e) => (
           <div key={e.name} className={`flex flex-col gap-2 rounded-xl border px-4 py-3.5 ${e.cls}`}>
-            <div className="font-display text-[15px] font-semibold">{e.name}</div>
-            <div className="rounded-md border border-darkBorder bg-darkSurface px-2.5 py-1.5 font-mono text-[11px] text-textSecondary">
+            <div className="font-display text-[0.9375rem] font-semibold">{e.name}</div>
+            <div className="rounded-md border border-darkBorder bg-darkSurface px-2.5 py-1.5 font-mono text-[0.6875rem] text-textSecondary">
               {e.rule}
             </div>
-            <div className="text-[12px] leading-snug text-textSecondary">{e.detail}</div>
+            <div className="text-[0.75rem] leading-snug text-textSecondary">{e.detail}</div>
             <div className="mt-auto pt-1">
-              <span className="font-mono text-[10px] uppercase tracking-[0.1em] text-textFaint">
+              <span className="font-mono text-[0.625rem] uppercase tracking-[0.1em] text-textFaint">
                 Watch
               </span>
-              <div className="text-[11.5px] leading-snug text-textFaint">{e.watch}</div>
+              <div className="text-[0.7188rem] leading-snug text-textFaint">{e.watch}</div>
             </div>
           </div>
         ))}
