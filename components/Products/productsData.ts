@@ -932,6 +932,179 @@ const productsData: Product[] = [
       },
     ],
   },
+  {
+    id: "toyz-race",
+    name: "Toyz Race",
+    tagline: "Pocket-Size Racers, Full-Size Mayhem",
+    category: "Browser Game · 3D Arcade Racer",
+    status: "live",
+    launchYear: "2026",
+    visible: true,
+    briefDescription:
+      "A 3D arcade racer for the browser. Tiny RC cars race through giant everyday worlds, with online multiplayer for up to 8 players and nothing to install.",
+    fullDescription:
+      "Toyz Race is a 3D arcade racer that runs in the browser. Players drive toy RC cars through giant everyday places: a bedroom, a kitchen, a garden, a beach, a snowy yard, a toy shop at night, a desert bazaar, a blocky valley, the moon and a pine forest. It installs as an app, plays offline in single player and has online rooms for up to 8 people, joined with a 4-letter code. The whole game is procedural: textures are painted on canvas, music and sound effects are synthesised with WebAudio, and the cars and tracks are built in code, so after the first load it needs nothing from the network. With the online build, players also get a name with no sign-up, leaderboards with ghost laps, a garage paid for with oil drops, match history, seasons and crews.",
+    images: [
+      "/images/solutions/toyz-race/toyz-race-banner.jpg",
+      "/images/solutions/toyz-race/toyz-race-worlds.jpg",
+      "/images/solutions/toyz-race/toyz-race-gameplay.jpg",
+      "/images/solutions/toyz-race/toyz-race-modes.jpg",
+      "/images/solutions/toyz-race/toyz-race-online.jpg",
+      "/images/solutions/toyz-race/toyz-race-tech.jpg",
+    ],
+    logo: "/images/solutions/toyz-race/logo.png",
+    accentFrom: "#ff7b1c",
+    accentTo: "#ffd23f",
+    socialMedia: {},
+    stats: [
+      {
+        label: "Tracks",
+        value: "10",
+        description: "Giant everyday worlds, each with shortcuts, ramps and boost pads",
+      },
+      {
+        label: "Cars",
+        value: "16",
+        description: "Three classes, each car with its own signature power",
+      },
+      {
+        label: "Online Rooms",
+        value: "8 Players",
+        description: "Join with a 4-letter code, bots fill the empty grid slots",
+      },
+      {
+        label: "Audio Files",
+        value: "0",
+        description: "Every engine note and music track is synthesised live",
+      },
+    ],
+    technologies: [
+      "three.js",
+      "WebGPU",
+      "WebGL 2",
+      "React",
+      "Vite",
+      "WebAudio API",
+      "PWA (Workbox)",
+      "Node.js",
+      "WebSockets",
+      "PostgreSQL",
+      "Coolify",
+    ],
+    functionalities: [
+      "Ten tracks with alternate routes, jump ramps, boost pads, and surfaces like sand, ice and mud",
+      "Sixteen cars in Rookie, Amateur and Pro classes, each with a signature power and unlockable paint jobs",
+      "Single Race, Championship, Time Trial with ghost replays, Elimination and Battery Battle",
+      "Eighteen items, from the Fizz Rocket and Bubble Shield to the Tick Bomb and Paper Glider",
+      "A style meter and combo chain that pays out for drifts, jumps and hits",
+      "AI opponents at several difficulty levels, up to 12 cars in a race",
+      "Online rooms for up to 8 players, joined with a 4-letter code or a link",
+      "Player names with no email or password, leaderboards and ghost challenges",
+      "A garage for paint, engines, turbos, spoilers and wheels, bought with oil drops",
+      "Career progress: XP, daily challenges, seasons, rivals, crews and trophies",
+      "Keyboard, gamepad and on-screen touch controls",
+      "Installable PWA with offline play and updates that never interrupt a race",
+    ],
+    keyFeatures: [
+      "Runs in any modern browser, nothing to download",
+      "WebGPU rendering with a WebGL 2 fallback",
+      "Fully procedural textures, music and sound",
+      "Online multiplayer with a 4-letter room code",
+      "Hand-tuned arcade car physics, no physics engine",
+      "Plays offline as an installed app",
+      "Leaderboards, ghosts and a garage to upgrade cars",
+      "Works on desktop, phone and tablet",
+    ],
+    targetAudience: [
+      "Casual players who want a race in under a minute",
+      "Friends and families playing together on any device",
+      "Kart racer fans looking for something new in the browser",
+      "Offices and classrooms where installing a game is not an option",
+      "Players who want to keep improving their laps on the leaderboards",
+    ],
+    useCases: [
+      {
+        title: "Quick race on a break",
+        description:
+          "Open the link, pick a car and race a pack of bots. No account, no download, no loading screen worth mentioning.",
+      },
+      {
+        title: "Game night with friends",
+        description:
+          "Host a room, read the 4-letter code out loud and everyone joins from their own phone or laptop. Bots fill the empty slots.",
+      },
+      {
+        title: "Chasing the leaderboard",
+        description:
+          "Run Time Trial against your own ghost, then race the ghost of the fastest lap on the board to find where it gains time.",
+      },
+      {
+        title: "Offline on the go",
+        description:
+          "Install it once and it keeps working on a train or a plane, with updates waiting until the next launch.",
+      },
+    ],
+    timeline: [
+      {
+        phase: "Prototype",
+        detail:
+          "Built a first track and hand-written arcade physics in three.js, with every texture and sound generated in code.",
+      },
+      {
+        phase: "Content",
+        detail:
+          "Grew to ten themed tracks, sixteen cars with signature powers, eighteen items and five game modes.",
+      },
+      {
+        phase: "Multiplayer",
+        detail:
+          "Added a lightweight WebSocket relay where the host's browser runs the race and other players' cars are smoothed between snapshots.",
+      },
+      {
+        phase: "Online",
+        detail:
+          "Shipped player names, leaderboards, ghosts, a garage, career progress and crews on a self-hosted Node and PostgreSQL stack.",
+      },
+    ],
+    challenge:
+      "Most racing games ask a lot before the first race: a large download, an account, a store page, and a phone or console good enough to run them. Browser games avoid that but usually look flat and play alone. We wanted a racer that looks and feels like a console kart game, starts from a link in seconds, works on a phone as well as a desktop, and lets friends race each other without anyone signing up.",
+    solution:
+      "Toyz Race is built entirely in code. Textures are painted on canvas, every engine note and music track is synthesised with WebAudio, and the cars and tracks are generated at runtime, so the whole game is a small bundle that a service worker caches for offline play. It renders with three.js on WebGPU, falling back to WebGL 2, and scales its effects down on phones. For multiplayer, each player drives their own car locally with no input lag while the host's browser runs the bots, items and lap counts; a small Node relay only forwards messages between them. Online features such as names, leaderboards and the garage live in PostgreSQL on the same self-hosted server.",
+    results: [
+      "A console-style 3D racer that starts from a link with no install or sign-up",
+      "Ten tracks, sixteen cars and five modes built from procedural textures, music and sound",
+      "Online races for up to 8 players with no input lag on the player's own car",
+      "Plays offline as an installed app on desktop and mobile",
+      "Runs in production on a single self-hosted server: game, relay and online API",
+    ],
+    faq: [
+      {
+        question: "Do I need to download anything?",
+        answer:
+          "No. Toyz Race runs in the browser. You can also install it as an app from the browser menu, and then it works offline too.",
+      },
+      {
+        question: "Does it work on phones?",
+        answer:
+          "Yes. It has on-screen touch controls and lowers its graphics settings on phones and tablets so the race stays smooth.",
+      },
+      {
+        question: "How do I race with friends?",
+        answer:
+          "Host a room and share its 4-letter code or link. Up to 8 people can join, and bots fill the rest of the grid.",
+      },
+      {
+        question: "Do I need an account to play online?",
+        answer:
+          "No email or password. You choose a player name the first time you start, and your progress is saved against it.",
+      },
+      {
+        question: "Which controls are supported?",
+        answer:
+          "Keyboard, gamepad and on-screen touch controls are all supported.",
+      },
+    ],
+  },
 ];
 
 export default productsData;
