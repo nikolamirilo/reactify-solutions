@@ -38,18 +38,18 @@ export default function OutcomeCascadeDiagram() {
               style={{ marginLeft: `${i * 8}px` }}
             >
               <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
-                <span className="font-display text-[14px] font-semibold">{level.kind}</span>
-                <span className="font-mono text-[10px] uppercase tracking-[0.1em]">
+                <span className="font-display text-[0.875rem] font-semibold">{level.kind}</span>
+                <span className="font-mono text-[0.625rem] uppercase tracking-[0.1em]">
                   {level.owner}
                 </span>
               </div>
-              <div className="mt-1 text-[12.5px] leading-snug text-textSecondary">
+              <div className="mt-1 text-[0.7812rem] leading-snug text-textSecondary">
                 {level.example}
               </div>
             </div>
             {i < LEVELS.length - 1 && (
               <div
-                className="font-mono text-[10.5px] text-textFaint"
+                className="font-mono text-[0.6562rem] text-textFaint"
                 style={{ marginLeft: `${i * 8 + 14}px` }}
               >
                 {/* The second gap is not a measurement chain: a traction metric

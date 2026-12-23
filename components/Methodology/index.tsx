@@ -68,7 +68,7 @@ const Methodology = () => {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.3 }}
               transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1], delay: 0.08 }}
-              className="font-display text-4xl font-semibold !leading-[1.08] text-textPrimary sm:text-5xl md:text-[48px]"
+              className="font-display text-4xl font-semibold !leading-[1.08] text-textPrimary sm:text-5xl md:text-[3rem]"
             >
               Idea to production in weeks, not months.
             </motion.h2>
@@ -79,17 +79,17 @@ const Methodology = () => {
               viewport={{ once: true, amount: 0.3 }}
               transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1], delay: 0.16 }}
             >
-              <div className="mt-[30px] grid max-w-[440px] gap-3">
+              <div className="mt-[1.875rem] grid max-w-[27.5rem] gap-3">
                 {ways.map((way) => (
                   <div
                     key={way.title}
-                    className="grid grid-cols-[56px_minmax(0,1fr)] items-center gap-4 rounded-[14px] border border-darkBorder bg-darkSurface/60 px-[18px] py-4 sm:grid-cols-[74px_minmax(0,1fr)]"
+                    className="grid grid-cols-[56px_minmax(0,1fr)] items-center gap-4 rounded-[0.875rem] border border-darkBorder bg-darkSurface/60 px-[1.125rem] py-4 sm:grid-cols-[74px_minmax(0,1fr)]"
                   >
                     <div aria-hidden className="grid gap-1">
                       {way.layers.map((on, i) => (
                         <i
                           key={i}
-                          className={`block h-[7px] rounded-[3px] ${
+                          className={`block h-[0.4375rem] rounded-[0.1875rem] ${
                             on
                               ? "bg-gradient-to-r from-primaryColor to-accentGreen"
                               : "bg-darkBorderStrong"
@@ -98,7 +98,7 @@ const Methodology = () => {
                       ))}
                     </div>
                     <div>
-                      <b className="block font-display text-[17px] font-semibold text-white">
+                      <b className="block font-display text-[1.0625rem] font-semibold text-white">
                         {way.title}
                       </b>
                       <span className="mt-1 block text-sm leading-snug text-textColor">
@@ -108,8 +108,8 @@ const Methodology = () => {
                   </div>
                 ))}
               </div>
-              <div className="mt-[26px] flex flex-wrap items-center gap-x-[18px] gap-y-3.5">
-                <BookButton className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-primaryColor px-7 py-3.5 text-base font-semibold text-accentContrast shadow-glowSoft transition-all duration-300 hover:bg-primaryDark hover:shadow-glow">
+              <div className="mt-[1.625rem] flex flex-wrap items-center gap-x-[1.125rem] gap-y-3.5">
+                <BookButton className="inline-flex min-h-[2.75rem] items-center justify-center gap-2 rounded-xl bg-primaryColor px-7 py-3.5 text-base font-semibold text-accentContrast shadow-glowSoft transition-all duration-300 hover:bg-primaryDark hover:shadow-glow">
                   <FaRegCalendarAlt />
                   Start with a free call
                 </BookButton>
@@ -138,7 +138,7 @@ const Methodology = () => {
                 {/* Node + connector */}
                 <div className="flex flex-col items-center">
                   <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-primaryColor bg-accentContrast ring-4 ring-primaryColor/10">
-                    <span className="font-mono text-[10px] font-semibold text-primaryColor">
+                    <span className="font-mono text-[0.625rem] font-semibold text-primaryColor">
                       {step.number}
                     </span>
                   </div>
@@ -161,7 +161,7 @@ const Methodology = () => {
                   <p className="max-w-md text-sm leading-relaxed text-textColor">
                     {step.description}
                   </p>
-                  <p className="mt-3 inline-flex max-w-full items-center gap-2 rounded-lg border border-primaryColor/30 bg-primaryColor/5 px-2.5 py-1.5 font-mono text-xs leading-[18px] text-primaryColor">
+                  <p className="mt-3 inline-flex max-w-full items-center gap-2 rounded-lg border border-primaryColor/30 bg-primaryColor/5 px-2.5 py-1.5 font-mono text-xs leading-[1.125rem] text-primaryColor">
                     <span aria-hidden>→</span> {step.get}
                   </p>
                 </div>

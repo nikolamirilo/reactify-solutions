@@ -112,7 +112,7 @@ export default async function BlogPostPage({
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <section className="pb-12 pt-[120px] lg:pt-[150px]">
+      <section className="pb-12 pt-[7.5rem] lg:pt-[9.375rem]">
         <div className="container">
           <div className="-mx-4 flex flex-wrap justify-center">
             <div className="w-full px-4 lg:w-9/12 xl:w-8/12">

@@ -22,10 +22,10 @@ export default function Error({
 
   return (
     <section className="relative flex min-h-[70vh] items-center justify-center overflow-hidden px-4 pt-32 pb-16">
-      <div className="pointer-events-none absolute inset-x-0 top-0 h-[420px] radial-fade-top z-[-1]" />
+      <div className="pointer-events-none absolute inset-x-0 top-0 h-[26.25rem] radial-fade-top z-[-1]" />
 
       <div className="container max-w-xl text-center">
-        <div className="inline-flex items-center gap-2 rounded-full border border-darkBorder bg-darkSurface/60 px-3.5 py-1 font-mono text-[11px] uppercase tracking-[0.14em] text-textSecondary backdrop-blur-sm">
+        <div className="inline-flex items-center gap-2 rounded-full border border-darkBorder bg-darkSurface/60 px-3.5 py-1 font-mono text-[0.6875rem] uppercase tracking-[0.14em] text-textSecondary backdrop-blur-sm">
           <span className="h-1.5 w-1.5 rounded-full bg-primaryColor shadow-[0_0_8px_rgba(0,212,200,0.8)]" />
           <span>reactify · error</span>
         </div>

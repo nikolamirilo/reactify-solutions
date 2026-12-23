@@ -27,14 +27,14 @@ function PageLink({ page, href, isActive }: { page: HandbookNavPage; href: strin
     <Link
       href={href}
       className={cx(
-        "relative rounded-md px-3 py-[7px] text-[13.5px] transition-colors",
+        "relative rounded-md px-3 py-[0.4375rem] text-[0.8438rem] transition-colors",
         isActive
           ? "bg-primaryColor/[0.07] font-medium text-primaryColor"
           : "text-textSecondary hover:text-white",
       )}
     >
       {isActive && (
-        <span className="absolute inset-y-[5px] left-0 w-[2px] rounded-full bg-primaryColor shadow-[0_0_10px_rgba(0,212,200,0.6)]" />
+        <span className="absolute inset-y-[0.3125rem] left-0 w-[0.125rem] rounded-full bg-primaryColor shadow-[0_0_10px_rgba(0,212,200,0.6)]" />
       )}
       {page.label}
     </Link>
@@ -69,7 +69,7 @@ function CollapsiblePage({
       <button
         onClick={() => setOpen((v) => !v)}
         className={cx(
-          "flex w-full items-center justify-between rounded-md px-3 py-[7px] text-left text-[13.5px] transition-colors",
+          "flex w-full items-center justify-between rounded-md px-3 py-[0.4375rem] text-left text-[0.8438rem] transition-colors",
           isActive || hasActiveChild ? "font-medium text-white" : "text-textSecondary hover:text-white",
         )}
       >
@@ -121,7 +121,7 @@ function CollapsibleSection({
         onClick={() => setOpen((v) => !v)}
         className="flex items-center justify-between px-3 pb-2 text-left"
       >
-        <span className="font-mono text-[10.5px] font-medium uppercase tracking-[0.13em] text-textFaint">
+        <span className="font-mono text-[0.6562rem] font-medium uppercase tracking-[0.13em] text-textFaint">
           {section.title}
         </span>
         <ChevronIcon open={open} />
@@ -143,16 +143,16 @@ export default function HandbookSidebar({ nav }: { nav: HandbookTopicNav }) {
     <nav aria-label="Handbooks navigation" className="flex flex-col gap-5">
       <Link
         href="/handbooks"
-        className="flex h-11 items-center gap-2.5 rounded-[10px] border border-darkBorder bg-darkSurface px-3 transition-colors hover:border-primaryColor/30"
+        className="flex h-11 items-center gap-2.5 rounded-[0.625rem] border border-darkBorder bg-darkSurface px-3 transition-colors hover:border-primaryColor/30"
       >
         <div className="flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-md border border-primaryColor/20 bg-primaryColor/10">
           <span className="h-2 w-2 rounded-sm bg-primaryColor" />
         </div>
         <div className="flex min-w-0 flex-grow flex-col gap-px">
-          <span className="truncate font-display text-[13.5px] font-semibold leading-tight text-white">
+          <span className="truncate font-display text-[0.8438rem] font-semibold leading-tight text-white">
             {nav.label}
           </span>
-          <span className="font-mono text-[10px] uppercase tracking-[0.1em] text-textFaint">
+          <span className="font-mono text-[0.625rem] uppercase tracking-[0.1em] text-textFaint">
             {nav.sublabel}
           </span>
         </div>

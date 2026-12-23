@@ -116,17 +116,17 @@ export default async function HandbookPage({
         <HandbookBreadcrumb nav={nav} currentLabel={meta.label} />
 
         <h1 className="handbook-h1">{meta.title}</h1>
-        <p className="mb-4 max-w-[42rem] text-[17px] leading-relaxed text-textSecondary sm:text-[18px]">
+        <p className="mb-4 max-w-[42rem] text-[1.0625rem] leading-relaxed text-textSecondary sm:text-[1.125rem]">
           {meta.description}
         </p>
 
         <div className="mb-9 flex flex-wrap items-center gap-2.5">
           {meta.appliesTo && (
-            <span className="rounded-md border border-primaryColor/22 bg-primaryColor/[0.08] px-2 py-[3px] font-mono text-[10.5px] uppercase tracking-[0.08em] text-primaryColor">
+            <span className="rounded-md border border-primaryColor/22 bg-primaryColor/[0.08] px-2 py-[0.1875rem] font-mono text-[0.6562rem] uppercase tracking-[0.08em] text-primaryColor">
               {meta.appliesTo}
             </span>
           )}
-          <span className="font-mono text-[11px] text-textFaint">
+          <span className="font-mono text-[0.6875rem] text-textFaint">
             Last reviewed {formatDate(meta.lastReviewed)}
           </span>
         </div>
@@ -138,7 +138,7 @@ export default async function HandbookPage({
       </main>
 
       <aside className="hidden py-10 xl:block">
-        <div className="sticky top-[92px]">
+        <div className="sticky top-[5.75rem]">
           <HandbookToc headings={headings} />
         </div>
       </aside>

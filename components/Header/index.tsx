@@ -82,7 +82,7 @@ const Header = () => {
           </div>
 
           <div className="flex w-full items-center justify-end px-4">
-            <BookButton className="mr-[58px] inline-flex h-11 items-center gap-2 rounded-[11px] bg-primaryColor px-3 text-[15px] font-semibold text-accentContrast shadow-glowSoft transition-colors hover:bg-primaryDark xs:px-4 lg:hidden">
+            <BookButton className="mr-[3.625rem] inline-flex h-11 items-center gap-2 rounded-[0.6875rem] bg-primaryColor px-3 text-[0.9375rem] font-semibold text-accentContrast shadow-glowSoft transition-colors hover:bg-primaryDark xs:px-4 lg:hidden">
               <FaRegCalendarAlt className="hidden h-4 w-4 xs:inline" />
               Book a call
             </BookButton>
@@ -110,7 +110,7 @@ const Header = () => {
                         href={href}
                         onClick={() => setNavbarOpen(false)}
                         className={cx(
-                          "flex min-h-[48px] items-center justify-end border-b border-darkBorder px-4 py-2 text-base font-medium transition-all duration-200 lg:mr-0 lg:inline-flex lg:min-h-0 lg:border-0 lg:px-1 lg:py-6",
+                          "flex min-h-[3rem] items-center justify-end border-b border-darkBorder px-4 py-2 text-base font-medium transition-all duration-200 lg:mr-0 lg:inline-flex lg:min-h-0 lg:border-0 lg:px-1 lg:py-6",
                           isActive
                             ? "text-primaryColor"
                             : "text-textSecondary hover:text-white"
@@ -134,7 +134,7 @@ const Header = () => {
                   <BookButton
                     mode="msg"
                     onClick={() => setNavbarOpen(false)}
-                    className="flex min-h-[48px] w-full items-center justify-end px-4 py-2 text-base font-semibold text-primaryColor"
+                    className="flex min-h-[3rem] w-full items-center justify-end px-4 py-2 text-base font-semibold text-primaryColor"
                   >
                     Send a message →
                   </BookButton>

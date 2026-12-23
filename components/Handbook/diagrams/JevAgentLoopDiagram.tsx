@@ -18,11 +18,11 @@ export default function JevAgentLoopDiagram() {
           <div key={s.step} className="flex flex-col items-stretch gap-1.5">
             <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
               <div className="flex flex-1 items-center justify-between gap-2 rounded-xl border border-darkBorder bg-darkElevated px-3.5 py-2.5">
-                <span className="text-[13px] font-semibold text-white">{s.step}</span>
-                <span className="font-mono text-[10.5px] uppercase tracking-[0.08em] text-textFaint">{s.owner}</span>
+                <span className="text-[0.8125rem] font-semibold text-white">{s.step}</span>
+                <span className="font-mono text-[0.6562rem] uppercase tracking-[0.08em] text-textFaint">{s.owner}</span>
               </div>
               {s.jev ? (
-                <div className="flex flex-1 items-center gap-2 rounded-xl border border-primaryColor/30 bg-primaryColor/[0.07] px-3.5 py-2.5 text-[12px] text-textSecondary">
+                <div className="flex flex-1 items-center gap-2 rounded-xl border border-primaryColor/30 bg-primaryColor/[0.07] px-3.5 py-2.5 text-[0.75rem] text-textSecondary">
                   <LuZap className="h-3.5 w-3.5 flex-shrink-0 text-primaryColor" />
                   {s.jev}
                 </div>
@@ -34,7 +34,7 @@ export default function JevAgentLoopDiagram() {
           </div>
         ))}
       </div>
-      <div className="mt-4 rounded-lg border border-dashed border-darkBorder px-3.5 py-2.5 text-[12px] leading-relaxed text-textFaint">
+      <div className="mt-4 rounded-lg border border-dashed border-darkBorder px-3.5 py-2.5 text-[0.75rem] leading-relaxed text-textFaint">
         Jev answers the questions. Code enforces the rules and runs the tools. The LLM writes the words.
       </div>
     </DiagramFrame>

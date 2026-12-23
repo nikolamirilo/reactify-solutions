@@ -15,7 +15,7 @@ const RelatedPost = ({
   return (
     <div className="flex items-center lg:block xl:flex">
       <div className="mr-5 lg:mb-3 xl:mb-0">
-        <div className="relative h-[60px] w-[70px] overflow-hidden rounded-md sm:h-[75px] sm:w-[85px]">
+        <div className="relative h-[3.75rem] w-[4.375rem] overflow-hidden rounded-md sm:h-[4.6875rem] sm:w-[5.3125rem]">
           <Image src={image} alt={title} fill />
         </div>
       </div>
@@ -23,7 +23,7 @@ const RelatedPost = ({
         <h5>
           <Link
             href={slug}
-            className="mb-[6px] block text-base font-medium leading-snug text-white hover:text-primaryColor"
+            className="mb-[0.375rem] block text-base font-medium leading-snug text-white hover:text-primaryColor"
           >
             {title}
           </Link>

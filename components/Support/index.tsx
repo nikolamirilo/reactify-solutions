@@ -87,7 +87,7 @@ const Support = ({ products }: { products: SupportProductOption[] }) => {
       <div className="container">
         <div className="w-full max-w-[70rem]">
           <div
-            className="wow fadeInUp rounded-2xl border border-darkBorder bg-darkSurface/40 px-8 py-10 shadow-lg backdrop-blur-md sm:p-[50px]"
+            className="wow fadeInUp rounded-2xl border border-darkBorder bg-darkSurface/40 px-8 py-10 shadow-lg backdrop-blur-md sm:p-[3.125rem]"
             data-wow-delay=".15s"
           >
             <form action="submit" onSubmit={handleSubmit}>
@@ -207,7 +207,7 @@ const Support = ({ products }: { products: SupportProductOption[] }) => {
                     name="message"
                     placeholder="Describe the issue, what you expected to happen, and any steps to reproduce."
                     required
-                    className={`${inputClasses} min-h-[200px] flex-1 resize-none`}
+                    className={`${inputClasses} min-h-[12.5rem] flex-1 resize-none`}
                   ></textarea>
                 </div>
               </div>

@@ -31,15 +31,15 @@ const ROLES = [
 export default function ProductTrioVennDiagram() {
   return (
     <DiagramFrame label="Three disciplines, the same decisions">
-      <div className="relative mx-auto h-[230px] w-[260px] sm:h-[250px] sm:w-[290px]">
+      <div className="relative mx-auto h-[14.375rem] w-[16.25rem] sm:h-[15.625rem] sm:w-[18.125rem]">
         {ROLES.map((r) => (
           <div
             key={r.name}
-            className={`absolute ${r.pos} h-[160px] w-[160px] rounded-full border sm:h-[180px] sm:w-[180px] ${r.cls}`}
+            className={`absolute ${r.pos} h-[10rem] w-[10rem] rounded-full border sm:h-[11.25rem] sm:w-[11.25rem] ${r.cls}`}
           />
         ))}
         <div className="absolute left-1/2 top-1/2 w-24 -translate-x-1/2 -translate-y-1/2 text-center">
-          <span className="font-mono text-[9px] uppercase leading-tight tracking-[0.08em] text-white">
+          <span className="font-mono text-[0.5625rem] uppercase leading-tight tracking-[0.08em] text-white">
             Discovery
             <br />
             decisions
@@ -50,8 +50,8 @@ export default function ProductTrioVennDiagram() {
       <div className="mt-2 grid gap-2 sm:grid-cols-3">
         {ROLES.map((r) => (
           <div key={r.name} className="text-center sm:text-left">
-            <div className={`font-display text-[13px] font-semibold ${r.text}`}>{r.name}</div>
-            <div className="text-[11px] leading-snug text-textFaint">{r.question}</div>
+            <div className={`font-display text-[0.8125rem] font-semibold ${r.text}`}>{r.name}</div>
+            <div className="text-[0.6875rem] leading-snug text-textFaint">{r.question}</div>
           </div>
         ))}
       </div>

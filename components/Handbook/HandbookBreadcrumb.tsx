@@ -10,7 +10,7 @@ export default function HandbookBreadcrumb({
   currentLabel: string;
 }) {
   return (
-    <div className="mb-4 flex items-center gap-2 text-[12.5px] text-textFaint">
+    <div className="mb-4 flex items-center gap-2 text-[0.7812rem] text-textFaint">
       <Link href="/handbooks" className="hover:text-textSecondary">
         Handbooks
       </Link>

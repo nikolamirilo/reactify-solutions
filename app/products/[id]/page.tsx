@@ -109,7 +109,7 @@ export default async function ProductDetailsPage({
   };
 
   return (
-    <div className="relative pb-16 pt-[120px] md:pt-[150px]">
+    <div className="relative pb-16 pt-[7.5rem] md:pt-[9.375rem]">
       <ReadingProgress
         colorFrom={product.accentFrom}
         colorTo={product.accentTo}
@@ -119,10 +119,10 @@ export default async function ProductDetailsPage({
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
 
-      <div className="pointer-events-none absolute inset-x-0 top-0 h-[500px] radial-fade-top opacity-80" />
-      <div className="pointer-events-none absolute inset-0 top-0 h-[500px] bg-grid-faint opacity-30 [mask-image:linear-gradient(to_bottom,black,transparent_75%)]" />
+      <div className="pointer-events-none absolute inset-x-0 top-0 h-[31.25rem] radial-fade-top opacity-80" />
+      <div className="pointer-events-none absolute inset-0 top-0 h-[31.25rem] bg-grid-faint opacity-30 [mask-image:linear-gradient(to_bottom,black,transparent_75%)]" />
 
-      <div className="container relative max-w-6xl">
+      <div className="container relative max-w-7xl">
         <div className="mb-6 flex items-center gap-2 text-xs font-mono uppercase tracking-[0.14em] text-textColor md:text-sm">
           <Link href="/" className="hover:text-primaryColor">
             Home
@@ -138,6 +138,15 @@ export default async function ProductDetailsPage({
         <ProductHero
           product={product}
           hasPrivacyPolicy={policiesData.some((p) => p.id === product.id)}
+          media={
+            <ImageCarousel
+              images={product.images}
+              productName={product.name}
+              accentFrom={product.accentFrom}
+              orientation={product.imageOrientation}
+              priority
+            />
+          }
         />
 
         <ProductStats
@@ -146,111 +155,54 @@ export default async function ProductDetailsPage({
           accentTo={product.accentTo}
         />
 
-        {/* Gallery + About */}
+        {/* Overview: what it is + who it is for */}
         <RevealOnScroll>
-        {product.imageOrientation === "portrait" ? (
-          <div className="mb-14" id="case-study">
-            <div className="mb-6 inline-flex w-fit items-center gap-2 rounded-full border border-darkBorder bg-darkSurface/70 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.14em] text-textSecondary">
+        <section
+          id="case-study"
+          className="mb-14 grid scroll-mt-28 grid-cols-1 gap-6 lg:grid-cols-12 lg:gap-10"
+        >
+          <div className="lg:col-span-7">
+            <div className="mb-4 font-mono text-xs uppercase tracking-[0.14em] text-primaryColor">
               Overview
             </div>
             <h2 className="font-display mb-5 text-3xl font-semibold text-white md:text-4xl">
               About this project
             </h2>
-
-            <div className="md:float-right md:ml-8 md:mb-6 md:w-[280px]">
-              <ImageCarousel
-                images={product.images}
-                productName={product.name}
-                accentFrom={product.accentFrom}
-                orientation={product.imageOrientation}
-              />
-            </div>
-
-            <p className="text-base leading-relaxed text-textSecondary md:text-lg">
+            <p className="max-w-[46rem] text-base leading-relaxed text-textSecondary md:text-lg">
               {product.fullDescription}
             </p>
-
-            <div className="mt-6 max-w-3xl rounded-2xl border border-darkBorder bg-darkSurface/60 p-5 backdrop-blur-sm md:p-6">
-              <div className="flex items-center gap-2 text-sm font-semibold text-white">
-                <FaUsers
-                  className="h-4 w-4"
-                  style={{ color: product.accentFrom }}
-                />
-                Built for
-              </div>
-              <ul className="mt-3 flex flex-col gap-2">
-                {product.targetAudience.map((item) => (
-                  <li
-                    key={item}
-                    className="flex items-start gap-2 text-sm text-textSecondary md:text-base"
-                  >
-                    <FaCircleCheck
-                      className="mt-0.5 h-3.5 w-3.5 flex-shrink-0"
-                      style={{ color: product.accentFrom }}
-                    />
-                    {item}
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            <div className="clear-both" />
           </div>
-        ) : (
-          <div className="mb-14 grid grid-cols-1 gap-8 lg:grid-cols-5 lg:gap-10">
-            <div className="lg:col-span-3">
-              <ImageCarousel
-                images={product.images}
-                productName={product.name}
-                accentFrom={product.accentFrom}
-                orientation={product.imageOrientation}
+
+          <aside className="rounded-2xl border border-darkBorder bg-darkSurface/60 p-5 backdrop-blur-sm md:p-6 lg:col-span-5 lg:self-start">
+            <div className="flex items-center gap-2 text-sm font-semibold text-white">
+              <FaUsers
+                className="h-4 w-4"
+                style={{ color: product.accentFrom }}
               />
+              Built for
             </div>
-
-            <div className="flex flex-col gap-5 lg:col-span-2" id="case-study">
-              <div className="inline-flex w-fit items-center gap-2 rounded-full border border-darkBorder bg-darkSurface/70 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.14em] text-textSecondary">
-                Overview
-              </div>
-              <h2 className="font-display text-3xl font-semibold text-white md:text-4xl">
-                About this project
-              </h2>
-              <p className="text-base leading-relaxed text-textSecondary md:text-lg">
-                {product.fullDescription}
-              </p>
-
-              <div className="mt-2 rounded-2xl border border-darkBorder bg-darkSurface/60 p-5 backdrop-blur-sm md:p-6">
-                <div className="flex items-center gap-2 text-sm font-semibold text-white">
-                  <FaUsers
-                    className="h-4 w-4"
+            <ul className="mt-3 flex flex-col gap-2.5">
+              {product.targetAudience.map((item) => (
+                <li
+                  key={item}
+                  className="flex items-start gap-2 text-sm text-textSecondary md:text-base"
+                >
+                  <FaCircleCheck
+                    className="mt-1 h-3.5 w-3.5 flex-shrink-0"
                     style={{ color: product.accentFrom }}
                   />
-                  Built for
-                </div>
-                <ul className="mt-3 flex flex-col gap-2">
-                  {product.targetAudience.map((item) => (
-                    <li
-                      key={item}
-                      className="flex items-start gap-2 text-sm text-textSecondary md:text-base"
-                    >
-                      <FaCircleCheck
-                        className="mt-0.5 h-3.5 w-3.5 flex-shrink-0"
-                        style={{ color: product.accentFrom }}
-                      />
-                      {item}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </div>
-          </div>
-        )}
-
+                  {item}
+                </li>
+              ))}
+            </ul>
+          </aside>
+        </section>
         </RevealOnScroll>
 
         {/* Challenge + Solution */}
         <RevealOnScroll>
-        <div className="mb-14 grid grid-cols-1 gap-5 md:gap-6 lg:grid-cols-2">
-          <div className="relative overflow-hidden rounded-2xl border border-red-500/20 bg-red-500/5 p-6 backdrop-blur-sm md:p-8">
+        <div className="mb-14 grid grid-cols-1 gap-5 md:gap-6 lg:grid-cols-12">
+          <div className="relative overflow-hidden rounded-2xl border border-red-500/20 bg-red-500/5 p-6 backdrop-blur-sm md:p-8 lg:col-span-5">
             <div className="pointer-events-none absolute -right-12 -top-12 h-40 w-40 rounded-full bg-red-500/15 blur-3xl" />
             <div className="relative">
               <div className="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-xl bg-red-500/15 text-red-400">
@@ -265,7 +217,7 @@ export default async function ProductDetailsPage({
             </div>
           </div>
 
-          <div className="relative overflow-hidden rounded-2xl border border-primaryColor/30 bg-primaryColor/5 p-6 backdrop-blur-sm md:p-8">
+          <div className="relative overflow-hidden rounded-2xl border border-primaryColor/30 bg-primaryColor/5 p-6 backdrop-blur-sm md:p-8 lg:col-span-7">
             <div className="pointer-events-none absolute -right-12 -top-12 h-40 w-40 rounded-full bg-primaryColor/20 blur-3xl" />
             <div className="relative">
               <div className="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-xl bg-primaryColor/20 text-primaryColor">
@@ -283,51 +235,37 @@ export default async function ProductDetailsPage({
 
         </RevealOnScroll>
 
-        {/* Key Features + Tech */}
+        {/* Key features */}
         <RevealOnScroll>
-        <div className="mb-14 grid grid-cols-1 gap-6 lg:grid-cols-5">
-          <div className="rounded-2xl border border-darkBorder bg-darkSurface/60 p-6 backdrop-blur-sm md:p-8 lg:col-span-3">
-            <div className="mb-5 flex items-center justify-between">
-              <h3 className="font-display text-2xl font-semibold text-white md:text-3xl">
-                Key features
-              </h3>
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-primaryColor/10 text-primaryColor">
-                <FaRegGem className="h-5 w-5" />
+        <section className="mb-14">
+          <div className="mb-6 flex items-end justify-between gap-4 md:mb-8">
+            <div className="flex flex-col gap-2">
+              <div className="font-mono text-xs uppercase tracking-[0.14em] text-primaryColor">
+                What it does
               </div>
+              <h2 className="font-display text-3xl font-semibold text-white md:text-4xl">
+                Key features
+              </h2>
             </div>
-            <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-              {product.keyFeatures.map((feat) => (
-                <li
-                  key={feat}
-                  className="flex items-start gap-3 rounded-xl border border-darkBorder bg-darkElevated/60 p-3 text-sm text-textSecondary md:text-base"
-                >
-                  <FaCircleCheck
-                    className="mt-0.5 h-4 w-4 flex-shrink-0"
-                    style={{ color: product.accentFrom }}
-                  />
-                  <span>{feat}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div className="rounded-2xl border border-darkBorder bg-darkSurface/60 p-6 backdrop-blur-sm md:p-8 lg:col-span-2">
-            <h3 className="font-display mb-5 text-2xl font-semibold text-white md:text-3xl">
-              Technology stack
-            </h3>
-            <div className="flex flex-wrap gap-2">
-              {product.technologies.map((tech) => (
-                <span
-                  key={tech}
-                  className="rounded-full border border-darkBorder bg-darkElevated/80 px-3 py-1.5 text-xs font-semibold text-textSecondary transition-colors hover:border-primaryColor/40 hover:text-primaryColor md:text-sm"
-                >
-                  {tech}
-                </span>
-              ))}
+            <div className="hidden h-11 w-11 items-center justify-center rounded-xl bg-primaryColor/10 text-primaryColor sm:flex">
+              <FaRegGem className="h-5 w-5" />
             </div>
           </div>
-        </div>
-
+          <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 md:gap-4 xl:grid-cols-4">
+            {product.keyFeatures.map((feat) => (
+              <li
+                key={feat}
+                className="flex items-start gap-3 rounded-xl border border-darkBorder bg-darkSurface/60 p-4 text-sm text-textSecondary backdrop-blur-sm md:text-base"
+              >
+                <FaCircleCheck
+                  className="mt-0.5 h-4 w-4 flex-shrink-0"
+                  style={{ color: product.accentFrom }}
+                />
+                <span>{feat}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
         </RevealOnScroll>
 
         {/* Use Cases */}
@@ -341,7 +279,7 @@ export default async function ProductDetailsPage({
               Where {product.name} shines
             </h2>
           </div>
-          <div className="grid grid-cols-1 gap-4 md:grid-cols-2 md:gap-5">
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-2 md:gap-5 xl:grid-cols-4">
             {product.useCases.map((useCase, idx) => (
               <div
                 key={useCase.title}
@@ -378,22 +316,29 @@ export default async function ProductDetailsPage({
 
         {/* Timeline */}
         <RevealOnScroll>
-        <div className="mb-14">
-          <div className="mb-6 flex flex-col gap-2 md:mb-10">
-            <div className="font-mono text-xs uppercase tracking-[0.14em] text-primaryColor">
-              How we built it
+        <section className="mb-14 grid grid-cols-1 gap-6 lg:grid-cols-12 lg:gap-10">
+          <div className="flex flex-col gap-2 lg:col-span-4">
+            <div className="lg:sticky lg:top-28">
+              <div className="font-mono text-xs uppercase tracking-[0.14em] text-primaryColor">
+                How we built it
+              </div>
+              <h2 className="font-display mt-2 text-3xl font-semibold text-white md:text-4xl">
+                The journey, end to end
+              </h2>
+              <p className="mt-4 max-w-md text-base leading-relaxed text-textSecondary">
+                {product.timeline.length} phases, from the first idea to{" "}
+                {product.name} running in production.
+              </p>
             </div>
-            <h2 className="font-display text-3xl font-semibold text-white md:text-4xl">
-              The journey, end to end
-            </h2>
           </div>
-          <ProductTimeline
-            timeline={product.timeline}
-            accentFrom={product.accentFrom}
-            accentTo={product.accentTo}
-          />
-        </div>
-
+          <div className="lg:col-span-8">
+            <ProductTimeline
+              timeline={product.timeline}
+              accentFrom={product.accentFrom}
+              accentTo={product.accentTo}
+            />
+          </div>
+        </section>
         </RevealOnScroll>
 
         {/* Functionalities */}
@@ -407,7 +352,7 @@ export default async function ProductDetailsPage({
               Core functionalities
             </h2>
           </div>
-          <div className="grid grid-cols-1 gap-3 md:grid-cols-2 md:gap-4">
+          <div className="grid grid-cols-1 gap-3 md:grid-cols-2 md:gap-4 md:[&>*:last-child:nth-child(odd)]:col-span-2">
             {product.functionalities.map((functionality) => (
               <div
                 key={functionality}
@@ -450,7 +395,7 @@ export default async function ProductDetailsPage({
                   }`}
                 >
                   {tier.highlight && (
-                    <div className="absolute -top-3 left-1/2 -translate-x-1/2 rounded-full bg-primaryColor px-3 py-1 font-mono text-[10px] uppercase tracking-[0.14em] text-accentContrast">
+                    <div className="absolute -top-3 left-1/2 -translate-x-1/2 rounded-full bg-primaryColor px-3 py-1 font-mono text-[0.625rem] uppercase tracking-[0.14em] text-accentContrast">
                       Most popular
                     </div>
                   )}
@@ -510,7 +455,7 @@ export default async function ProductDetailsPage({
                 Results &amp; impact
               </h2>
             </div>
-            <div className="grid grid-cols-1 gap-3 md:grid-cols-2 md:gap-4">
+            <div className="grid grid-cols-1 gap-3 md:grid-cols-2 md:gap-4 md:[&>*:last-child:nth-child(odd)]:col-span-2">
               {product.results.map((result) => (
                 <div
                   key={result}
@@ -538,18 +483,31 @@ export default async function ProductDetailsPage({
 
         {/* FAQ */}
         <RevealOnScroll>
-        <div className="mb-14">
-          <div className="mb-6 flex flex-col gap-2 md:mb-8">
-            <div className="font-mono text-xs uppercase tracking-[0.14em] text-primaryColor">
-              Frequently asked
+        <section className="mb-14 grid grid-cols-1 gap-6 lg:grid-cols-12 lg:gap-10">
+          <div className="lg:col-span-4">
+            <div className="lg:sticky lg:top-28">
+              <div className="font-mono text-xs uppercase tracking-[0.14em] text-primaryColor">
+                Frequently asked
+              </div>
+              <h2 className="font-display mt-2 text-3xl font-semibold text-white md:text-4xl">
+                Common questions
+              </h2>
+              <p className="mt-4 max-w-md text-base leading-relaxed text-textSecondary">
+                Something else you want to know about {product.name}?{" "}
+                <Link
+                  href="/contact"
+                  className="font-semibold text-primaryColor hover:underline"
+                >
+                  Ask us
+                </Link>
+                .
+              </p>
             </div>
-            <h2 className="font-display text-3xl font-semibold text-white md:text-4xl">
-              Common questions
-            </h2>
           </div>
-          <ProductFAQ faq={product.faq} accentFrom={product.accentFrom} />
-        </div>
-
+          <div className="lg:col-span-8">
+            <ProductFAQ faq={product.faq} accentFrom={product.accentFrom} />
+          </div>
+        </section>
         </RevealOnScroll>
 
         {/* CTA */}
@@ -568,7 +526,7 @@ export default async function ProductDetailsPage({
           </div>
           <div className="pointer-events-none absolute left-1/2 top-0 h-60 w-[90%] -translate-x-1/2 rounded-full bg-primaryColor/15 blur-[100px]" />
           <div className="relative">
-            <div className="inline-flex items-center gap-2 rounded-full border border-darkBorder bg-darkSurface/80 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.14em] text-textSecondary">
+            <div className="inline-flex items-center gap-2 rounded-full border border-darkBorder bg-darkSurface/80 px-3 py-1 font-mono text-[0.625rem] uppercase tracking-[0.14em] text-textSecondary">
               Your project, next
             </div>
             <h2 className="font-display mx-auto mt-4 max-w-2xl text-3xl font-semibold leading-tight text-white md:text-5xl">

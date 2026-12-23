@@ -33,10 +33,10 @@ export default function ExperienceMapFlowDiagram() {
           >
             <div className="flex w-full flex-col gap-2.5 rounded-xl border border-darkBorder bg-darkElevated px-4 py-3.5 sm:h-full">
               <div className="flex items-center gap-2">
-                <span className="flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-full border border-primaryColor/30 bg-primaryColor/10 font-mono text-[11px] font-semibold text-primaryColor">
+                <span className="flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-full border border-primaryColor/30 bg-primaryColor/10 font-mono text-[0.6875rem] font-semibold text-primaryColor">
                   {step.n}
                 </span>
-                <span className="font-display text-[14px] font-semibold text-white">
+                <span className="font-display text-[0.875rem] font-semibold text-white">
                   {step.title}
                 </span>
               </div>
@@ -52,7 +52,7 @@ export default function ExperienceMapFlowDiagram() {
                   />
                 ))}
               </div>
-              <div className="text-[12px] leading-snug text-textFaint">{step.detail}</div>
+              <div className="text-[0.75rem] leading-snug text-textFaint">{step.detail}</div>
             </div>
             {i < STEPS.length - 1 && (
               <>

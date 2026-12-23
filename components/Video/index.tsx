@@ -21,7 +21,7 @@ const Video = () => {
         <div className="-mx-4 flex flex-wrap">
           <div className="w-full px-4">
             <div
-              className="wow fadeInUp mx-auto max-w-[770px] overflow-hidden rounded-md"
+              className="wow fadeInUp mx-auto max-w-[48.125rem] overflow-hidden rounded-md"
               data-wow-delay=".15s"
             >
               <div className="relative aspect-[77/40] items-center justify-center">
@@ -29,7 +29,7 @@ const Video = () => {
                 <div className="absolute top-0 right-0 flex h-full w-full items-center justify-center">
                   <button
                     onClick={() => setOpen(true)}
-                    className="text-primaryColor flex h-[70px] w-[70px] items-center justify-center rounded-full bg-white bg-opacity-75 transition hover:bg-opacity-100"
+                    className="text-primaryColor flex h-[4.375rem] w-[4.375rem] items-center justify-center rounded-full bg-white bg-opacity-75 transition hover:bg-opacity-100"
                   >
                     <svg
                       width="16"

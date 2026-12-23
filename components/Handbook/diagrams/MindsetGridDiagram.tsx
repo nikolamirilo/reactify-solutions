@@ -24,17 +24,17 @@ export default function MindsetGridDiagram() {
           >
             <div className="flex items-center justify-between gap-2">
               <span
-                className={`font-display text-[13.5px] font-semibold ${m.hard ? "text-primaryColor" : "text-white"}`}
+                className={`font-display text-[0.8438rem] font-semibold ${m.hard ? "text-primaryColor" : "text-white"}`}
               >
                 {m.name}
               </span>
               {m.hard && (
-                <span className="rounded border border-primaryColor/40 px-1.5 py-[1px] font-mono text-[9px] uppercase tracking-[0.08em] text-primaryColor">
+                <span className="rounded border border-primaryColor/40 px-1.5 py-[0.0625rem] font-mono text-[0.5625rem] uppercase tracking-[0.08em] text-primaryColor">
                   hardest
                 </span>
               )}
             </div>
-            <div className="text-[11.5px] leading-snug text-textFaint">
+            <div className="text-[0.7188rem] leading-snug text-textFaint">
               You hold it if: {m.check}
             </div>
           </div>

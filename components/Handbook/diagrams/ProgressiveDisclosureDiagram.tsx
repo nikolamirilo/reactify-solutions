@@ -24,17 +24,17 @@ export default function ProgressiveDisclosureDiagram() {
       <div className="flex flex-col gap-3">
         {LAYERS.map((layer, i) => (
           <div key={layer.title} className="flex flex-col gap-1.5 sm:flex-row sm:items-center sm:gap-4">
-            <span className="w-full flex-shrink-0 font-mono text-[11px] text-textFaint sm:w-6 sm:text-right">
+            <span className="w-full flex-shrink-0 font-mono text-[0.6875rem] text-textFaint sm:w-6 sm:text-right">
               {i === 0 ? "always" : `+${i}`}
             </span>
             <div
-              className="flex min-h-[52px] flex-col justify-center rounded-lg border border-primaryColor/20 bg-primaryColor/[0.06] px-4 py-2.5"
+              className="flex min-h-[3.25rem] flex-col justify-center rounded-lg border border-primaryColor/20 bg-primaryColor/[0.06] px-4 py-2.5"
               style={{ width: "100%", maxWidth: `${layer.width}%` }}
             >
-              <div className="font-display text-[13.5px] font-semibold text-white">
+              <div className="font-display text-[0.8438rem] font-semibold text-white">
                 {layer.title}
               </div>
-              <div className="text-[12px] leading-snug text-textFaint">{layer.detail}</div>
+              <div className="text-[0.75rem] leading-snug text-textFaint">{layer.detail}</div>
             </div>
           </div>
         ))}

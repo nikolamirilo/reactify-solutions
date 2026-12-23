@@ -110,8 +110,8 @@ const ReachOut = () => {
   }
 
   return (
-    <section className="relative z-10 overflow-hidden pb-20 pt-[120px] md:pb-28 md:pt-[150px]">
-      <div className="radial-fade-top pointer-events-none absolute inset-x-0 top-0 z-[-1] h-[720px]" />
+    <section className="relative z-10 overflow-hidden pb-20 pt-[7.5rem] md:pb-28 md:pt-[9.375rem]">
+      <div className="radial-fade-top pointer-events-none absolute inset-x-0 top-0 z-[-1] h-[45rem]" />
       <div className="bg-grid-faint pointer-events-none absolute inset-0 z-[-1] opacity-40 [mask-image:linear-gradient(to_bottom,black,transparent_75%)]" />
 
       {isOpen && (
@@ -126,21 +126,21 @@ const ReachOut = () => {
         {/* Intro */}
         <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_340px] lg:items-end">
           <div>
-            <div className="inline-flex items-center gap-2 rounded-full border border-darkBorder bg-darkSurface/70 px-3.5 py-1.5 font-mono text-[11px] uppercase tracking-[0.14em] text-textSecondary backdrop-blur-sm">
+            <div className="inline-flex items-center gap-2 rounded-full border border-darkBorder bg-darkSurface/70 px-3.5 py-1.5 font-mono text-[0.6875rem] uppercase tracking-[0.14em] text-textSecondary backdrop-blur-sm">
               <span className="relative flex h-2 w-2">
                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-primaryColor opacity-60" />
                 <span className="relative inline-flex h-2 w-2 rounded-full bg-primaryColor shadow-[0_0_10px_rgba(0,212,200,0.9)]" />
               </span>
               written reply · &lt; 1 business day
             </div>
-            <h1 className="mt-5 font-display text-[42px] font-semibold leading-[1.03] text-white sm:text-[56px] lg:text-[68px]">
+            <h1 className="mt-5 font-display text-[2.625rem] font-semibold leading-[1.03] text-white sm:text-[3.5rem] lg:text-[4.25rem]">
               Tell us what you&apos;re building.
               <br />
               <span className="text-gradient-accent">
                 We&apos;ll reply within a day.
               </span>
             </h1>
-            <p className="mt-6 max-w-[560px] text-base leading-relaxed text-textSecondary sm:text-lg">
+            <p className="mt-6 max-w-[35rem] text-base leading-relaxed text-textSecondary sm:text-lg">
               Three fields. A real partner reads every message - not a bot, not
               a sales rep - and writes back within one business day. Even if
               it&apos;s to say we&apos;re not the right fit.
@@ -153,13 +153,13 @@ const ReachOut = () => {
                 key={m.k}
                 className="flex items-center justify-between rounded-xl border border-darkBorder bg-darkSurface/70 px-4 py-2.5 backdrop-blur-sm"
               >
-                <span className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.14em] text-textColor">
+                <span className="flex items-center gap-2 font-mono text-[0.6875rem] uppercase tracking-[0.14em] text-textColor">
                   {m.dot && (
                     <span className="h-1.5 w-1.5 rounded-full bg-accentGreen shadow-[0_0_8px_rgba(74,222,128,0.8)]" />
                   )}
                   {m.k}
                 </span>
-                <span className="font-mono text-[13px] font-semibold text-white">
+                <span className="font-mono text-[0.8125rem] font-semibold text-white">
                   {m.v}
                 </span>
               </div>
@@ -179,11 +179,11 @@ const ReachOut = () => {
                   <span className="h-2.5 w-2.5 rounded-full bg-primaryColor/40" />
                   <span className="h-2.5 w-2.5 rounded-full bg-primaryColor/80" />
                 </div>
-                <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-textColor">
+                <span className="font-mono text-[0.6875rem] uppercase tracking-[0.14em] text-textColor">
                   contact.form
                 </span>
               </div>
-              <div className="hidden items-center gap-5 font-mono text-[11px] uppercase tracking-[0.14em] text-textColor sm:flex">
+              <div className="hidden items-center gap-5 font-mono text-[0.6875rem] uppercase tracking-[0.14em] text-textColor sm:flex">
                 <span>encrypted · tls 1.3</span>
                 <span className="text-primaryColor">draft auto-saved</span>
               </div>
@@ -201,7 +201,7 @@ const ReachOut = () => {
                     the work, and a short note on what you&apos;re building.
                   </p>
                 </div>
-                <div className="hidden shrink-0 text-right font-mono text-[11px] uppercase tracking-[0.14em] text-textColor md:block">
+                <div className="hidden shrink-0 text-right font-mono text-[0.6875rem] uppercase tracking-[0.14em] text-textColor md:block">
                   fields
                   <div className="text-base font-semibold text-white">
                     {fieldsComplete} / 3{" "}
@@ -215,13 +215,13 @@ const ReachOut = () => {
                 <div className="flex items-end justify-between">
                   <label
                     htmlFor="ro-email"
-                    className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.14em] text-textColor"
+                    className="flex items-center gap-2 font-mono text-[0.6875rem] uppercase tracking-[0.14em] text-textColor"
                   >
                     <span className="text-primaryColor">01</span>
                     <span>email address</span>
                     <span className="text-primaryColor">*</span>
                   </label>
-                  <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-textColor">
+                  <span className="font-mono text-[0.625rem] uppercase tracking-[0.14em] text-textColor">
                     we&apos;ll reply here
                   </span>
                 </div>
@@ -234,7 +234,7 @@ const ReachOut = () => {
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="name@company.com"
                     required
-                    className="w-full bg-transparent font-mono text-[14px] text-white placeholder-textDim outline-none"
+                    className="w-full bg-transparent font-mono text-[0.875rem] text-white placeholder-textDim outline-none"
                   />
                 </div>
               </div>
@@ -244,13 +244,13 @@ const ReachOut = () => {
                 <div className="flex items-end justify-between">
                   <label
                     htmlFor="ro-subject"
-                    className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.14em] text-textColor"
+                    className="flex items-center gap-2 font-mono text-[0.6875rem] uppercase tracking-[0.14em] text-textColor"
                   >
                     <span className="text-primaryColor">02</span>
                     <span>subject</span>
                     <span className="text-primaryColor">*</span>
                   </label>
-                  <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-textColor">
+                  <span className="font-mono text-[0.625rem] uppercase tracking-[0.14em] text-textColor">
                     one line, be specific
                   </span>
                 </div>
@@ -261,10 +261,10 @@ const ReachOut = () => {
                   onChange={(e) => setSubject(e.target.value)}
                   placeholder="e.g. AI copilot for our underwriting team"
                   required
-                  className="mt-2 w-full rounded-xl border border-darkBorder bg-darkSurface px-4 py-3.5 font-mono text-[14px] text-white placeholder-textDim outline-none transition-colors focus:border-primaryColor/50 focus:shadow-[0_0_0_3px_rgba(0,212,200,0.12)]"
+                  className="mt-2 w-full rounded-xl border border-darkBorder bg-darkSurface px-4 py-3.5 font-mono text-[0.875rem] text-white placeholder-textDim outline-none transition-colors focus:border-primaryColor/50 focus:shadow-[0_0_0_3px_rgba(0,212,200,0.12)]"
                 />
                 <div className="mt-3 flex flex-wrap items-center gap-2">
-                  <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-textColor">
+                  <span className="font-mono text-[0.625rem] uppercase tracking-[0.14em] text-textColor">
                     quick-pick →
                   </span>
                   {QUICK_PICKS.map((q) => (
@@ -272,7 +272,7 @@ const ReachOut = () => {
                       key={q}
                       type="button"
                       onClick={() => setSubject(q)}
-                      className={`rounded-lg border px-2.5 py-1 font-mono text-[11px] transition-all ${
+                      className={`rounded-lg border px-2.5 py-1 font-mono text-[0.6875rem] transition-all ${
                         subject === q
                           ? "border-primaryColor/50 bg-primaryColor/10 text-primaryColor"
                           : "border-darkBorder bg-darkSurface text-textSecondary hover:border-primaryColor/40 hover:text-white"
@@ -289,13 +289,13 @@ const ReachOut = () => {
                 <div className="flex items-end justify-between">
                   <label
                     htmlFor="ro-message"
-                    className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.14em] text-textColor"
+                    className="flex items-center gap-2 font-mono text-[0.6875rem] uppercase tracking-[0.14em] text-textColor"
                   >
                     <span className="text-primaryColor">03</span>
                     <span>message</span>
                     <span className="text-primaryColor">*</span>
                   </label>
-                  <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-textColor">
+                  <span className="font-mono text-[0.625rem] uppercase tracking-[0.14em] text-textColor">
                     min. 30 chars
                   </span>
                 </div>
@@ -309,9 +309,9 @@ const ReachOut = () => {
                     required
                     minLength={30}
                     maxLength={2000}
-                    className="w-full resize-none rounded-xl border border-darkBorder bg-darkSurface px-4 py-3.5 font-mono text-[14px] leading-relaxed text-white placeholder-textDim outline-none transition-colors focus:border-primaryColor/50 focus:shadow-[0_0_0_3px_rgba(0,212,200,0.12)]"
+                    className="w-full resize-none rounded-xl border border-darkBorder bg-darkSurface px-4 py-3.5 font-mono text-[0.875rem] leading-relaxed text-white placeholder-textDim outline-none transition-colors focus:border-primaryColor/50 focus:shadow-[0_0_0_3px_rgba(0,212,200,0.12)]"
                   />
-                  <span className="absolute bottom-3 right-4 font-mono text-[11px] text-textColor">
+                  <span className="absolute bottom-3 right-4 font-mono text-[0.6875rem] text-textColor">
                     {messageLen} / 2000
                   </span>
                 </div>
@@ -319,12 +319,12 @@ const ReachOut = () => {
 
               {/* Footer row */}
               <div className="mt-6 flex flex-col gap-4 border-t border-darkBorder pt-5 md:flex-row md:items-center md:justify-between">
-                <div className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.14em] text-textColor">
-                  <kbd className="rounded border border-darkBorder bg-darkElevated px-1.5 py-0.5 text-[10px] text-textSecondary">
+                <div className="flex items-center gap-2 font-mono text-[0.6875rem] uppercase tracking-[0.14em] text-textColor">
+                  <kbd className="rounded border border-darkBorder bg-darkElevated px-1.5 py-0.5 text-[0.625rem] text-textSecondary">
                     ⌘
                   </kbd>
                   <span>+</span>
-                  <kbd className="rounded border border-darkBorder bg-darkElevated px-1.5 py-0.5 text-[10px] text-textSecondary">
+                  <kbd className="rounded border border-darkBorder bg-darkElevated px-1.5 py-0.5 text-[0.625rem] text-textSecondary">
                     ↵
                   </kbd>
                   <span>to send</span>
@@ -354,7 +354,7 @@ const ReachOut = () => {
           <aside className="flex flex-col gap-6">
             {/* Reply promise */}
             <div className="rounded-2xl border border-darkBorder bg-darkSurface/80 p-6 backdrop-blur-sm">
-              <div className="inline-flex items-center gap-2 rounded-full border border-primaryColor/30 bg-primaryColor/10 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.14em] text-primaryColor">
+              <div className="inline-flex items-center gap-2 rounded-full border border-primaryColor/30 bg-primaryColor/10 px-3 py-1 font-mono text-[0.625rem] uppercase tracking-[0.14em] text-primaryColor">
                 our reply promise
               </div>
               <h3 className="mt-4 font-display text-xl font-semibold text-white">
@@ -397,7 +397,7 @@ const ReachOut = () => {
                     className="flex flex-1 items-center gap-2.5 rounded-xl border border-darkBorder bg-darkElevated px-3 py-2"
                   >
                     <span
-                      className="flex h-8 w-8 items-center justify-center rounded-full font-mono text-[11px] font-semibold text-accentContrast"
+                      className="flex h-8 w-8 items-center justify-center rounded-full font-mono text-[0.6875rem] font-semibold text-accentContrast"
                       style={{ backgroundColor: p.color }}
                     >
                       {p.initials}
@@ -406,7 +406,7 @@ const ReachOut = () => {
                       <div className="truncate text-xs font-semibold text-white">
                         {p.name}
                       </div>
-                      <div className="truncate font-mono text-[10px] uppercase tracking-[0.12em] text-textColor">
+                      <div className="truncate font-mono text-[0.625rem] uppercase tracking-[0.12em] text-textColor">
                         {p.role}
                       </div>
                     </div>
@@ -417,7 +417,7 @@ const ReachOut = () => {
 
             {/* Channels */}
             <div className="rounded-2xl border border-darkBorder bg-darkSurface/80 p-6 backdrop-blur-sm">
-              <div className="inline-flex items-center gap-2 rounded-full border border-darkBorder bg-darkElevated px-3 py-1 font-mono text-[10px] uppercase tracking-[0.14em] text-textSecondary">
+              <div className="inline-flex items-center gap-2 rounded-full border border-darkBorder bg-darkElevated px-3 py-1 font-mono text-[0.625rem] uppercase tracking-[0.14em] text-textSecondary">
                 prefer a different channel?
               </div>
               <h3 className="mt-4 font-display text-xl font-semibold text-white">
@@ -436,7 +436,7 @@ const ReachOut = () => {
                         <div className="text-sm font-semibold text-white">
                           {c.title}
                         </div>
-                        <div className="truncate font-mono text-[11px] text-textColor">
+                        <div className="truncate font-mono text-[0.6875rem] text-textColor">
                           {c.sub}
                         </div>
                       </div>

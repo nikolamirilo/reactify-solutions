@@ -53,11 +53,11 @@ const HeroV2 = () => {
       initial={{ opacity: 0 }}
       animate={ready ? { opacity: 1 } : { opacity: 0 }}
       transition={{ duration: 0.45, ease: "easeOut" }}
-      className="relative z-10 flex min-h-screen flex-col justify-center overflow-hidden pb-16 pt-[100px]"
+      className="relative z-10 flex min-h-screen flex-col justify-center overflow-hidden pb-16 pt-[6.25rem]"
     >
       {/* Backgrounds */}
       <div className="bg-grid-faint pointer-events-none absolute inset-0 z-[-1] opacity-30 [mask-image:linear-gradient(to_bottom,black,transparent_80%)]" />
-      <div className="radial-fade-top pointer-events-none absolute inset-x-0 top-0 z-[-1] h-[600px]" />
+      <div className="radial-fade-top pointer-events-none absolute inset-x-0 top-0 z-[-1] h-[37.5rem]" />
       <div className="pointer-events-none absolute inset-x-0 bottom-0 z-[-1] h-56 bg-gradient-to-b from-transparent to-dark" />
 
       <motion.div
@@ -81,7 +81,7 @@ const HeroV2 = () => {
           <motion.div variants={stagger} className="flex-1">
             <motion.h1
               variants={fadeUp}
-              className="font-display text-4xl font-semibold leading-[1.08] text-white sm:text-5xl md:text-[54px] xl:text-[62px]"
+              className="font-display text-4xl font-semibold leading-[1.08] text-white sm:text-5xl md:text-[3.375rem] xl:text-[3.875rem]"
             >
               Tell us the problem.{" "}
               <br className="hidden sm:block" />
@@ -91,7 +91,7 @@ const HeroV2 = () => {
 
             <motion.p
               variants={fadeUp}
-              className="mt-6 max-w-[500px] text-base leading-relaxed text-textSecondary sm:text-lg"
+              className="mt-6 max-w-[31.25rem] text-base leading-relaxed text-textSecondary sm:text-lg"
             >
               We are the software and AI partner that turns your problem
               into a shipped product. Take the full build, or embed our engineers in

@@ -15,16 +15,16 @@ export default function RolloutStagesDiagram() {
           <div key={stage.n} className="flex flex-col items-center gap-2 sm:flex-1 sm:flex-row sm:gap-2.5">
             <div className="flex w-full flex-col gap-2 rounded-xl border border-darkBorder bg-darkElevated px-4 py-4">
               <div className="flex items-center gap-2">
-                <span className="flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-full border border-primaryColor/30 bg-primaryColor/10 font-mono text-[11px] font-semibold text-primaryColor">
+                <span className="flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-full border border-primaryColor/30 bg-primaryColor/10 font-mono text-[0.6875rem] font-semibold text-primaryColor">
                   {stage.n}
                 </span>
-                <span className="font-mono text-[10.5px] uppercase tracking-[0.1em] text-textFaint">
+                <span className="font-mono text-[0.6562rem] uppercase tracking-[0.1em] text-textFaint">
                   {stage.when}
                 </span>
               </div>
               <div>
-                <div className="font-display text-[14px] font-semibold text-white">{stage.who}</div>
-                <div className="mt-0.5 text-[12px] leading-snug text-textFaint">{stage.what}</div>
+                <div className="font-display text-[0.875rem] font-semibold text-white">{stage.who}</div>
+                <div className="mt-0.5 text-[0.75rem] leading-snug text-textFaint">{stage.what}</div>
               </div>
             </div>
             {i < STAGES.length - 1 && (

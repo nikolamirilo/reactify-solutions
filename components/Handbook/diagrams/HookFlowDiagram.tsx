@@ -20,13 +20,13 @@ function Node({
           : "border-darkBorder bg-darkElevated";
   return (
     <div className={`flex min-w-0 flex-1 flex-col items-center gap-1 rounded-xl border px-4 py-3 text-center ${toneClasses}`}>
-      <div className="flex items-center gap-1.5 font-display text-[13.5px] font-semibold text-white">
+      <div className="flex items-center gap-1.5 font-display text-[0.8438rem] font-semibold text-white">
         {tone === "good" && <LuCircleCheck className="h-3.5 w-3.5 flex-shrink-0 text-accentGreen" />}
         {tone === "bad" && <LuOctagonX className="h-3.5 w-3.5 flex-shrink-0 text-error" />}
         {tone === "neutral" && <LuCircleMinus className="h-3.5 w-3.5 flex-shrink-0 text-starYellow" />}
         <span>{title}</span>
       </div>
-      {subtitle && <div className="text-[11.5px] leading-snug text-textFaint">{subtitle}</div>}
+      {subtitle && <div className="text-[0.7188rem] leading-snug text-textFaint">{subtitle}</div>}
     </div>
   );
 }

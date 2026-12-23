@@ -42,9 +42,9 @@ export default function AssumptionMatrixDiagram() {
   return (
     <DiagramFrame label="Assumption mapping, two questions per assumption">
       <div className="overflow-x-auto">
-        <div className="min-w-[430px]">
+        <div className="min-w-[26.875rem]">
           <div
-            className={`${COLS} mb-2 font-mono text-[10px] uppercase tracking-[0.12em] text-textFaint`}
+            className={`${COLS} mb-2 font-mono text-[0.625rem] uppercase tracking-[0.12em] text-textFaint`}
           >
             <span />
             <span>Weak evidence</span>
@@ -52,13 +52,13 @@ export default function AssumptionMatrixDiagram() {
           </div>
           {ROWS.map((row) => (
             <div key={row.label} className={`${COLS} mb-2.5`}>
-              <div className="flex items-center font-mono text-[10px] uppercase leading-tight tracking-[0.12em] text-textFaint">
+              <div className="flex items-center font-mono text-[0.625rem] uppercase leading-tight tracking-[0.12em] text-textFaint">
                 {row.label}
               </div>
               {row.cells.map((cell) => (
                 <div key={cell.title} className={`rounded-xl border px-3.5 py-3 ${cell.cls}`}>
-                  <div className="font-display text-[13px] font-semibold">{cell.title}</div>
-                  <div className="mt-1 text-[11.5px] leading-snug text-textSecondary">
+                  <div className="font-display text-[0.8125rem] font-semibold">{cell.title}</div>
+                  <div className="mt-1 text-[0.7188rem] leading-snug text-textSecondary">
                     {cell.detail}
                   </div>
                 </div>

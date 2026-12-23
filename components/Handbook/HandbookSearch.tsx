@@ -102,15 +102,15 @@ export default function HandbookSearch() {
   if (!open) return null;
 
   return (
-    <div className="fixed inset-0 z-[100] flex items-start justify-center px-4 pt-[92px]">
+    <div className="fixed inset-0 z-[100] flex items-start justify-center px-4 pt-[5.75rem]">
       <div
         className="absolute inset-0 bg-dark/72 backdrop-blur-sm"
         onClick={onClose}
         aria-hidden
       />
-      <div className="relative w-full max-w-[620px] overflow-hidden rounded-2xl border border-darkBorderStrong bg-darkSurface shadow-[0_30px_80px_-20px_rgba(0,0,0,0.85)]">
-        <div className="flex items-center gap-3 border-b border-darkBorder px-[18px] py-4">
-          <LuSearch className="h-[17px] w-[17px] flex-shrink-0 text-primaryColor" />
+      <div className="relative w-full max-w-[38.75rem] overflow-hidden rounded-2xl border border-darkBorderStrong bg-darkSurface shadow-[0_30px_80px_-20px_rgba(0,0,0,0.85)]">
+        <div className="flex items-center gap-3 border-b border-darkBorder px-[1.125rem] py-4">
+          <LuSearch className="h-[1.0625rem] w-[1.0625rem] flex-shrink-0 text-primaryColor" />
           <input
             ref={inputRef}
             value={query}
@@ -127,21 +127,21 @@ export default function HandbookSearch() {
               }
             }}
             placeholder="Search the handbooks"
-            className="flex-grow bg-transparent text-[16px] text-textPrimary placeholder:text-textFaint focus:outline-none"
+            className="flex-grow bg-transparent text-[1rem] text-textPrimary placeholder:text-textFaint focus:outline-none"
           />
-          <kbd className="rounded border border-darkBorderStrong bg-darkElevated px-[7px] py-[3px] font-mono text-[10px] leading-none text-textColor">
+          <kbd className="rounded border border-darkBorderStrong bg-darkElevated px-[0.4375rem] py-[0.1875rem] font-mono text-[0.625rem] leading-none text-textColor">
             esc
           </kbd>
         </div>
 
-        <div className="max-h-[420px] overflow-y-auto p-2">
+        <div className="max-h-[26.25rem] overflow-y-auto p-2">
           {query.trim().length === 0 && (
-            <div className="px-3 py-8 text-center text-[13.5px] text-textFaint">
+            <div className="px-3 py-8 text-center text-[0.8438rem] text-textFaint">
               Type to search titles and section headings.
             </div>
           )}
           {query.trim().length > 0 && results.length === 0 && (
-            <div className="px-3 py-8 text-center text-[13.5px] text-textFaint">
+            <div className="px-3 py-8 text-center text-[0.8438rem] text-textFaint">
               No matches for &ldquo;{query}&rdquo;.
             </div>
           )}
@@ -151,23 +151,23 @@ export default function HandbookSearch() {
               type="button"
               onClick={() => go(r.url)}
               onMouseEnter={() => setActive(i)}
-              className={`flex w-full items-start gap-3 rounded-lg px-[13px] py-[11px] text-left ${
+              className={`flex w-full items-start gap-3 rounded-lg px-[0.8125rem] py-[0.6875rem] text-left ${
                 i === active ? "border border-primaryColor/22 bg-primaryColor/[0.08]" : "border border-transparent"
               }`}
             >
               <LuFileText
-                className={`mt-[2px] h-[15px] w-[15px] flex-shrink-0 ${
+                className={`mt-[0.125rem] h-[0.9375rem] w-[0.9375rem] flex-shrink-0 ${
                   i === active ? "text-primaryColor" : "text-textFaint"
                 }`}
               />
               <div className="min-w-0 flex-grow">
-                <div className="mb-[3px] truncate text-[14.5px] font-medium text-textPrimary">
+                <div className="mb-[0.1875rem] truncate text-[0.9062rem] font-medium text-textPrimary">
                   {r.pageLabel}
                   {r.heading && (
                     <span className="font-normal text-textFaint"> → {r.heading}</span>
                   )}
                 </div>
-                <div className="truncate text-[13px] leading-normal text-textColor">
+                <div className="truncate text-[0.8125rem] leading-normal text-textColor">
                   {r.snippet}
                 </div>
               </div>
@@ -175,15 +175,15 @@ export default function HandbookSearch() {
           ))}
         </div>
 
-        <div className="flex items-center gap-4 border-t border-darkBorder bg-handbookCodeBg px-4 py-[9px]">
-          <span className="flex items-center gap-1.5 text-[11.5px] text-textFaint">
-            <kbd className="rounded border border-darkBorderStrong bg-darkElevated px-[6px] py-[2px] font-mono text-[10px] leading-none text-textColor">
+        <div className="flex items-center gap-4 border-t border-darkBorder bg-handbookCodeBg px-4 py-[0.5625rem]">
+          <span className="flex items-center gap-1.5 text-[0.7188rem] text-textFaint">
+            <kbd className="rounded border border-darkBorderStrong bg-darkElevated px-[0.375rem] py-[0.125rem] font-mono text-[0.625rem] leading-none text-textColor">
               ↑↓
             </kbd>
             navigate
           </span>
-          <span className="flex items-center gap-1.5 text-[11.5px] text-textFaint">
-            <kbd className="rounded border border-darkBorderStrong bg-darkElevated px-[6px] py-[2px] font-mono text-[10px] leading-none text-textColor">
+          <span className="flex items-center gap-1.5 text-[0.7188rem] text-textFaint">
+            <kbd className="rounded border border-darkBorderStrong bg-darkElevated px-[0.375rem] py-[0.125rem] font-mono text-[0.625rem] leading-none text-textColor">
               ↵
             </kbd>
             open

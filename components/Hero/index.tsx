@@ -28,7 +28,7 @@ const Hero = () => {
       initial={{ opacity: 0 }}
       animate={ready ? { opacity: 1 } : { opacity: 0 }}
       transition={{ duration: 0.45, ease: "easeOut" }}
-      className="relative z-10 overflow-hidden pb-16 pt-[120px] md:pb-[120px] md:pt-[150px] xl:pb-[160px] xl:pt-[180px]"
+      className="relative z-10 overflow-hidden pb-16 pt-[7.5rem] md:pb-[7.5rem] md:pt-[9.375rem] xl:pb-[10rem] xl:pt-[11.25rem]"
     >
       {/* react-bits Aurora - signature WebGL-style backdrop (CSS variant) */}
       <Aurora
@@ -39,7 +39,7 @@ const Hero = () => {
         className="z-[-2] opacity-50"
       />
 
-      <div className="radial-fade-top pointer-events-none absolute inset-x-0 top-0 z-[-1] h-[720px]" />
+      <div className="radial-fade-top pointer-events-none absolute inset-x-0 top-0 z-[-1] h-[45rem]" />
       <div className="bg-grid-faint pointer-events-none absolute inset-0 z-[-1] opacity-40 [mask-image:linear-gradient(to_bottom,black,transparent_75%)]" />
 
       {/* Concentric rings - top right (preserved) */}
@@ -126,7 +126,7 @@ const Hero = () => {
         }}
         className="container"
       >
-        <div className="mx-auto max-w-[860px] text-center">
+        <div className="mx-auto max-w-[53.75rem] text-center">
           <motion.div
             variants={fadeUp}
             className="inline-flex items-center gap-2 rounded-full border border-darkBorder bg-darkSurface/70 px-4 py-1.5 font-mono text-xs uppercase tracking-[0.14em] text-textSecondary backdrop-blur-sm"
@@ -137,7 +137,7 @@ const Hero = () => {
 
           <motion.h1
             variants={fadeUp}
-            className="mt-6 font-display text-4xl font-semibold leading-[1.05] text-white sm:text-5xl md:text-6xl lg:text-[68px]"
+            className="mt-6 font-display text-4xl font-semibold leading-[1.05] text-white sm:text-5xl md:text-6xl lg:text-[4.25rem]"
           >
             Accelerate your growth with{" "}
             <SplitText
@@ -156,7 +156,7 @@ const Hero = () => {
 
           <motion.p
             variants={fadeUp}
-            className="mx-auto mt-6 max-w-[680px] text-base leading-relaxed text-textSecondary sm:text-lg"
+            className="mx-auto mt-6 max-w-[42.5rem] text-base leading-relaxed text-textSecondary sm:text-lg"
           >
             We provide{" "}
             <ShinyText
@@ -177,7 +177,7 @@ const Hero = () => {
             <Magnet padding={60} magnetStrength={4}>
               <Link
                 href="#services"
-                className="group inline-flex min-w-[170px] items-center justify-center gap-2 rounded-xl bg-primaryColor px-7 py-3.5 text-base font-semibold text-accentContrast shadow-glowSoft transition-all duration-300 hover:bg-primaryDark hover:shadow-glow"
+                className="group inline-flex min-w-[10.625rem] items-center justify-center gap-2 rounded-xl bg-primaryColor px-7 py-3.5 text-base font-semibold text-accentContrast shadow-glowSoft transition-all duration-300 hover:bg-primaryDark hover:shadow-glow"
               >
                 <RiStackLine className="h-5 w-5" />
                 Services
@@ -186,7 +186,7 @@ const Hero = () => {
             <Magnet padding={60} magnetStrength={4}>
               <Link
                 href="/contact"
-                className="group inline-flex min-w-[170px] items-center justify-center gap-2 rounded-xl border border-darkBorder bg-darkSurface/60 px-7 py-3.5 text-base font-semibold text-white backdrop-blur-sm transition-all duration-300 hover:border-primaryColor/40 hover:bg-darkSurface"
+                className="group inline-flex min-w-[10.625rem] items-center justify-center gap-2 rounded-xl border border-darkBorder bg-darkSurface/60 px-7 py-3.5 text-base font-semibold text-white backdrop-blur-sm transition-all duration-300 hover:border-primaryColor/40 hover:bg-darkSurface"
               >
                 <LuSend className="h-4 w-4 transition-transform group-hover:translate-x-1" />
                 Reach out
@@ -196,7 +196,7 @@ const Hero = () => {
 
           <motion.div
             variants={fadeUp}
-            className="mx-auto mt-14 grid max-w-[640px] grid-cols-3 gap-3 sm:gap-4"
+            className="mx-auto mt-14 grid max-w-[40rem] grid-cols-3 gap-3 sm:gap-4"
           >
             {[
               {
@@ -216,7 +216,7 @@ const Hero = () => {
                 key={k}
                 className="rounded-xl border border-darkBorder bg-darkSurface/60 px-4 py-3 text-left backdrop-blur-sm"
               >
-                <div className="font-mono text-[10px] uppercase tracking-[0.14em] text-textColor">
+                <div className="font-mono text-[0.625rem] uppercase tracking-[0.14em] text-textColor">
                   {k}
                 </div>
                 <div className="mt-1 text-sm font-semibold text-white">

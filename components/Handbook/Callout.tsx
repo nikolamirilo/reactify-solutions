@@ -45,7 +45,7 @@ export default function Callout({ type = "note", title, children }: Props) {
         <div className={`mb-1 text-sm font-semibold ${v.titleColor}`}>
           {title ?? v.defaultTitle}
         </div>
-        <div className="text-[15px] leading-relaxed text-textSecondary [&_code]:text-accentGreen [&_p]:m-0">
+        <div className="text-[0.9375rem] leading-relaxed text-textSecondary [&_code]:text-accentGreen [&_p]:m-0">
           {children}
         </div>
       </div>

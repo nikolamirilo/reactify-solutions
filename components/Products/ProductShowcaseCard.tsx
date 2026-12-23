@@ -30,7 +30,7 @@ const ProductShowcaseCard = ({
   const isPortrait = product.imageOrientation === "portrait";
 
   return (
-    <article className="relative overflow-hidden rounded-3xl border border-darkBorder bg-darkSurface/70 p-5 sm:p-6 md:min-h-[460px] md:p-8">
+    <article className="relative overflow-hidden rounded-3xl border border-darkBorder bg-darkSurface/70 p-5 sm:p-6 md:min-h-[28.75rem] md:p-8">
       <div className="grid grid-cols-1 gap-6 md:gap-10 lg:grid-cols-5 lg:items-center">
         <Link
           href={`/products/${product.id}`}
@@ -80,24 +80,22 @@ const ProductShowcaseCard = ({
                 src={product.image}
                 alt={product.name}
                 fill
-                sizes="(max-width: 768px) 100vw, (max-width: 1200px) 60vw, 820px"
-                className="object-cover object-center"
+                sizes="(max-width: 992px) 100vw, 60vw"
+                className="object-contain"
                 quality={95}
                 priority={priority}
               />
             )}
 
+            {/* Only a light wash at the top, behind the status badge - the
+                image itself stays fully visible. */}
             <div
               aria-hidden
-              className={`absolute inset-0 ${
-                isPortrait
-                  ? "bg-gradient-to-t from-dark/70 via-transparent to-transparent"
-                  : "bg-gradient-to-t from-dark via-dark/30 to-transparent"
-              }`}
+              className="pointer-events-none absolute inset-x-0 top-0 h-16 bg-gradient-to-b from-black/40 to-transparent"
             />
 
             <div className="absolute left-4 top-4 flex items-center gap-2">
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-black/50 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.14em] text-white backdrop-blur-sm">
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-black/50 px-3 py-1 font-mono text-[0.625rem] uppercase tracking-[0.14em] text-white backdrop-blur-sm">
                 <span
                   className="inline-flex h-1.5 w-1.5 rounded-full"
                   style={{
@@ -117,7 +115,7 @@ const ProductShowcaseCard = ({
 
         <div className="flex flex-col gap-4 lg:col-span-2">
           <div>
-            <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-darkBorder bg-darkSurface/80 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.14em] text-textSecondary">
+            <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-darkBorder bg-darkSurface/80 px-3 py-1 font-mono text-[0.625rem] uppercase tracking-[0.14em] text-textSecondary">
               {product.category}
             </div>
             <h3 className="font-display text-2xl font-semibold leading-tight text-white sm:text-3xl md:text-4xl">
@@ -149,7 +147,7 @@ const ProductShowcaseCard = ({
                 <div className="text-base font-semibold text-white sm:text-lg md:text-xl">
                   {stat.value}
                 </div>
-                <div className="font-mono text-[9px] uppercase tracking-[0.1em] text-textColor sm:text-[10px]">
+                <div className="font-mono text-[0.5625rem] uppercase tracking-[0.1em] text-textColor sm:text-[0.625rem]">
                   {stat.label}
                 </div>
               </div>

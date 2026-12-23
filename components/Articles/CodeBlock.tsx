@@ -75,14 +75,14 @@ export default function CodeBlock({
           )}
         </div>
         <div className="flex flex-shrink-0 items-center gap-3">
-          <span className="hidden font-mono text-[10px] uppercase tracking-wider text-white/40 xs:inline">
+          <span className="hidden font-mono text-[0.625rem] uppercase tracking-wider text-white/40 xs:inline">
             {language}
           </span>
           <button
             type="button"
             onClick={handleCopy}
             aria-label={copied ? "Copied" : "Copy code"}
-            className="flex flex-shrink-0 items-center gap-1.5 rounded-md border border-white/10 bg-white/[0.03] px-2 py-1 font-mono text-[10px] text-white/50 transition-colors hover:border-primaryColor/40 hover:text-primaryColor"
+            className="flex flex-shrink-0 items-center gap-1.5 rounded-md border border-white/10 bg-white/[0.03] px-2 py-1 font-mono text-[0.625rem] text-white/50 transition-colors hover:border-primaryColor/40 hover:text-primaryColor"
           >
             {copied ? (
               <>
@@ -98,7 +98,7 @@ export default function CodeBlock({
           </button>
         </div>
       </div>
-      <pre className="!m-0 overflow-x-auto !bg-transparent !p-5 text-[13px] leading-relaxed text-white/90">
+      <pre className="!m-0 overflow-x-auto !bg-transparent !p-5 text-[0.8125rem] leading-relaxed text-white/90">
         <code
           className={`language-${language}`}
           dangerouslySetInnerHTML={{ __html: html }}

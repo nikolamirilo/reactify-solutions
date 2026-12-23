@@ -20,14 +20,14 @@ function Box({
   return (
     <div className={`flex min-w-0 flex-1 flex-col gap-2 rounded-xl border px-3.5 py-3.5 ${toneClass}`}>
       <div>
-        <div className="font-display text-[13.5px] font-semibold text-white">{title}</div>
-        <div className="text-[11.5px] leading-snug text-textFaint">{subtitle}</div>
+        <div className="font-display text-[0.8438rem] font-semibold text-white">{title}</div>
+        <div className="text-[0.7188rem] leading-snug text-textFaint">{subtitle}</div>
       </div>
       <div className="flex flex-col gap-1">
         {lines.map((line) => (
           <code
             key={line}
-            className="rounded-md border border-darkBorder bg-darkSurface/60 px-2 py-1 font-mono text-[11px] text-textSecondary [overflow-wrap:anywhere]"
+            className="rounded-md border border-darkBorder bg-darkSurface/60 px-2 py-1 font-mono text-[0.6875rem] text-textSecondary [overflow-wrap:anywhere]"
           >
             {line}
           </code>

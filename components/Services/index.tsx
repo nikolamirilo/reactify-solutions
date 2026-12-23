@@ -13,11 +13,11 @@ const Services = () => {
             <p className="font-mono text-xs uppercase tracking-[0.2em] text-textFaint">
               / what we do
             </p>
-            <h2 className="mt-4 font-display text-[32px] font-semibold leading-[1.08] text-textPrimary [text-wrap:balance] lg:text-[44px]">
+            <h2 className="mt-4 font-display text-[2rem] font-semibold leading-[1.08] text-textPrimary [text-wrap:balance] lg:text-[2.75rem]">
               What we build
             </h2>
           </div>
-          <p className="max-w-[480px] text-base leading-relaxed text-textSecondary sm:text-lg lg:justify-self-end">
+          <p className="max-w-[30rem] text-base leading-relaxed text-textSecondary sm:text-lg lg:justify-self-end">
             Four services, one for each layer of an AI product. Hire us for the
             whole product, or only for the layer your team is missing.
           </p>

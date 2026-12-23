@@ -47,11 +47,11 @@ const fmt = {
 const WEEKDAYS = Array.from({ length: 7 }, (_, i) => fmt.narrow.format(new Date(2024, 0, 1 + i)));
 
 const btn =
-  "inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-primaryColor px-6 py-2.5 text-base font-semibold text-accentContrast shadow-glowSoft transition-all duration-300 hover:bg-primaryDark hover:shadow-glow disabled:cursor-wait disabled:opacity-70";
+  "inline-flex min-h-[2.75rem] items-center justify-center gap-2 rounded-xl bg-primaryColor px-6 py-2.5 text-base font-semibold text-accentContrast shadow-glowSoft transition-all duration-300 hover:bg-primaryDark hover:shadow-glow disabled:cursor-wait disabled:opacity-70";
 const link = "font-semibold text-primaryColor underline-offset-4 hover:underline";
 const label = "mb-1.5 block text-sm font-medium text-textSecondary";
 const input =
-  "min-h-[46px] w-full rounded-[10px] border border-darkBorderStrong bg-dark px-3 py-2.5 text-base text-white outline-none focus:border-transparent focus:outline-2 focus:outline-primaryColor/70";
+  "min-h-[2.875rem] w-full rounded-[0.625rem] border border-darkBorderStrong bg-dark px-3 py-2.5 text-base text-white outline-none focus:border-transparent focus:outline-2 focus:outline-primaryColor/70";
 const stepLabel = "mb-1.5 mr-14 font-mono text-xs text-textColor";
 const title = "mb-4 mr-14 font-display text-xl font-semibold text-white";
 
@@ -243,7 +243,7 @@ export default function BookingDialog({ request }: { request: BookingRequest | n
   const firstName = form.name.trim().split(/\s+/)[0];
   const about = BOOKING_TOPICS.find((t) => t.id === topic)?.about ?? "what you are building";
   const honeypot = (
-    <div aria-hidden="true" className="absolute -left-[9999px] h-px w-px overflow-hidden">
+    <div aria-hidden="true" className="absolute -left-[624.9375rem] h-px w-px overflow-hidden">
       <label htmlFor="bk-website">Website</label>
       <input id="bk-website" tabIndex={-1} autoComplete="off" value={form.website} onChange={set("website")} />
     </div>
@@ -272,7 +272,7 @@ export default function BookingDialog({ request }: { request: BookingRequest | n
   const calendar = () => {
     if (slots.status === "idle" || slots.status === "loading") {
       return (
-        <div className="flex min-h-[320px] flex-col items-center justify-center gap-3 text-textColor" role="status">
+        <div className="flex min-h-[20rem] flex-col items-center justify-center gap-3 text-textColor" role="status">
           <ImSpinner9 className="h-6 w-6 animate-spin text-primaryColor" aria-hidden />
           Loading free times…
         </div>
@@ -324,7 +324,7 @@ export default function BookingDialog({ request }: { request: BookingRequest | n
         <div className="grid gap-5 sm:grid-cols-[minmax(0,1fr)_180px] sm:gap-6">
           <div>
             <div className="mb-2.5 flex items-center justify-between">
-              <b className="font-display text-[17px] font-semibold text-white" aria-live="polite">
+              <b className="font-display text-[1.0625rem] font-semibold text-white" aria-live="polite">
                 {fmt.month.format(first)}
               </b>
               <div className="flex gap-1.5">
@@ -335,7 +335,7 @@ export default function BookingDialog({ request }: { request: BookingRequest | n
                     aria-label={delta < 0 ? "Previous month" : "Next month"}
                     disabled={!months[monthIndex + delta]}
                     onClick={() => goMonth(delta)}
-                    className="h-10 w-11 rounded-[10px] border border-darkBorderStrong text-textSecondary transition-colors hover:text-white disabled:cursor-default disabled:opacity-35"
+                    className="h-10 w-11 rounded-[0.625rem] border border-darkBorderStrong text-textSecondary transition-colors hover:text-white disabled:cursor-default disabled:opacity-35"
                   >
                     {delta < 0 ? "‹" : "›"}
                   </button>
@@ -344,7 +344,7 @@ export default function BookingDialog({ request }: { request: BookingRequest | n
             </div>
             <div className="grid grid-cols-7 gap-1.5">
               {WEEKDAYS.map((w, i) => (
-                <span key={i} aria-hidden className="grid h-[22px] place-items-center font-mono text-[11px] text-textFaint">
+                <span key={i} aria-hidden className="grid h-[1.375rem] place-items-center font-mono text-[0.6875rem] text-textFaint">
                   {w}
                 </span>
               ))}
@@ -358,7 +358,7 @@ export default function BookingDialog({ request }: { request: BookingRequest | n
                 const today = key === todayKey ? "underline underline-offset-4" : "";
                 if (!free) {
                   return (
-                    <span key={key} aria-hidden className={`grid h-11 place-items-center rounded-[10px] font-mono text-sm text-textDim ${today}`}>
+                    <span key={key} aria-hidden className={`grid h-11 place-items-center rounded-[0.625rem] font-mono text-sm text-textDim ${today}`}>
                       {i + 1}
                     </span>
                   );
@@ -375,7 +375,7 @@ export default function BookingDialog({ request }: { request: BookingRequest | n
                       setDay(key);
                       setMonth(monthOf(key));
                     }}
-                    className={`grid h-11 place-items-center rounded-[10px] font-mono text-sm font-semibold transition-colors ${today} ${
+                    className={`grid h-11 place-items-center rounded-[0.625rem] font-mono text-sm font-semibold transition-colors ${today} ${
                       on
                         ? "bg-primaryColor text-accentContrast shadow-[0_4px_18px_rgba(0,212,200,0.3)]"
                         : "bg-primaryColor/10 text-primaryColor hover:bg-primaryColor/20"
@@ -386,7 +386,7 @@ export default function BookingDialog({ request }: { request: BookingRequest | n
                 );
               })}
             </div>
-            <p className="mt-3.5 flex flex-wrap items-center gap-2 text-[13px] text-textColor">
+            <p className="mt-3.5 flex flex-wrap items-center gap-2 text-[0.8125rem] text-textColor">
               <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-accentGreen shadow-[0_0_8px_rgba(74,222,128,0.85)]" />
               Times shown in your time zone{timeZone ? `: ${timeZone.replace(/_/g, " ")}` : ""}
             </p>
@@ -396,7 +396,7 @@ export default function BookingDialog({ request }: { request: BookingRequest | n
             <div
               role="group"
               aria-label="Free times"
-              className="grid grid-cols-[repeat(auto-fill,minmax(92px,1fr))] gap-2 sm:max-h-[330px] sm:grid-cols-1 sm:overflow-auto sm:pr-0.5"
+              className="grid grid-cols-[repeat(auto-fill,minmax(92px,1fr))] gap-2 sm:max-h-[20.625rem] sm:grid-cols-1 sm:overflow-auto sm:pr-0.5"
             >
               {times.map((t) => (
                 <button
@@ -407,7 +407,7 @@ export default function BookingDialog({ request }: { request: BookingRequest | n
                     setError("");
                     setStep("details");
                   }}
-                  className="h-11 rounded-[10px] border border-primaryColor/45 font-mono text-sm font-semibold text-primaryColor transition-colors hover:bg-primaryColor hover:text-accentContrast"
+                  className="h-11 rounded-[0.625rem] border border-primaryColor/45 font-mono text-sm font-semibold text-primaryColor transition-colors hover:bg-primaryColor hover:text-accentContrast"
                 >
                   {fmt.time.format(t)}
                 </button>
@@ -434,13 +434,13 @@ export default function BookingDialog({ request }: { request: BookingRequest | n
           Change
         </button>
       </div>
-      {errorBox && <div className="mb-4 max-w-[560px]">{errorBox}</div>}
+      {errorBox && <div className="mb-4 max-w-[35rem]">{errorBox}</div>}
       <div className="flex flex-wrap items-center gap-x-4 gap-y-3">
         <button type="button" className={btn} disabled={busy} onClick={submitMove} data-autofocus>
           {busy && <ImSpinner9 className="h-4 w-4 animate-spin" aria-hidden />}
           {busy ? "Moving…" : "Move the call"}
         </button>
-        <span className="text-[13px] text-textColor">We send you an updated invite.</span>
+        <span className="text-[0.8125rem] text-textColor">We send you an updated invite.</span>
       </div>
     </>
   );
@@ -457,7 +457,7 @@ export default function BookingDialog({ request }: { request: BookingRequest | n
           Change
         </button>
       </div>
-      <form onSubmit={submitBooking} className="relative grid max-w-[560px] gap-3.5">
+      <form onSubmit={submitBooking} className="relative grid max-w-[35rem] gap-3.5">
         {honeypot}
         <div className="grid gap-3.5 sm:grid-cols-2">
           <div>
@@ -482,7 +482,7 @@ export default function BookingDialog({ request }: { request: BookingRequest | n
                   onChange={() => setTopic(t.id)}
                   className="peer absolute h-px w-px opacity-0"
                 />
-                <span className="inline-flex min-h-[40px] cursor-pointer items-center rounded-full border border-darkBorderStrong px-3.5 text-sm text-textSecondary transition-colors peer-checked:border-primaryColor/60 peer-checked:bg-primaryColor/10 peer-checked:text-primaryColor peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-primaryColor">
+                <span className="inline-flex min-h-[2.5rem] cursor-pointer items-center rounded-full border border-darkBorderStrong px-3.5 text-sm text-textSecondary transition-colors peer-checked:border-primaryColor/60 peer-checked:bg-primaryColor/10 peer-checked:text-primaryColor peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-primaryColor">
                   {t.label}
                 </span>
               </label>
@@ -493,7 +493,7 @@ export default function BookingDialog({ request }: { request: BookingRequest | n
           <label htmlFor="bk-note" className={label}>
             Anything we should read before the call? <span className="font-normal text-textDim">(optional)</span>
           </label>
-          <textarea id="bk-note" rows={3} maxLength={2000} className={`${input} min-h-[92px] resize-y leading-normal`} value={form.note} onChange={set("note")} />
+          <textarea id="bk-note" rows={3} maxLength={2000} className={`${input} min-h-[5.75rem] resize-y leading-normal`} value={form.note} onChange={set("note")} />
         </div>
         {errorBox}
         <div className="mt-1 flex flex-wrap items-center gap-x-4 gap-y-3">
@@ -501,18 +501,18 @@ export default function BookingDialog({ request }: { request: BookingRequest | n
             {busy && <ImSpinner9 className="h-4 w-4 animate-spin" aria-hidden />}
             {busy ? "Booking…" : "Confirm the call"}
           </button>
-          <span className="text-[13px] text-textColor">The invite comes to your inbox right away.</span>
+          <span className="text-[0.8125rem] text-textColor">The invite comes to your inbox right away.</span>
         </div>
       </form>
     </>
   );
 
   const booked = () => (
-    <div className="grid max-w-[520px] justify-items-start gap-3.5 pt-2">
+    <div className="grid max-w-[32.5rem] justify-items-start gap-3.5 pt-2">
       <span className="grid h-14 w-14 place-items-center rounded-2xl bg-gradient-to-br from-primaryColor to-accentGreen text-accentContrast">
         <FiCheck className="h-7 w-7" strokeWidth={3} aria-hidden />
       </span>
-      <h3 className="font-display text-[26px] font-semibold leading-tight text-white" tabIndex={-1} data-autofocus>
+      <h3 className="font-display text-[1.625rem] font-semibold leading-tight text-white" tabIndex={-1} data-autofocus>
         {moving ? "Your call has a new time." : `You’re booked${firstName ? `, ${firstName}` : ""}.`}
       </h3>
       {slot !== null && (
@@ -554,7 +554,7 @@ export default function BookingDialog({ request }: { request: BookingRequest | n
   const message = () => (
     <>
       <h3 className={title}>Send a message</h3>
-      <form onSubmit={submitMessage} className="relative grid max-w-[560px] gap-3.5">
+      <form onSubmit={submitMessage} className="relative grid max-w-[35rem] gap-3.5">
         {honeypot}
         <div className="grid gap-3.5 sm:grid-cols-2">
           <div>
@@ -568,7 +568,7 @@ export default function BookingDialog({ request }: { request: BookingRequest | n
         </div>
         <div>
           <label htmlFor="bk-msg" className={label}>What are you building?</label>
-          <textarea id="bk-msg" rows={5} required maxLength={5000} className={`${input} min-h-[120px] resize-y leading-normal`} value={form.message} onChange={set("message")} />
+          <textarea id="bk-msg" rows={5} required maxLength={5000} className={`${input} min-h-[7.5rem] resize-y leading-normal`} value={form.message} onChange={set("message")} />
         </div>
         {errorBox}
         {error && (
@@ -602,11 +602,11 @@ export default function BookingDialog({ request }: { request: BookingRequest | n
   );
 
   const sent = () => (
-    <div className="grid max-w-[520px] justify-items-start gap-3.5 pt-2">
+    <div className="grid max-w-[32.5rem] justify-items-start gap-3.5 pt-2">
       <span className="grid h-14 w-14 place-items-center rounded-2xl bg-gradient-to-br from-primaryColor to-accentGreen text-accentContrast">
         <FiCheck className="h-7 w-7" strokeWidth={3} aria-hidden />
       </span>
-      <h3 className="font-display text-[26px] font-semibold leading-tight text-white" tabIndex={-1} data-autofocus>
+      <h3 className="font-display text-[1.625rem] font-semibold leading-tight text-white" tabIndex={-1} data-autofocus>
         Thanks{firstName ? `, ${firstName}` : ""}. We reply within a day.
       </h3>
       <p className="text-base leading-relaxed">
@@ -631,7 +631,7 @@ export default function BookingDialog({ request }: { request: BookingRequest | n
       onClick={(e) => {
         if (e.target === dialogRef.current) close();
       }}
-      className="m-0 h-dvh max-h-dvh w-screen max-w-[100vw] overflow-hidden border-0 bg-darkSurface p-0 text-textSecondary shadow-[0_40px_120px_-30px_rgba(0,0,0,0.9),0_0_80px_rgba(0,212,200,0.06)] backdrop:bg-[rgba(4,7,14,0.72)] backdrop:backdrop-blur-sm open:flex open:flex-col md:m-auto md:h-fit md:max-h-[calc(100dvh-32px)] md:w-[min(980px,calc(100vw-32px))] md:rounded-[20px] md:border md:border-darkBorderStrong"
+      className="m-0 h-dvh max-h-dvh w-screen max-w-[100vw] overflow-hidden border-0 bg-darkSurface p-0 text-textSecondary shadow-[0_40px_120px_-30px_rgba(0,0,0,0.9),0_0_80px_rgba(0,212,200,0.06)] backdrop:bg-[rgba(4,7,14,0.72)] backdrop:backdrop-blur-sm open:flex open:flex-col md:m-auto md:h-fit md:max-h-[calc(100dvh-32px)] md:w-[min(980px,calc(100vw-32px))] md:rounded-[1.25rem] md:border md:border-darkBorderStrong"
     >
       <button
         type="button"
@@ -642,12 +642,12 @@ export default function BookingDialog({ request }: { request: BookingRequest | n
         <FiX className="h-4 w-4" aria-hidden />
       </button>
       <div className="grid min-h-0 flex-1 overflow-auto md:grid-cols-[300px_minmax(0,1fr)]">
-        <aside className="flex flex-col gap-3 border-b border-darkBorder bg-gradient-to-b from-darkElevated/60 to-transparent px-4 pb-4 pt-5 md:gap-[18px] md:border-b-0 md:border-r md:px-[26px] md:pb-6 md:pt-7">
-          <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-primaryColor">{mode === "msg" ? "Prefer to write" : "Free intro call"}</p>
-          <h2 id="bk-heading" className="mr-12 font-display text-[22px] font-semibold leading-tight text-white md:mr-0 md:text-[26px]">
+        <aside className="flex flex-col gap-3 border-b border-darkBorder bg-gradient-to-b from-darkElevated/60 to-transparent px-4 pb-4 pt-5 md:gap-[1.125rem] md:border-b-0 md:border-r md:px-[1.625rem] md:pb-6 md:pt-7">
+          <p className="font-mono text-[0.6875rem] uppercase tracking-[0.2em] text-primaryColor">{mode === "msg" ? "Prefer to write" : "Free intro call"}</p>
+          <h2 id="bk-heading" className="mr-12 font-display text-[1.375rem] font-semibold leading-tight text-white md:mr-0 md:text-[1.625rem]">
             {mode === "msg" ? "Tell us what you’re building" : `Book a ${duration}-minute call`}
           </h2>
-          <ul className="grid gap-2 text-[14.5px]">
+          <ul className="grid gap-2 text-[0.9062rem]">
             {mode === "msg" ? (
               <>
                 <li className="flex items-center gap-2.5">
@@ -669,27 +669,27 @@ export default function BookingDialog({ request }: { request: BookingRequest | n
             )}
           </ul>
           <div className={mode === "msg" ? "hidden" : "hidden md:block"}>
-            <h3 className="mb-3 mt-1 font-mono text-[11px] font-medium uppercase tracking-[0.2em] text-textFaint">On the call</h3>
+            <h3 className="mb-3 mt-1 font-mono text-[0.6875rem] font-medium uppercase tracking-[0.2em] text-textFaint">On the call</h3>
             <ul className="grid gap-3">
               {[
                 "We pin down the problem, the scope and a realistic timeline.",
                 "You talk to the people who build. No sales pitch.",
                 "An honest read on fit. If we are not the right team, we say so.",
               ].map((item) => (
-                <li key={item} className="grid grid-cols-[18px_minmax(0,1fr)] gap-2.5 text-[14.5px] leading-snug">
-                  <FiCheck aria-hidden className="mt-[3px] text-accentGreen" strokeWidth={3} />
+                <li key={item} className="grid grid-cols-[18px_minmax(0,1fr)] gap-2.5 text-[0.9062rem] leading-snug">
+                  <FiCheck aria-hidden className="mt-[0.1875rem] text-accentGreen" strokeWidth={3} />
                   {item}
                 </li>
               ))}
             </ul>
           </div>
-          <div className="flex items-center gap-3 border-t border-darkBorder pt-3 md:mt-auto md:pt-[18px]">
+          <div className="flex items-center gap-3 border-t border-darkBorder pt-3 md:mt-auto md:pt-[1.125rem]">
             <span aria-hidden className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-gradient-to-br from-primaryColor to-accentGreen font-mono text-xs font-semibold text-accentContrast">
               NM
             </span>
             <span>
-              <b className="block text-[14.5px] font-semibold leading-tight text-white">Nikola Mirilo</b>
-              <span className="mt-1 block font-mono text-[11px] uppercase tracking-[0.12em] text-textColor">partner · engineering</span>
+              <b className="block text-[0.9062rem] font-semibold leading-tight text-white">Nikola Mirilo</b>
+              <span className="mt-1 block font-mono text-[0.6875rem] uppercase tracking-[0.12em] text-textColor">partner · engineering</span>
             </span>
           </div>
         </aside>
