@@ -559,7 +559,7 @@ const productsData: Product[] = [
     name: "Bark Off",
     tagline: "Calm Your Dog's Barking with Positive Reinforcement",
     category: "Mobile App · React Native / Expo",
-    status: "coming-soon",
+    status: "live",
     launchYear: "2026",
     visible: true,
     briefDescription:
@@ -567,14 +567,14 @@ const productsData: Product[] = [
     fullDescription:
       "Bark Off is a positive-reinforcement training companion for dog owners. It uses the device microphone to detect barks in real time, automatically plays custom calming sounds matched to the bark's intensity, and tracks every session so owners can identify triggers and measure progress. All audio processing happens on device - nothing is uploaded or stored on a server. No shock, no ultrasonic punishment, just data and gentle redirection.",
     images: [
-      "/images/solutions/bark-off/store1.png",
-      "/images/solutions/bark-off/store2.png",
-      "/images/solutions/bark-off/store3.png",
-      "/images/solutions/bark-off/store4.png",
-      "/images/solutions/bark-off/store5.png",
+      "/images/solutions/bark-off/bark-off-banner.jpg",
+      "/images/solutions/bark-off/bark-off-problem.jpg",
+      "/images/solutions/bark-off/bark-off-how-it-works.jpg",
+      "/images/solutions/bark-off/bark-off-calming-voices.jpg",
+      "/images/solutions/bark-off/bark-off-reports.jpg",
     ],
-    imageOrientation: "portrait",
     logo: "/images/solutions/bark-off/logo.jpeg",
+    productUrl: "https://bark-off.reactify-solutions.com/",
     accentFrom: "#f59e0b",
     accentTo: "#4ade80",
     socialMedia: {},
@@ -676,9 +676,9 @@ const productsData: Product[] = [
           "Added per-level sound recording, session logging, analytics charts, and background audio support.",
       },
       {
-        phase: "Beta",
+        phase: "Launch",
         detail:
-          "Currently in private beta with dog owners and trainers refining sensitivity defaults and sound libraries.",
+          "Released after a private beta with dog owners and trainers that refined the sensitivity defaults and sound libraries.",
       },
     ],
     challenge:
@@ -953,6 +953,7 @@ const productsData: Product[] = [
       "/images/solutions/toyz-race/toyz-race-tech.jpg",
     ],
     logo: "/images/solutions/toyz-race/logo.png",
+    productUrl: "https://toyz-race.reactify-solutions.com/",
     accentFrom: "#ff7b1c",
     accentTo: "#ffd23f",
     socialMedia: {},
