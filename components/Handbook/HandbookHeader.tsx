@@ -25,7 +25,7 @@ export default function HandbookHeader({ onToggleSidebar, sidebarOpen }: Props) 
           </button>
         )}
         <Link href="/" className="flex items-center gap-2">
-          <Image src="/images/logo/logo.png" alt="Reactify Solutions" width={110} height={28} />
+          <Image src="/images/logo/logo.svg" alt="Reactify Solutions" width={110} height={37} priority unoptimized />
         </Link>
         <span className="hidden h-[1.125rem] w-px bg-darkBorderStrong sm:block" />
         <span className="hidden font-mono text-[0.6875rem] uppercase tracking-[0.08em] text-primaryColor sm:block">

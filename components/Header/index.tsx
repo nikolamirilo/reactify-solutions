@@ -73,10 +73,12 @@ const Header = () => {
               )}
             >
               <Image
-                src="/images/logo/logo.png"
-                alt="logo"
+                src="/images/logo/logo.svg"
+                alt="Reactify Solutions"
                 width={150}
-                height={100}
+                height={51}
+                priority
+                unoptimized
               />
             </Link>
           </div>
