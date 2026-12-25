@@ -6,6 +6,7 @@ import { HiArrowRight } from "react-icons/hi2";
 import { FaCircleCheck } from "react-icons/fa6";
 import { FaExternalLinkAlt } from "react-icons/fa";
 import type { ProductPreview } from "./productPreview";
+import { productLinkLabel } from "./productLink";
 
 const statusLabel = (status: ProductPreview["status"]) => {
   if (status === "live") return "live · in production";
@@ -181,7 +182,7 @@ const ProductShowcaseCard = ({
                 rel="noopener noreferrer"
                 className="inline-flex items-center justify-center gap-2 rounded-xl border border-darkBorder bg-darkSurface/60 px-5 py-3 text-sm font-semibold text-white transition-colors duration-300 hover:border-primaryColor/40 hover:bg-darkSurface md:text-base"
               >
-                Visit site
+                {productLinkLabel(product.productUrl)}
                 <FaExternalLinkAlt className="h-3.5 w-3.5" />
               </Link>
             )}

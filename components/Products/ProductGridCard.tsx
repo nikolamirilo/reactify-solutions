@@ -3,6 +3,7 @@ import Image from "@/components/Common/Image";
 import { HiArrowRight } from "react-icons/hi2";
 import { FaExternalLinkAlt } from "react-icons/fa";
 import type { Product } from "./productsData";
+import { productLinkLabel } from "./productLink";
 
 const statusLabel = (status: Product["status"]) => {
   if (status === "live") return "live · in production";
@@ -26,8 +27,8 @@ interface Props {
  *
  * Clicking anywhere on the card opens the product's detail page: the title
  * link is stretched over the whole card with an `::after` overlay. The
- * "Visit website" button sits above that overlay and goes straight to the
- * product's own site. (A link nested inside a link is invalid HTML, hence the
+ * outbound button sits above that overlay and goes straight to the product
+ * itself - its website or its app store listing (see `productLinkLabel`). (A link nested inside a link is invalid HTML, hence the
  * overlay instead of wrapping the card in one.)
  *
  * The preview always shows the whole image: landscape banners sit in a 16:9
@@ -188,10 +189,10 @@ const ProductGridCard = ({ product, variant = "stacked", priority }: Props) => {
               href={product.productUrl}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label={`Visit the ${product.name} website (opens in a new tab)`}
+              aria-label={`${productLinkLabel(product.productUrl)} - ${product.name} (opens in a new tab)`}
               className="relative z-10 inline-flex items-center gap-2 rounded-xl bg-primaryColor px-4 py-2.5 text-sm font-semibold text-accentContrast transition-colors duration-300 hover:bg-primaryDark"
             >
-              Visit website
+              {productLinkLabel(product.productUrl)}
               <FaExternalLinkAlt className="h-3 w-3" />
             </a>
           ) : (
