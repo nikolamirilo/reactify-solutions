@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Image from "@/components/Common/Image";
 import { HiArrowRight } from "react-icons/hi2";
+import { FaExternalLinkAlt } from "react-icons/fa";
 import type { Product } from "./productsData";
 
 const statusLabel = (status: Product["status"]) => {
@@ -23,6 +24,12 @@ interface Props {
  * Product card for the /products listing. Server-rendered and intentionally
  * light - a single hover transition, no parallax.
  *
+ * Clicking anywhere on the card opens the product's detail page: the title
+ * link is stretched over the whole card with an `::after` overlay. The
+ * "Visit website" button sits above that overlay and goes straight to the
+ * product's own site. (A link nested inside a link is invalid HTML, hence the
+ * overlay instead of wrapping the card in one.)
+ *
  * The preview always shows the whole image: landscape banners sit in a 16:9
  * frame with `object-contain`, so nothing is cropped whatever the card's
  * width, and portrait (phone) screenshots are shown full height beside the
@@ -33,10 +40,8 @@ const ProductGridCard = ({ product, variant = "stacked", priority }: Props) => {
   const featured = variant === "featured";
 
   return (
-    <Link
-      href={`/products/${product.id}`}
-      aria-label={`View ${product.name} details`}
-      className={`group flex h-full flex-col overflow-hidden rounded-3xl border border-darkBorder bg-darkSurface/70 transition-colors duration-300 hover:border-primaryColor/40 ${
+    <article
+      className={`group relative flex h-full flex-col overflow-hidden rounded-3xl border border-darkBorder bg-darkSurface/70 transition-colors duration-300 hover:border-primaryColor/40 ${
         featured ? "lg:grid lg:grid-cols-12 lg:items-center" : ""
       }`}
     >
@@ -133,7 +138,13 @@ const ProductGridCard = ({ product, variant = "stacked", priority }: Props) => {
               featured ? "text-2xl md:text-3xl xl:text-4xl" : "text-2xl"
             }`}
           >
-            {product.name}
+            <Link
+              href={`/products/${product.id}`}
+              aria-label={`View ${product.name} details`}
+              className="after:absolute after:inset-0 after:content-[''] focus-visible:outline-none focus-visible:after:rounded-3xl focus-visible:after:ring-2 focus-visible:after:ring-primaryColor"
+            >
+              {product.name}
+            </Link>
           </h3>
           <p
             className={`mt-1.5 font-medium ${
@@ -171,12 +182,27 @@ const ProductGridCard = ({ product, variant = "stacked", priority }: Props) => {
           </ul>
         )}
 
-        <div className="mt-auto inline-flex items-center gap-2 pt-1 text-sm font-semibold text-primaryColor">
-          View case study
-          <HiArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
+        <div className="mt-auto pt-1">
+          {product.productUrl ? (
+            <a
+              href={product.productUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`Visit the ${product.name} website (opens in a new tab)`}
+              className="relative z-10 inline-flex items-center gap-2 rounded-xl bg-primaryColor px-4 py-2.5 text-sm font-semibold text-accentContrast transition-colors duration-300 hover:bg-primaryDark"
+            >
+              Visit website
+              <FaExternalLinkAlt className="h-3 w-3" />
+            </a>
+          ) : (
+            <span className="inline-flex items-center gap-2 text-sm font-semibold text-primaryColor">
+              View details
+              <HiArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
+            </span>
+          )}
         </div>
       </div>
-    </Link>
+    </article>
   );
 };
 
